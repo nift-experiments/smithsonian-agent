@@ -1,0 +1,113 @@
+{
+  "mode": "faithful",
+  "database": "/data/projects/faithful/generated/search.sqlite",
+  "database_bytes": 18059042816,
+  "database_gib": 16.819,
+  "queries": 22,
+  "query_kinds": {
+    "title": 16,
+    "broad": 4,
+    "filter": 2
+  },
+  "warm_ms": {
+    "n": 22,
+    "p50": 757.681,
+    "p95": 17467.877,
+    "p99": 27928.187,
+    "mean": 4885.075,
+    "max": 27928.187
+  },
+  "warm_by_kind": {
+    "title": {
+      "n": 16,
+      "p50": 440.409,
+      "p95": 5811.292,
+      "p99": 10554.757,
+      "mean": 1768.669,
+      "max": 10554.757
+    },
+    "broad": {
+      "n": 4,
+      "p50": 14204.065,
+      "p95": 27928.187,
+      "p99": 27928.187,
+      "mean": 12398.871,
+      "max": 27928.187
+    },
+    "filter": {
+      "n": 2,
+      "p50": 12109.583,
+      "p95": 17467.877,
+      "p99": 17467.877,
+      "mean": 14788.73,
+      "max": 17467.877
+    }
+  },
+  "cold_ms": {
+    "n": 22,
+    "p50": 811.31,
+    "p95": 18982.236,
+    "p99": 29878.904,
+    "mean": 5577.277,
+    "max": 29878.904
+  },
+  "cold_by_kind": {
+    "title": {
+      "n": 16,
+      "p50": 487.981,
+      "p95": 11351.02,
+      "p99": 15886.246,
+      "mean": 2773.62,
+      "max": 15886.246
+    },
+    "broad": {
+      "n": 4,
+      "p50": 12491.814,
+      "p95": 29878.904,
+      "p99": 29878.904,
+      "mean": 11824.782,
+      "max": 29878.904
+    },
+    "filter": {
+      "n": 2,
+      "p50": 12040.808,
+      "p95": 18982.236,
+      "p99": 18982.236,
+      "mean": 15511.522,
+      "max": 18982.236
+    }
+  },
+  "cold_cache_supported": true,
+  "response_bytes": {
+    "mean": 14716.1,
+    "max": 23838
+  },
+  "result_totals_sample": [
+    379,
+    756,
+    20,
+    20,
+    135,
+    2353,
+    113468,
+    1901,
+    55,
+    1008
+  ],
+  "server_rss_mib": {
+    "idle": 21.59,
+    "after_warm_queries": 349.141,
+    "cold_queries": 348.98,
+    "after_concurrency": 2005.867
+  },
+  "concurrency": {
+    "workers": 16,
+    "requests": 160,
+    "wall_s": 36.727,
+    "req_per_s": 4.36,
+    "p50_ms": 8.078,
+    "p95_ms": 16951.389
+  },
+  "seconds": 412.15,
+  "note": "warm/cold measurements use a fresh server process so the in-process response cache does not mask filesystem/index latency; broad and filter queries are reported separately."
+}

@@ -1,0 +1,67 @@
+{
+  "mode": "faithful",
+  "seconds": 12981.69,
+  "stages": {
+    "prepare": 1246.583,
+    "nift_build": 9146.64,
+    "search_build": 2484.591,
+    "sitemaps": 103.785
+  },
+  "stage_rss_mib": {
+    "prepare": 3706.582,
+    "nift_build": 10573.684,
+    "search_build": 398.316,
+    "sitemaps": 561.766
+  },
+  "detail": {
+    "prepare": {
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/faithful/scripts/prepare.py",
+        "--raw",
+        "/data/raw/metadata/edan",
+        "--workers",
+        "6"
+      ],
+      "seconds": 1246.583,
+      "stdout_tail": "",
+      "stderr_tail": "1 records...\nprepared 11250870 records...\nprepared 11502791 records...\nprepared 11756730 records...\nprepared 12003002 records...\nprepared 12257803 records...\nprepared 12504628 records...\nprepared 12751783 records...\nprepared 13006649 records...\nprepared 13253267 records...\nprepared 13502356 records...\nprepared 13751155 records...\nprepared 14001184 records...\nprepared 14251762 records...\nprepared 14500310 records...\nprepared 14750214 records...\nprepared 15001526 records...\nprepared 15252455 records...\nprepared 15501953 records...\nprepared 15752929 records...\nprepared 16001185 records...\nprepared 16251737 records...\nprepared 16501356 records...\nprepared 16750197 records...\nprepared 17003535 records...\nprepared 17250099 records...\nprepared 17356747 records, 141175 collection pages in 1245.2s\n",
+      "max_rss_mib": 3706.582,
+      "time_elapsed": "20:46.54"
+    },
+    "nift_build": {
+      "command": [
+        "/root/bin/nift",
+        "build",
+        "--all"
+      ],
+      "seconds": 9146.64,
+      "stdout_tail": "\ud83d\udce6 17497981 files built successfully\ntime taken: 9143.842823 seconds\n",
+      "stderr_tail": "",
+      "max_rss_mib": 10573.684,
+      "time_elapsed": "2:32:26"
+    },
+    "search_build": {
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/faithful/scripts/build_search.py"
+      ],
+      "seconds": 2484.591,
+      "stdout_tail": "782 rows\nindexed nmnhpaleo: 746688 rows\nindexed npg: 16273 rows\nindexed npgcap: 2 rows\nindexed npm: 11688 rows\nindexed npma: 1812 rows\nindexed nzp: 1061 rows\nindexed ocio-dpo3d: 116 rows\nindexed ofeo-sg: 23680 rows\nindexed saam: 14758 rows\nindexed saampaik: 410 rows\nindexed sc: 141 rows\nindexed si: 110 rows\nindexed sia: 869068 rows\nindexed sil: 938754 rows\nindexed silaf: 64559 rows\nindexed silnmahtl: 34666 rows\nindexed silsro: 605 rows\nindexed sla-sro: 103147 rows\n{\n  \"database\": \"/data/projects/faithful/generated/search.sqlite\",\n  \"bytes\": 18059042816,\n  \"records\": 17356747,\n  \"units\": 52,\n  \"seconds\": 2484.385,\n  \"schema\": \"faithful: records + contentless FTS5 (contentless_delete=1) + global facets\",\n  \"facets\": {\n    \"unit\": 52,\n    \"type\": 3,\n    \"ot\": 650791,\n    \"coll\": 148836\n  }\n}\n",
+      "stderr_tail": "",
+      "max_rss_mib": 398.316,
+      "time_elapsed": "41:24.57"
+    },
+    "sitemaps": {
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/faithful/scripts/build_sitemaps.py"
+      ],
+      "seconds": 103.785,
+      "stdout_tail": "{\n  \"base\": \"https://smithsonian.lab.nift.dev\",\n  \"mode\": \"full\",\n  \"units\": [],\n  \"pages\": false,\n  \"urls_written\": 17497981,\n  \"total_urls\": 17497981,\n  \"sitemap_files\": 385,\n  \"index_bytes\": 35627,\n  \"total_bytes\": 86637829,\n  \"seconds\": 103.716\n}\n",
+      "stderr_tail": "",
+      "max_rss_mib": 561.766,
+      "time_elapsed": "1:43.78"
+    }
+  }
+}

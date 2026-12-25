@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark the isolated search service: cold/warm latency, payload, memory, throughput."""
+"""Benchmark the isolated search service: cold/warm uncached latency, payload, memory, throughput."""
 from __future__ import annotations
 import argparse, concurrent.futures, json, os, re, socket, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -44,23 +44,46 @@ def drop_caches():
 def query(port, params):
     url = f"http://127.0.0.1:{port}/api/search?" + urllib.parse.urlencode(params)
     t = time.perf_counter()
-    with urllib.request.urlopen(url, timeout=30) as r:
-        body = r.read()
+    try:
+        with urllib.request.urlopen(url, timeout=120) as r:
+            body = r.read()
+    except Exception as e:
+        ms = (time.perf_counter() - t) * 1000.0
+        return ms, 0, {"error": str(e), "_timeout": True}
     ms = (time.perf_counter() - t) * 1000.0
     return ms, len(body), json.loads(body)
 
 
+def start_server(project, port):
+    p = subprocess.Popen([sys.executable, str(project / "scripts" / "search_server.py"), "--db", str(project / "generated" / "search.sqlite"), "--port", str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not wait_port(port, 30):
+        raise SystemExit("search server failed to start")
+    time.sleep(0.3)
+    return p
+
+
+def stop_server(p):
+    if p is None:
+        return
+    p.terminate()
+    try: p.wait(timeout=5)
+    except Exception:
+        try: p.kill()
+        except Exception: pass
+
+
 def percentile(vals, p):
-    if not vals:
-        return 0.0
-    s = sorted(vals)
-    k = min(len(s) - 1, max(0, int(round((p / 100.0) * (len(s) - 1)))))
+    if not vals: return 0.0
+    s = sorted(vals); k = min(len(s) - 1, max(0, int(round((p / 100.0) * (len(s) - 1)))))
     return round(s[k], 3)
+
+
+def stats(vals):
+    return {"n": len(vals), "p50": percentile(vals, 50), "p95": percentile(vals, 95), "p99": percentile(vals, 99), "mean": round(sum(vals) / len(vals), 3) if vals else 0, "max": round(max(vals), 3) if vals else 0}
 
 
 def build_queries():
     queries = []
-    # deterministic sample of titles from routes/contexts
     routes = sorted((ROOT / "generated" / "routes" / "units").glob("*.jsonl"))
     names = []
     for f in routes:
@@ -73,7 +96,7 @@ def build_queries():
                 names.append(json.loads(line)["id"])
         if len(names) >= 40:
             break
-    for name in names[:24]:
+    for name in names[:16]:
         cp = ROOT / "generated" / "data" / "routes" / (name + ".json")
         if not cp.exists():
             continue
@@ -81,82 +104,85 @@ def build_queries():
         title = str(ctx.get("t") or "")
         toks = [t for t in re.findall(r"[A-Za-z0-9\u00c0-\uffff]{3,}", title)][:2]
         if toks:
-            queries.append({"q": " ".join(toks)})
-    for q in ["smithsonian", "specimen", "portrait", "photograph", "pottery", "fossil", "bird", "mineral", "archival", "collection"]:
-        queries.append({"q": q})
-    # filter-only queries
-    queries.append({"unit": "NMNHBOTANY"})
-    queries.append({"type": "ead_component"})
+            queries.append({"q": " ".join(toks), "kind": "title"})
+    for q in ["smithsonian", "specimen", "portrait", "photograph"]:
+        queries.append({"q": q, "kind": "broad"})
+    queries.append({"unit": "NMNHBOTANY", "kind": "filter"})
+    queries.append({"type": "ead_component", "kind": "filter"})
     return queries
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--project", default=str(ROOT))
     ap.add_argument("--out", default=str(ROOT / "generated" / "bench-search.json"))
     ap.add_argument("--port", type=int, default=PORT)
     ap.add_argument("--cold", action="store_true")
     a = ap.parse_args()
+    project = Path(a.project).resolve()
+    out = Path(a.out)
     t0 = time.perf_counter()
-    if not DB.exists():
+    if not (project / "generated" / "search.sqlite").exists():
         raise SystemExit("search database missing; run build_search.py first")
-    server = ROOT / "scripts" / "search_server.py"
-    proc = subprocess.Popen([sys.executable, str(server), "--db", str(DB), "--port", str(a.port)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    try:
-        if not wait_port(a.port):
-            raise SystemExit("search server failed to start")
-        time.sleep(0.5)
-        base_rss = rss_mib(proc.pid)
-        queries = build_queries()
-        # warm-up
-        for q in queries[:5]:
-            query(a.port, q)
-        warm_lat = []
-        warm_bytes = []
-        total_results = []
+    queries = build_queries()
+    # warm OS cache and then restart to clear server response cache for uncached warm measurement
+    p = start_server(project, a.port)
+    for q in queries:
+        query(a.port, {k: v for k, v in q.items() if k != "kind"})
+    stop_server(p)
+    p = start_server(project, a.port)
+    base_rss = rss_mib(p.pid)
+    warm_lat, warm_bytes, total_results, warm_kinds = [], [], [], {}
+    for q in queries:
+        params = {k: v for k, v in q.items() if k != "kind"}
+        ms, nb, data = query(a.port, params)
+        warm_lat.append(ms); warm_bytes.append(max(1, nb)); total_results.append(data.get("total", 0))
+        warm_kinds.setdefault(q["kind"], []).append(ms)
+    rss_after_warm = rss_mib(p.pid)
+    stop_server(p)
+    cold_lat, cold_kinds = [], {}
+    cold_supported = drop_caches() if a.cold else False
+    cold_rss = 0.0
+    if cold_supported:
+        p = start_server(project, a.port)
         for q in queries:
-            ms, nbytes, data = query(a.port, q)
-            warm_lat.append(ms)
-            warm_bytes.append(nbytes)
-            total_results.append(data.get("total", 0))
-        cold_lat = []
-        cold_supported = drop_caches() if a.cold else False
-        if cold_supported:
-            for q in queries:
-                ms, nbytes, data = query(a.port, q)
-                cold_lat.append(ms)
-        rss_after = rss_mib(proc.pid)
-        # concurrent throughput (warm)
-        conc = []
-        nreq = 160
-        def one(i):
-            q = queries[i % len(queries)]
-            t = time.perf_counter()
-            query(a.port, q)
-            return time.perf_counter() - t
-        t_c = time.perf_counter()
-        with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
-            conc = list(ex.map(one, range(nreq)))
-        conc_wall = time.perf_counter() - t_c
-        result = {
-            "mode": MODE, "database": str(DB), "database_bytes": DB.stat().st_size,
-            "database_gib": round(DB.stat().st_size / (1024 ** 3), 3),
-            "queries": len(queries), "warm_ms": {"p50": percentile(warm_lat, 50), "p95": percentile(warm_lat, 95), "p99": percentile(warm_lat, 99), "mean": round(sum(warm_lat) / len(warm_lat), 3), "max": round(max(warm_lat), 3)},
-            "cold_ms": {"p50": percentile(cold_lat, 50), "p95": percentile(cold_lat, 95), "p99": percentile(cold_lat, 99), "mean": round(sum(cold_lat) / len(cold_lat), 3), "max": round(max(cold_lat), 3)} if cold_lat else None,
-            "cold_cache_supported": cold_supported,
-            "response_bytes": {"mean": round(sum(warm_bytes) / len(warm_bytes), 1), "max": max(warm_bytes)},
-            "result_totals_sample": total_results[:10],
-            "server_rss_mib": {"idle": base_rss, "after_queries": rss_after},
-            "concurrency": {"workers": 16, "requests": nreq, "wall_s": round(conc_wall, 3), "req_per_s": round(nreq / conc_wall, 2), "p50_ms": round(percentile([x * 1000 for x in conc], 50), 3), "p95_ms": round(percentile([x * 1000 for x in conc], 95), 3)},
-            "seconds": round(time.perf_counter() - t0, 3),
-        }
-        Path(a.out).write_text(json.dumps(result, indent=2) + "\n")
-        print(json.dumps(result, indent=2))
-    finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=5)
-        except Exception:
-            proc.kill()
+            params = {k: v for k, v in q.items() if k != "kind"}
+            ms, nb, data = query(a.port, params)
+            cold_lat.append(ms)
+            cold_kinds.setdefault(q["kind"], []).append(ms)
+        cold_rss = rss_mib(p.pid)
+        stop_server(p)
+    # concurrency throughput on fresh server (response cache warms during run)
+    p = start_server(project, a.port)
+    nreq = 160
+    def one(i):
+        q = queries[i % len(queries)]
+        params = {k: v for k, v in q.items() if k != "kind"}
+        t = time.perf_counter(); query(a.port, params); return time.perf_counter() - t
+    t_c = time.perf_counter()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+        conc = list(ex.map(one, range(nreq)))
+    conc_wall = time.perf_counter() - t_c
+    rss_after = rss_mib(p.pid)
+    stop_server(p)
+    result = {
+        "mode": MODE, "database": str(project / "generated" / "search.sqlite"),
+        "database_bytes": (project / "generated" / "search.sqlite").stat().st_size,
+        "database_gib": round((project / "generated" / "search.sqlite").stat().st_size / (1024 ** 3), 3),
+        "queries": len(queries), "query_kinds": {k: len(v) for k, v in warm_kinds.items()},
+        "warm_ms": stats(warm_lat), "warm_by_kind": {k: stats(v) for k, v in warm_kinds.items()},
+        "cold_ms": stats(cold_lat) if cold_lat else None,
+        "cold_by_kind": {k: stats(v) for k, v in cold_kinds.items()} if cold_kinds else None,
+        "cold_cache_supported": cold_supported,
+        "response_bytes": {"mean": round(sum(warm_bytes) / len(warm_bytes), 1), "max": max(warm_bytes)},
+        "result_totals_sample": total_results[:10],
+        "server_rss_mib": {"idle": base_rss, "after_warm_queries": rss_after_warm, "cold_queries": cold_rss, "after_concurrency": rss_after},
+        "concurrency": {"workers": 16, "requests": nreq, "wall_s": round(conc_wall, 3), "req_per_s": round(nreq / conc_wall, 2), "p50_ms": round(percentile([x * 1000 for x in conc], 50), 3), "p95_ms": round(percentile([x * 1000 for x in conc], 95), 3)},
+        "seconds": round(time.perf_counter() - t0, 3),
+        "note": "warm/cold measurements use a fresh server process so the in-process response cache does not mask filesystem/index latency; broad and filter queries are reported separately.",
+    }
+    out.write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

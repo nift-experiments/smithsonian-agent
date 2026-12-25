@@ -1,0 +1,499 @@
+{
+  "bad_route_urls": 0,
+  "contexts_checked": 67758,
+  "duplicate_extra_occurrences": 20,
+  "duplicate_routes": 0,
+  "extra_routes": 0,
+  "extra_tracked": 0,
+  "failures": [],
+  "internal_links_broken": 0,
+  "internal_links_checked": 870,
+  "missing_contexts": 0,
+  "missing_outputs": 0,
+  "missing_routes": 0,
+  "missing_tracked": 0,
+  "mode": "agent",
+  "ok": true,
+  "outputs_checked": 67758,
+  "page_route_extra": 0,
+  "page_routes": 51,
+  "raw_invalid": 0,
+  "raw_records": 67778,
+  "raw_scan_seconds": 0.618,
+  "route_lines": 67758,
+  "routes_seen": 67758,
+  "sample_failures": 0,
+  "sample_results": [
+    {
+      "name": "r/07/NMAH.AC.0300.S12_ref94",
+      "rid": "NMAH.AC.0300.S12_ref94",
+      "unit": "ACAH",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/07/acm_2011.0004.0091",
+      "rid": "acm_2011.0004.0091",
+      "unit": "ACM",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/07/hmsg_83.10",
+      "rid": "hmsg_83.10",
+      "unit": "HMSG",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/0b/NMAAHC.FB.M1053",
+      "rid": "NMAAHC.FB.M1053",
+      "unit": "NMAAHC",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/0d/AAA.dickelea_ref65",
+      "rid": "AAA.dickelea_ref65",
+      "unit": "AAA",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/14/NAA.PhotoLot.8_ref6613",
+      "rid": "NAA.PhotoLot.8_ref6613",
+      "unit": "NAA",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/18/ACMA.06-017",
+      "rid": "ACMA.06-017",
+      "unit": "ACMA",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/1f/rosekay_ref26",
+      "rid": "rosekay_ref26",
+      "unit": "SI",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/20/FSA.A2019.01_ref27",
+      "rid": "FSA.A2019.01_ref27",
+      "unit": "FSA",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/2d/AAA.hayechar",
+      "rid": "AAA.hayechar",
+      "unit": "AAA",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/36/fsg_F1907.115",
+      "rid": "fsg_F1907.115",
+      "unit": "FSG",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/36/npm_1999.2031.1.13.6",
+      "rid": "npm_1999.2031.1.13.6",
+      "unit": "NPM",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/37/nmnhvz_10950841",
+      "rid": "nmnhvz_10950841",
+      "unit": "NMNHMAMMALS",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/38/NMAI.AC.053_ref686",
+      "rid": "NMAI.AC.053_ref686",
+      "unit": "NMAIA",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/39/SIA.FA18-125",
+      "rid": "SIA.FA18-125",
+      "unit": "SIA",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/3f/NMAI_274698",
+      "rid": "NMAI_274698",
+      "unit": "NMAI",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/48/slasro_180676",
+      "rid": "slasro_180676",
+      "unit": "SLA_SRO",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/4b/NASM.1989.0141_ref1016",
+      "rid": "NASM.1989.0141_ref1016",
+      "unit": "NASMAC",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/50/SILNMAHTL_34564",
+      "rid": "SILNMAHTL_34564",
+      "unit": "SILNMAHTL",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/5b/SIA.FA16-064_refIDd1e3477",
+      "rid": "SIA.FA16-064_refIDd1e3477",
+      "unit": "SIA",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/5d/SILAF_106904",
+      "rid": "SILAF_106904",
+      "unit": "SILAF",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/61/nmnhinvertebratezoology_45629",
+      "rid": "nmnhinvertebratezoology_45629",
+      "unit": "NMNHINV",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/65/npg_S_NPG.84.422.10",
+      "rid": "npg_S_NPG.84.422.10",
+      "unit": "NPG",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/66/siris_arc_385254",
+      "rid": "siris_arc_385254",
+      "unit": "SIA",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/68/chndm_1921-6-390-127",
+      "rid": "chndm_1921-6-390-127",
+      "unit": "CHNDM",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/70/NASM.XXXX.0057",
+      "rid": "NASM.XXXX.0057",
+      "unit": "NASMAC",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/7a/fbr_item_MODSI6473",
+      "rid": "fbr_item_MODSI6473",
+      "unit": "FBR",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/7a/nasm_A19820121000",
+      "rid": "nasm_A19820121000",
+      "unit": "NASM",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/82/siris_sil_666319",
+      "rid": "siris_sil_666319",
+      "unit": "SIL",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/83/AAG.PHS_ref20",
+      "rid": "AAG.PHS_ref20",
+      "unit": "AAG",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/89/CFCH.CRPP_ref520",
+      "rid": "CFCH.CRPP_ref520",
+      "unit": "CFCHFOLKLIFE",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/8d/NPMA.2023.1_ref202",
+      "rid": "NPMA.2023.1_ref202",
+      "unit": "NPMA",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/8e/HSFA.2015.16_ref617",
+      "rid": "HSFA.2015.16_ref617",
+      "unit": "HSFA",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/94/NPG.CAP.00002_ref259",
+      "rid": "NPG.CAP.00002_ref259",
+      "unit": "NPG",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/94/hac_FJP.1987.074",
+      "rid": "hac_FJP.1987.074",
+      "unit": "HAC",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/95/nmnhbotany_2401381",
+      "rid": "nmnhbotany_2401381",
+      "unit": "NMNHBOTANY",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/9a/NMAI.AC.010.001",
+      "rid": "NMAI.AC.010.001",
+      "unit": "NMAIA",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/9e/ACMA.01-007.16_ref438",
+      "rid": "ACMA.01-007.16_ref438",
+      "unit": "ACMA",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/a1/siris_arc_331685",
+      "rid": "siris_arc_331685",
+      "unit": "CFCHFOLKLIFE",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/a2/nmnhpaleobiology_3523363",
+      "rid": "nmnhpaleobiology_3523363",
+      "unit": "NMNHPALEO",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/a5/nmah_415942",
+      "rid": "nmah_415942",
+      "unit": "NMAH",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/a5/saam_2024.33.9",
+      "rid": "saam_2024.33.9",
+      "unit": "SAAM",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/a9/nmnhanthropology_16874080",
+      "rid": "nmnhanthropology_16874080",
+      "unit": "NMNHANTHRO",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/ad/NMAAHC.FB.M1912_ref62",
+      "rid": "NMAAHC.FB.M1912_ref62",
+      "unit": "NMAAHC",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/b2/SAAM.JCSC.1_ref4449",
+      "rid": "SAAM.JCSC.1_ref4449",
+      "unit": "SAAM",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/b3/HSFA.2001.07",
+      "rid": "HSFA.2001.07",
+      "unit": "HSFA",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/c2/ofeo-sg_2015-1328A",
+      "rid": "ofeo-sg_2015-1328A",
+      "unit": "OFEO-SG",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/c6/FSA.A2001.09",
+      "rid": "FSA.A2001.09",
+      "unit": "FSA",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/c8/nzp_NZP-20190827_004DM-000001",
+      "rid": "nzp_NZP-20190827_004DM-000001",
+      "unit": "NZP",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/d4/nmnheducation_10009407",
+      "rid": "nmnheducation_10009407",
+      "unit": "NMNHEDUCATION",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/d7/NMAH.AC.1382",
+      "rid": "NMAH.AC.1382",
+      "unit": "ACAH",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/d7/nmnhmineralsciences_1316239",
+      "rid": "nmnhmineralsciences_1316239",
+      "unit": "NMNHMINSCI",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/db/NAA.MS2077",
+      "rid": "NAA.MS2077",
+      "unit": "NAA",
+      "type": "ead_collection",
+      "ok": true
+    },
+    {
+      "name": "r/e5/EEPA.2007-003_ref2417",
+      "rid": "EEPA.2007-003_ref2417",
+      "unit": "EEPA",
+      "type": "ead_component",
+      "ok": true
+    },
+    {
+      "name": "r/e5/nmnhentomology_14502186",
+      "rid": "nmnhentomology_14502186",
+      "unit": "NMNHENTO",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/e5/nmnhvz_14652783",
+      "rid": "nmnhvz_14652783",
+      "unit": "NMNHBIRDS",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/f6/nmnhvz_6256154",
+      "rid": "nmnhvz_6256154",
+      "unit": "NMNHHERPS",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/f8/nmaahc_2018.94.3.1",
+      "rid": "nmaahc_2018.94.3.1",
+      "unit": "NMAAHC",
+      "type": "edanmdm",
+      "ok": true
+    },
+    {
+      "name": "r/fa/nmnhvz_17184062",
+      "rid": "nmnhvz_17184062",
+      "unit": "NMNHFISHES",
+      "type": "edanmdm",
+      "ok": true
+    }
+  ],
+  "sample_size": 59,
+  "seconds": 1.219,
+  "tracked_duplicates": 0,
+  "tracked_pages": 51,
+  "tracked_records": 67758,
+  "types": {
+    "ead_collection": 95,
+    "ead_component": 10968,
+    "edanmdm": 56715
+  },
+  "unique_record_ids": 67758,
+  "units": {
+    "AAA": 1936,
+    "AAG": 233,
+    "ACAH": 2684,
+    "ACM": 1,
+    "ACMA": 68,
+    "CFCHFOLKLIFE": 346,
+    "CHNDM": 237,
+    "EEPA": 226,
+    "FBR": 12,
+    "FSA": 116,
+    "FSG": 20,
+    "HAC": 2,
+    "HMSG": 1,
+    "HSFA": 33,
+    "NAA": 887,
+    "NASM": 3,
+    "NASMAC": 984,
+    "NMAA": 20,
+    "NMAAHC": 145,
+    "NMAH": 5170,
+    "NMAI": 953,
+    "NMAIA": 129,
+    "NMNHANTHRO": 2083,
+    "NMNHBIRDS": 2467,
+    "NMNHBOTANY": 17901,
+    "NMNHEDUCATION": 40,
+    "NMNHENTO": 3394,
+    "NMNHFISHES": 1966,
+    "NMNHHERPS": 2502,
+    "NMNHINV": 7989,
+    "NMNHMAMMALS": 2418,
+    "NMNHMINSCI": 1746,
+    "NMNHPALEO": 2931,
+    "NPG": 53,
+    "NPM": 41,
+    "NPMA": 8,
+    "NZP": 5,
+    "OFEO-SG": 88,
+    "SAAM": 48,
+    "SI": 2,
+    "SIA": 3434,
+    "SIL": 3644,
+    "SILAF": 254,
+    "SILNMAHTL": 133,
+    "SLA_SRO": 425
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "mode": "agent",
+  "source_project": "/data/projects/agent",
+  "target": "r/07/acm_2011.0004.0091",
+  "modes": {
+    "modified": {
+      "initial_full": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 16.233,
+        "stdout": "\ud83d\udce6 67809 files built successfully\ntime taken: 16.217071 seconds\n",
+        "stderr": ""
+      },
+      "warm_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.327,
+        "stdout": "\u2713 67809 tracked files are up to date\ntime taken: 0.322219 seconds\n",
+        "stderr": ""
+      },
+      "relocated_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.283,
+        "stdout": "\u2713 67809 tracked files are up to date\ntime taken: 0.278581 seconds\n",
+        "stderr": ""
+      },
+      "relocated_target_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "r/07/acm_2011.0004.0091"
+        ],
+        "rc": 0,
+        "seconds": 0.088,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.083313 seconds\n",
+        "stderr": ""
+      },
+      "relocated_output_hash_matches": true,
+      "mtime_touch": {
+        "files": 67809,
+        "seconds": 0.565
+      },
+      "changed_mtimes_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 11.473,
+        "stdout": "e\n  \u21b3 dependency changed: generated/data/routes/u/sil.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/silaf.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/silnmahtl.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/sla-sro.json \u2192 1 file\naffected files: r/0d/AAA.dickelea_ref65, r/5c/AAA.smithass_ref253, r/6b/AAA.richedga_ref923, r/98/AAA.browmilt_ref420, r/d0/AAA.richedga_ref467  +67804 more\n\ud83d\udce6 67809 files rebuilt successfully\ntime taken: 11.418717 seconds\n",
+        "stderr": ""
+      },
+      "changed_mtimes_output_hashes_match": true,
+      "missing_outputs_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.374,
+        "stdout": "built r/00/AAA.breumarc_ref2416\n    \u21b3 generated output is missing\nbuilt /\n    \u21b3 generated output is missing\nbuilt about\n    \u21b3 generated output is missing\nbuilt licences\n    \u21b3 generated output is missing\nbuilt developers\n    \u21b3 generated output is missing\n\ud83d\udce6 5 files rebuilt successfully\ntime taken: 0.367991 seconds\n",
+        "stderr": ""
+      },
+      "missing_outputs_restored": true,
+      "removed_cache_files": [
+        ".nift/public/authoritative-metadata",
+        ".nift/public/dir-snapshot.bin",
+        ".nift/public/sidecar-cache.bin",
+        ".nift/public/page-cache.bin",
+        ".nift/public/tracked-cache.bin"
+      ],
+      "missing_cache_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 13.106,
+        "stdout": "rebuild causes:\n  \u21b3 page build metadata is missing \u2192 67809 files\naffected files: r/0d/AAA.dickelea_ref65, r/5c/AAA.smithass_ref253, r/6b/AAA.richedga_ref923, r/98/AAA.browmilt_ref420, r/d0/AAA.richedga_ref467  +67804 more\n\ud83d\udce6 67809 files rebuilt successfully\ntime taken: 13.093311 seconds\n",
+        "stderr": ""
+      },
+      "missing_cache_target_ok": true,
+      "corrupted_metadata": {
+        "file": ".nift/templates/developers.html.hash",
+        "rc": 0,
+        "seconds": 0.474,
+        "recovered": true,
+        "stderr_tail": ""
+      },
+      "interrupted_build": {
+        "still_running_at_terminate": true,
+        "rc": -15
+      },
+      "interrupted_recovery_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 17.918,
+        "stdout": "\ud83d\udce6 67809 files built successfully\ntime taken: 17.897671 seconds\n",
+        "stderr": "warning: unfinished build detected: a previous build was interrupted before it finished.\n  Recovering automatically: rebuilding every page and removing stale derived files (the same as nift build --repair).\n"
+      },
+      "interrupted_recovery_target_ok": true,
+      "incremental_prepare_recovery": {
+        "marker_ok": true,
+        "restore_ok": true,
+        "update_rc": 0,
+        "revert_rc": 0
+      }
+    },
+    "hash": {
+      "initial_full": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 17.304,
+        "stdout": "\ud83d\udce6 67809 files built successfully\ntime taken: 17.295355 seconds\n",
+        "stderr": ""
+      },
+      "warm_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 3.686,
+        "stdout": "\u2713 67809 tracked files are up to date\ntime taken: 3.679867 seconds\n",
+        "stderr": ""
+      },
+      "relocated_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 3.666,
+        "stdout": "\u2713 67809 tracked files are up to date\ntime taken: 3.659832 seconds\n",
+        "stderr": ""
+      },
+      "relocated_target_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "r/07/acm_2011.0004.0091"
+        ],
+        "rc": 0,
+        "seconds": 0.073,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.068413 seconds\n",
+        "stderr": ""
+      },
+      "relocated_output_hash_matches": true,
+      "mtime_touch": {
+        "files": 67809,
+        "seconds": 0.565
+      },
+      "changed_mtimes_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 3.729,
+        "stdout": "\u2713 67809 tracked files are up to date\ntime taken: 3.722375 seconds\n",
+        "stderr": ""
+      },
+      "changed_mtimes_output_hashes_match": true,
+      "missing_outputs_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 3.652,
+        "stdout": "built r/00/AAA.breumarc_ref2416\n    \u21b3 generated output is missing\nbuilt /\n    \u21b3 generated output is missing\nbuilt about\n    \u21b3 generated output is missing\nbuilt licences\n    \u21b3 generated output is missing\nbuilt developers\n    \u21b3 generated output is missing\n\ud83d\udce6 5 files rebuilt successfully\ntime taken: 3.644412 seconds\n",
+        "stderr": ""
+      },
+      "missing_outputs_restored": true,
+      "removed_cache_files": [
+        ".nift/public/licences.info.json",
+        ".nift/public/about.info.json",
+        ".nift/public/rights.info.json",
+        ".nift/public/dir-snapshot.bin",
+        ".nift/public/sidecar-cache.bin",
+        ".nift/public/u.info.json",
+        ".nift/public/developers.info.json",
+        ".nift/public/index.info.json",
+        ".nift/public/search.info.json",
+        ".nift/public/tracked-cache.bin"
+      ],
+      "missing_cache_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 3.816,
+        "stdout": "built /\n    \u21b3 page build metadata is missing\nbuilt u\n    \u21b3 page build metadata is missing\nbuilt search\n    \u21b3 page build metadata is missing\nbuilt about\n    \u21b3 page build metadata is missing\nbuilt rights\n    \u21b3 page build metadata is missing\nbuilt licences\n    \u21b3 page build metadata is missing\nbuilt developers\n    \u21b3 page build metadata is missing\n\ud83d\udce6 7 files rebuilt successfully\ntime taken: 3.807542 seconds\n",
+        "stderr": ""
+      },
+      "missing_cache_target_ok": true,
+      "corrupted_metadata": {
+        "file": ".nift/templates/developers.html.hash",
+        "rc": 0,
+        "seconds": 3.932,
+        "recovered": true,
+        "stderr_tail": ""
+      },
+      "interrupted_build": {
+        "still_running_at_terminate": true,
+        "rc": -15
+      },
+      "interrupted_recovery_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 20.939,
+        "stdout": "\ud83d\udce6 67809 files built successfully\ntime taken: 20.917134 seconds\n",
+        "stderr": "warning: unfinished build detected: a previous build was interrupted before it finished.\n  Recovering automatically: rebuilding every page and removing stale derived files (the same as nift build --repair).\n"
+      },
+      "interrupted_recovery_target_ok": true,
+      "incremental_prepare_recovery": {
+        "marker_ok": true,
+        "restore_ok": true,
+        "update_rc": 0,
+        "revert_rc": 0
+      }
+    },
+    "hybrid": {
+      "initial_full": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 16.159,
+        "stdout": "\ud83d\udce6 67809 files built successfully\ntime taken: 16.14928 seconds\n",
+        "stderr": ""
+      },
+      "warm_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 3.681,
+        "stdout": "\u2713 67809 tracked files are up to date\ntime taken: 3.673723 seconds\n",
+        "stderr": ""
+      },
+      "relocated_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 3.617,
+        "stdout": "\u2713 67809 tracked files are up to date\ntime taken: 3.61033 seconds\n",
+        "stderr": ""
+      },
+      "relocated_target_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "r/07/acm_2011.0004.0091"
+        ],
+        "rc": 0,
+        "seconds": 0.083,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.077285 seconds\n",
+        "stderr": ""
+      },
+      "relocated_output_hash_matches": true,
+      "mtime_touch": {
+        "files": 67809,
+        "seconds": 0.539
+      },
+      "changed_mtimes_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 18.175,
+        "stdout": "e\n  \u21b3 dependency changed: generated/data/routes/u/sil.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/silaf.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/silnmahtl.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/sla-sro.json \u2192 1 file\naffected files: r/0d/AAA.dickelea_ref65, r/5c/AAA.smithass_ref253, r/6b/AAA.richedga_ref923, r/98/AAA.browmilt_ref420, r/d0/AAA.richedga_ref467  +67804 more\n\ud83d\udce6 67809 files rebuilt successfully\ntime taken: 18.124749 seconds\n",
+        "stderr": ""
+      },
+      "changed_mtimes_output_hashes_match": true,
+      "missing_outputs_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 3.719,
+        "stdout": "built r/00/AAA.breumarc_ref2416\n    \u21b3 generated output is missing\nbuilt /\n    \u21b3 generated output is missing\nbuilt about\n    \u21b3 generated output is missing\nbuilt licences\n    \u21b3 generated output is missing\nbuilt developers\n    \u21b3 generated output is missing\n\ud83d\udce6 5 files rebuilt successfully\ntime taken: 3.710879 seconds\n",
+        "stderr": ""
+      },
+      "missing_outputs_restored": true,
+      "removed_cache_files": [
+        ".nift/public/licences.info.json",
+        ".nift/public/about.info.json",
+        ".nift/public/rights.info.json",
+        ".nift/public/dir-snapshot.bin",
+        ".nift/public/sidecar-cache.bin",
+        ".nift/public/u.info.json",
+        ".nift/public/developers.info.json",
+        ".nift/public/index.info.json",
+        ".nift/public/search.info.json",
+        ".nift/public/tracked-cache.bin"
+      ],
+      "missing_cache_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 3.914,
+        "stdout": "built /\n    \u21b3 page build metadata is missing\nbuilt u\n    \u21b3 page build metadata is missing\nbuilt search\n    \u21b3 page build metadata is missing\nbuilt about\n    \u21b3 page build metadata is missing\nbuilt rights\n    \u21b3 page build metadata is missing\nbuilt licences\n    \u21b3 page build metadata is missing\nbuilt developers\n    \u21b3 page build metadata is missing\n\ud83d\udce6 7 files rebuilt successfully\ntime taken: 3.904292 seconds\n",
+        "stderr": ""
+      },
+      "missing_cache_target_ok": true,
+      "corrupted_metadata": {
+        "file": ".nift/templates/developers.html.hash",
+        "rc": 0,
+        "seconds": 3.57,
+        "recovered": true,
+        "stderr_tail": ""
+      },
+      "interrupted_build": {
+        "still_running_at_terminate": true,
+        "rc": -15
+      },
+      "interrupted_recovery_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 20.071,
+        "stdout": "\ud83d\udce6 67809 files built successfully\ntime taken: 20.051324 seconds\n",
+        "stderr": "warning: unfinished build detected: a previous build was interrupted before it finished.\n  Recovering automatically: rebuilding every page and removing stale derived files (the same as nift build --repair).\n"
+      },
+      "interrupted_recovery_target_ok": true,
+      "incremental_prepare_recovery": {
+        "marker_ok": true,
+        "restore_ok": true,
+        "update_rc": 0,
+        "revert_rc": 0
+      }
+    }
+  },
+  "generated": "2026-12-25T13:40:54Z"
+}

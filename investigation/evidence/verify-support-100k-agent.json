@@ -1,0 +1,68 @@
+{
+  "mode": "agent",
+  "checks": {
+    "search": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "database": "/data/projects/agent/generated/search.sqlite",
+        "exists": true,
+        "records": 67758,
+        "database_bytes": 80863232,
+        "expected_records": 67758,
+        "duplicate_ids": 0,
+        "facet_sums": {
+          "ot": 59439,
+          "type": 67758,
+          "unit": 67758
+        },
+        "sample_fts_queries": 20,
+        "sample_fts_hits": 20,
+        "columns": [
+          "rid",
+          "id",
+          "url",
+          "unit",
+          "type",
+          "title",
+          "sub",
+          "ot",
+          "sets",
+          "places",
+          "topics"
+        ]
+      },
+      "seconds": 0.054
+    },
+    "sitemaps": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "base": "https://smithsonian-agent.lab.nift.dev",
+        "sitemap_files": 45,
+        "urls": 67809,
+        "unique_urls": 67809,
+        "duplicate_urls": 0,
+        "route_urls": 67809,
+        "route_records": 67758,
+        "route_pages": 51,
+        "route_duplicate_urls": 0,
+        "bad_xml": 0,
+        "missing_urls": 0,
+        "extra_urls": 0,
+        "sample_url_file_checks": 40,
+        "sample_url_missing_files": 0
+      },
+      "seconds": 0.701
+    },
+    "a11y": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "pages_checked": 66
+      },
+      "seconds": 0.021
+    }
+  },
+  "ok": true
+}

@@ -1,0 +1,67 @@
+{
+  "mode": "agent",
+  "seconds": 4.568,
+  "stages": {
+    "prepare": 1.877,
+    "nift_build": 1.74,
+    "search_build": 0.826,
+    "sitemaps": 0.123
+  },
+  "stage_rss_mib": {
+    "prepare": 536.441,
+    "nift_build": 15.418,
+    "search_build": 42.75,
+    "sitemaps": 14.75
+  },
+  "detail": {
+    "prepare": {
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/10k-agent/scripts/prepare.py",
+        "--raw",
+        "/data/subset10k",
+        "--workers",
+        "6"
+      ],
+      "seconds": 1.877,
+      "stdout_tail": "{\n  \"files\": 45,\n  \"occurrences\": 9983,\n  \"duplicate_ids\": 2,\n  \"skip_entries\": 2,\n  \"seconds\": 0.068,\n  \"raw\": \"/data/subset10k\"\n}\n",
+      "stderr_tail": "prepared 9981 records, 0 collection pages in 1.1s\n",
+      "max_rss_mib": 536.441,
+      "time_elapsed": "0:01.87"
+    },
+    "nift_build": {
+      "command": [
+        "/root/bin/nift",
+        "build",
+        "--all"
+      ],
+      "seconds": 1.74,
+      "stdout_tail": "\ud83d\udce6 10032 files built successfully\ntime taken: 1.733508 seconds\n",
+      "stderr_tail": "",
+      "max_rss_mib": 15.418,
+      "time_elapsed": "0:01.73"
+    },
+    "search_build": {
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/10k-agent/scripts/build_search.py"
+      ],
+      "seconds": 0.826,
+      "stdout_tail": "d nmnhbotany: 2641 rows\nindexed nmnheducation: 5 rows\nindexed nmnhento: 500 rows\nindexed nmnhfishes: 290 rows\nindexed nmnhherps: 369 rows\nindexed nmnhinv: 1178 rows\nindexed nmnhmammals: 356 rows\nindexed nmnhminsci: 257 rows\nindexed nmnhpaleo: 432 rows\nindexed npg: 7 rows\nindexed npm: 6 rows\nindexed npma: 1 rows\nindexed nzp: 1 rows\nindexed ofeo-sg: 12 rows\nindexed saam: 7 rows\nindexed si: 1 rows\nindexed sia: 506 rows\nindexed sil: 537 rows\nindexed silaf: 37 rows\nindexed silnmahtl: 19 rows\nindexed sla-sro: 62 rows\n{\n  \"database\": \"/data/projects/10k-agent/generated/search.sqlite\",\n  \"bytes\": 14905344,\n  \"records\": 9981,\n  \"units\": 44,\n  \"seconds\": 0.763,\n  \"schema\": \"agent compact: records + contentless FTS5 + minimal facets\",\n  \"facets\": {\n    \"unit\": 44,\n    \"type\": 3,\n    \"ot\": 1923\n  }\n}\n",
+      "stderr_tail": "",
+      "max_rss_mib": 42.75,
+      "time_elapsed": "0:00.82"
+    },
+    "sitemaps": {
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/10k-agent/scripts/build_sitemaps.py"
+      ],
+      "seconds": 0.123,
+      "stdout_tail": "{\n  \"base\": \"https://smithsonian-agent.lab.nift.dev\",\n  \"mode\": \"full\",\n  \"units\": [],\n  \"pages\": false,\n  \"urls_written\": 10032,\n  \"total_urls\": 10032,\n  \"sitemap_files\": 45,\n  \"index_bytes\": 4469,\n  \"total_bytes\": 83663,\n  \"seconds\": 0.071\n}\n",
+      "stderr_tail": "",
+      "max_rss_mib": 14.75,
+      "time_elapsed": "0:00.12"
+    }
+  }
+}

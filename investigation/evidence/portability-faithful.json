@@ -1,0 +1,370 @@
+{
+  "mode": "faithful",
+  "source_project": "/data/projects/faithful",
+  "target": "object/acm_2011.0004.0091",
+  "modes": {
+    "modified": {
+      "initial_full": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 20.712,
+        "stdout": "\ud83d\udce6 78598 files built successfully\ntime taken: 20.70198 seconds\n",
+        "stderr": ""
+      },
+      "warm_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.306,
+        "stdout": "\u2713 78598 tracked files are up to date\ntime taken: 0.300931 seconds\n",
+        "stderr": ""
+      },
+      "relocated_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.238,
+        "stdout": "\u2713 78598 tracked files are up to date\ntime taken: 0.233132 seconds\n",
+        "stderr": ""
+      },
+      "relocated_target_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "object/acm_2011.0004.0091"
+        ],
+        "rc": 0,
+        "seconds": 0.157,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.151274 seconds\n",
+        "stderr": ""
+      },
+      "relocated_output_hash_matches": true,
+      "mtime_touch": {
+        "files": 78598,
+        "seconds": 0.603
+      },
+      "changed_mtimes_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 16.923,
+        "stdout": "nerated/data/routes/object/slasro_99680.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/object/slasro_99796.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/rights.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/search.json \u2192 1 file\naffected files: object/AAA.dickelea_ref65, object/AAA.smithass_ref253, object/AAA.richedga_ref923, object/AAA.browmilt_ref420, object/AAA.richedga_ref467  +78593 more\n\ud83d\udce6 78598 files rebuilt successfully\ntime taken: 16.848311 seconds\n",
+        "stderr": ""
+      },
+      "changed_mtimes_output_hashes_match": true,
+      "missing_outputs_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.315,
+        "stdout": "7d7415880a\n    \u21b3 generated output is missing\nbuilt collections/aaa/see-more-items-in-55-mercer-artists-inc-records-series-1-administrativ-1c49842fba\n    \u21b3 generated output is missing\nbuilt collections/aaa/see-more-items-in-a-g-abel-george-warshawsky-papers-3327588b28\n    \u21b3 generated output is missing\nbuilt collections/aaa/see-more-items-in-a-g-abel-george-warshawsky-papers-series-7-sketchboo-ce46e209b1\n    \u21b3 generated output is missing\n\ud83d\udce6 5 files rebuilt successfully\ntime taken: 0.308404 seconds\n",
+        "stderr": ""
+      },
+      "missing_outputs_restored": true,
+      "removed_cache_files": [
+        ".nift/public/authoritative-metadata",
+        ".nift/public/dir-snapshot.bin",
+        ".nift/public/sidecar-cache.bin",
+        ".nift/public/page-cache.bin",
+        ".nift/public/tracked-cache.bin",
+        ".nift/generated/data/routes/collections/npma/see-more-items-in-howard-koslow-collection-series-2-cachet-art-consist-537de88d95.json.hash"
+      ],
+      "missing_cache_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 18.902,
+        "stdout": "rebuild causes:\n  \u21b3 page build metadata is missing \u2192 78598 files\naffected files: object/AAA.dickelea_ref65, object/AAA.smithass_ref253, object/AAA.richedga_ref923, object/AAA.browmilt_ref420, object/AAA.richedga_ref467  +78593 more\n\ud83d\udce6 78598 files rebuilt successfully\ntime taken: 18.889506 seconds\n",
+        "stderr": ""
+      },
+      "missing_cache_target_ok": true,
+      "corrupted_metadata": {
+        "file": ".nift/templates/developers.html.hash",
+        "rc": 0,
+        "seconds": 0.327,
+        "recovered": true,
+        "stderr_tail": ""
+      },
+      "interrupted_build": {
+        "still_running_at_terminate": true,
+        "rc": -15
+      },
+      "interrupted_recovery_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 23.989,
+        "stdout": "\ud83d\udce6 78598 files built successfully\ntime taken: 23.967167 seconds\n",
+        "stderr": "warning: unfinished build detected: a previous build was interrupted before it finished.\n  Recovering automatically: rebuilding every page and removing stale derived files (the same as nift build --repair).\n"
+      },
+      "interrupted_recovery_target_ok": true,
+      "incremental_prepare_recovery": {
+        "marker_ok": true,
+        "restore_ok": true,
+        "update_rc": 0,
+        "revert_rc": 0
+      }
+    },
+    "hash": {
+      "initial_full": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 23.151,
+        "stdout": "\ud83d\udce6 78598 files built successfully\ntime taken: 23.139295 seconds\n",
+        "stderr": ""
+      },
+      "warm_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 4.482,
+        "stdout": "\u2713 78598 tracked files are up to date\ntime taken: 4.475001 seconds\n",
+        "stderr": ""
+      },
+      "relocated_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 4.356,
+        "stdout": "\u2713 78598 tracked files are up to date\ntime taken: 4.348861 seconds\n",
+        "stderr": ""
+      },
+      "relocated_target_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "object/acm_2011.0004.0091"
+        ],
+        "rc": 0,
+        "seconds": 0.21,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.204291 seconds\n",
+        "stderr": ""
+      },
+      "relocated_output_hash_matches": true,
+      "mtime_touch": {
+        "files": 78598,
+        "seconds": 0.676
+      },
+      "changed_mtimes_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 4.377,
+        "stdout": "\u2713 78598 tracked files are up to date\ntime taken: 4.368517 seconds\n",
+        "stderr": ""
+      },
+      "changed_mtimes_output_hashes_match": true,
+      "missing_outputs_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 4.583,
+        "stdout": "-7d7415880a\n    \u21b3 generated output is missing\nbuilt collections/aaa/see-more-items-in-55-mercer-artists-inc-records-series-1-administrativ-1c49842fba\n    \u21b3 generated output is missing\nbuilt collections/aaa/see-more-items-in-a-g-abel-george-warshawsky-papers-3327588b28\n    \u21b3 generated output is missing\nbuilt collections/aaa/see-more-items-in-a-g-abel-george-warshawsky-papers-series-7-sketchboo-ce46e209b1\n    \u21b3 generated output is missing\n\ud83d\udce6 5 files rebuilt successfully\ntime taken: 4.57211 seconds\n",
+        "stderr": ""
+      },
+      "missing_outputs_restored": true,
+      "removed_cache_files": [
+        ".nift/public/licences.info.json",
+        ".nift/public/about.info.json",
+        ".nift/public/institutions.info.json",
+        ".nift/public/rights.info.json",
+        ".nift/public/dir-snapshot.bin",
+        ".nift/public/sidecar-cache.bin",
+        ".nift/public/developers.info.json",
+        ".nift/public/index.info.json",
+        ".nift/public/search.info.json",
+        ".nift/public/tracked-cache.bin"
+      ],
+      "missing_cache_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 4.274,
+        "stdout": "tions\n    \u21b3 page build metadata is missing\nbuilt search\n    \u21b3 page build metadata is missing\nbuilt about\n    \u21b3 page build metadata is missing\nbuilt rights\n    \u21b3 page build metadata is missing\nbuilt licences\n    \u21b3 page build metadata is missing\nbuilt developers\n    \u21b3 page build metadata is missing\nbuilt collections/npma/see-more-items-in-howard-koslow-collection-series-2-cachet-art-consist-537de88d95\n    \u21b3 page build metadata is missing\n\ud83d\udce6 8 files rebuilt successfully\ntime taken: 4.264138 seconds\n",
+        "stderr": ""
+      },
+      "missing_cache_target_ok": true,
+      "corrupted_metadata": {
+        "file": ".nift/templates/developers.html.hash",
+        "rc": 0,
+        "seconds": 3.915,
+        "recovered": true,
+        "stderr_tail": ""
+      },
+      "interrupted_build": {
+        "still_running_at_terminate": true,
+        "rc": -15
+      },
+      "interrupted_recovery_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 27.57,
+        "stdout": "\ud83d\udce6 78598 files built successfully\ntime taken: 27.547872 seconds\n",
+        "stderr": "warning: unfinished build detected: a previous build was interrupted before it finished.\n  Recovering automatically: rebuilding every page and removing stale derived files (the same as nift build --repair).\n"
+      },
+      "interrupted_recovery_target_ok": true,
+      "incremental_prepare_recovery": {
+        "marker_ok": true,
+        "restore_ok": true,
+        "update_rc": 0,
+        "revert_rc": 0
+      }
+    },
+    "hybrid": {
+      "initial_full": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 23.579,
+        "stdout": "\ud83d\udce6 78598 files built successfully\ntime taken: 23.568444 seconds\n",
+        "stderr": ""
+      },
+      "warm_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 4.357,
+        "stdout": "\u2713 78598 tracked files are up to date\ntime taken: 4.349011 seconds\n",
+        "stderr": ""
+      },
+      "relocated_noop": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 4.242,
+        "stdout": "\u2713 78598 tracked files are up to date\ntime taken: 4.234728 seconds\n",
+        "stderr": ""
+      },
+      "relocated_target_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build",
+          "object/acm_2011.0004.0091"
+        ],
+        "rc": 0,
+        "seconds": 0.247,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.240721 seconds\n",
+        "stderr": ""
+      },
+      "relocated_output_hash_matches": true,
+      "mtime_touch": {
+        "files": 78598,
+        "seconds": 0.735
+      },
+      "changed_mtimes_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 25.805,
+        "stdout": "nerated/data/routes/object/slasro_99680.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/object/slasro_99796.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/rights.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/search.json \u2192 1 file\naffected files: object/AAA.dickelea_ref65, object/AAA.smithass_ref253, object/AAA.richedga_ref923, object/AAA.browmilt_ref420, object/AAA.richedga_ref467  +78593 more\n\ud83d\udce6 78598 files rebuilt successfully\ntime taken: 25.744886 seconds\n",
+        "stderr": ""
+      },
+      "changed_mtimes_output_hashes_match": true,
+      "missing_outputs_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 4.227,
+        "stdout": "7d7415880a\n    \u21b3 generated output is missing\nbuilt collections/aaa/see-more-items-in-55-mercer-artists-inc-records-series-1-administrativ-1c49842fba\n    \u21b3 generated output is missing\nbuilt collections/aaa/see-more-items-in-a-g-abel-george-warshawsky-papers-3327588b28\n    \u21b3 generated output is missing\nbuilt collections/aaa/see-more-items-in-a-g-abel-george-warshawsky-papers-series-7-sketchboo-ce46e209b1\n    \u21b3 generated output is missing\n\ud83d\udce6 5 files rebuilt successfully\ntime taken: 4.218774 seconds\n",
+        "stderr": ""
+      },
+      "missing_outputs_restored": true,
+      "removed_cache_files": [
+        ".nift/public/licences.info.json",
+        ".nift/public/about.info.json",
+        ".nift/public/institutions.info.json",
+        ".nift/public/rights.info.json",
+        ".nift/public/dir-snapshot.bin",
+        ".nift/public/sidecar-cache.bin",
+        ".nift/public/developers.info.json",
+        ".nift/public/index.info.json",
+        ".nift/public/search.info.json",
+        ".nift/public/tracked-cache.bin"
+      ],
+      "missing_cache_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 4.373,
+        "stdout": "tions\n    \u21b3 page build metadata is missing\nbuilt search\n    \u21b3 page build metadata is missing\nbuilt about\n    \u21b3 page build metadata is missing\nbuilt rights\n    \u21b3 page build metadata is missing\nbuilt licences\n    \u21b3 page build metadata is missing\nbuilt developers\n    \u21b3 page build metadata is missing\nbuilt collections/npma/see-more-items-in-howard-koslow-collection-series-2-cachet-art-consist-537de88d95\n    \u21b3 page build metadata is missing\n\ud83d\udce6 8 files rebuilt successfully\ntime taken: 4.362686 seconds\n",
+        "stderr": ""
+      },
+      "missing_cache_target_ok": true,
+      "corrupted_metadata": {
+        "file": ".nift/templates/developers.html.hash",
+        "rc": 0,
+        "seconds": 4.192,
+        "recovered": true,
+        "stderr_tail": ""
+      },
+      "interrupted_build": {
+        "still_running_at_terminate": true,
+        "rc": -15
+      },
+      "interrupted_recovery_build": {
+        "cmd": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 29.261,
+        "stdout": "\ud83d\udce6 78598 files built successfully\ntime taken: 29.238801 seconds\n",
+        "stderr": "warning: unfinished build detected: a previous build was interrupted before it finished.\n  Recovering automatically: rebuilding every page and removing stale derived files (the same as nift build --repair).\n"
+      },
+      "interrupted_recovery_target_ok": true,
+      "incremental_prepare_recovery": {
+        "marker_ok": true,
+        "restore_ok": true,
+        "update_rc": 0,
+        "revert_rc": 0
+      }
+    }
+  },
+  "generated": "2026-12-25T13:32:46Z"
+}

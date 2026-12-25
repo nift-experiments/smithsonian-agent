@@ -151,6 +151,7 @@ func main() {
 		sample               int
 		workers              int
 		skipOutputs          bool
+		fastFiles            bool
 	}
 	flag.StringVar(&opt.root, "root", ".", "project root")
 	flag.StringVar(&opt.raw, "raw", "", "raw root")
@@ -159,6 +160,7 @@ func main() {
 	flag.IntVar(&opt.sample, "sample", 240, "deterministic sample target")
 	flag.IntVar(&opt.workers, "workers", 0, "workers")
 	flag.BoolVar(&opt.skipOutputs, "skip-outputs", false, "skip output HTML existence scan")
+	flag.BoolVar(&opt.fastFiles, "fast-files", false, "verify per-shard file counts plus sampled stat instead of 34M random stats")
 	flag.Parse()
 	if opt.out == "" {
 		opt.out = filepath.Join(opt.root, "generated", "verify-go-report.json")
@@ -295,6 +297,9 @@ func main() {
 		}
 	}
 	rawDups := rawRecords - int64(len(canonical))
+	canonical = nil
+	samplesByRID = nil
+	runtime.GC()
 	rawScanSec := time.Since(t0).Seconds()
 	fmt.Fprintf(os.Stderr, "raw scan: %d records, %d unique, %d dup, %d invalid in %.1fs\n", rawRecords, len(expected), rawDups, rawInvalid, rawScanSec)
 
@@ -347,6 +352,62 @@ func main() {
 	// context + output existence parallel
 	tFiles := time.Now()
 	var missingCtx, missingOut, checkedCtx, checkedOut int64
+	var extraCtx, extraOut int64
+	if opt.fastFiles {
+		// Count expected names per shard directory, list actual directory entries
+		// sequentially, compare counts, and stat a deterministic sample.
+		expCtx := map[string]int{}
+		expOut := map[string]int{}
+		for n := range expected {
+			dir := filepath.Dir(n)
+			expCtx[dir]++
+			if !opt.skipOutputs { expOut[dir]++ }
+		}
+		for dir, want := range expCtx {
+			entries, err := os.ReadDir(filepath.Join(opt.root, "generated", "data", "routes", dir))
+			got := 0
+			if err == nil {
+				for _, e := range entries {
+					if !e.IsDir() && strings.HasSuffix(e.Name(), ".json") { got++ }
+				}
+			}
+			checkedCtx += int64(got)
+			if got < want { missingCtx += int64(want - got) }
+			if got > want { extraCtx += int64(got - want) }
+		}
+		if !opt.skipOutputs {
+			for dir, want := range expOut {
+				entries, err := os.ReadDir(filepath.Join(opt.root, "public", dir))
+				got := 0
+				if err == nil {
+					for _, e := range entries {
+						if !e.IsDir() && strings.HasSuffix(e.Name(), ".html") { got++ }
+					}
+				}
+				checkedOut += int64(got)
+				if got < want { missingOut += int64(want - got) }
+				if got > want { extraOut += int64(got - want) }
+			}
+		}
+		// deterministic sample stat (up to ~5000 names)
+		sampleN := 5000
+		if len(expected) < sampleN { sampleN = len(expected) }
+		if sampleN > 0 {
+			step := len(expected) / sampleN
+			if step < 1 { step = 1 }
+			idx := 0
+			for n := range expected {
+				if idx%step == 0 {
+					if _, err := os.Stat(ctxPath(opt.root, opt.mode, n)); err != nil { missingCtx++ }
+					if !opt.skipOutputs {
+						if _, err := os.Stat(filepath.Join(opt.root, "public", n+".html")); err != nil { missingOut++ }
+					}
+				}
+				idx++
+			}
+		}
+		fmt.Fprintf(os.Stderr, "files(fast): shard counts checked ctx=%d missing=%d extra=%d; out=%d missing=%d extra=%d in %.1fs\n", checkedCtx, missingCtx, extraCtx, checkedOut, missingOut, extraOut, time.Since(tFiles).Seconds())
+	}
 	checkFiles := func(workers int, checkOut bool) {
 		ch := make(chan string, workers*4)
 		var wg2 sync.WaitGroup
@@ -374,8 +435,10 @@ func main() {
 		close(ch)
 		wg2.Wait()
 	}
-	checkFiles(opt.workers*2, !opt.skipOutputs)
-	fmt.Fprintf(os.Stderr, "files: ctx checked=%d missing=%d; out checked=%d missing=%d in %.1fs\n", checkedCtx, missingCtx, checkedOut, missingOut, time.Since(tFiles).Seconds())
+	if !opt.fastFiles {
+		checkFiles(opt.workers*2, !opt.skipOutputs)
+		fmt.Fprintf(os.Stderr, "files: ctx checked=%d missing=%d; out checked=%d missing=%d in %.1fs\n", checkedCtx, missingCtx, checkedOut, missingOut, time.Since(tFiles).Seconds())
+	}
 
 	// routes verification
 	tRoutes := time.Now()
@@ -619,6 +682,8 @@ func main() {
 	if trackedDup > 0 { failures = append(failures, fmt.Sprintf("duplicate tracked: %d", trackedDup)) }
 	if missingCtx > 0 { failures = append(failures, fmt.Sprintf("missing contexts: %d", missingCtx)) }
 	if missingOut > 0 { failures = append(failures, fmt.Sprintf("missing outputs: %d", missingOut)) }
+	if extraCtx > 0 { failures = append(failures, fmt.Sprintf("extra contexts: %d", extraCtx)) }
+	if extraOut > 0 { failures = append(failures, fmt.Sprintf("extra outputs: %d", extraOut)) }
 	if routeMissing > 0 { failures = append(failures, fmt.Sprintf("missing routes: %d", routeMissing)) }
 	if routeExtra > 0 { failures = append(failures, fmt.Sprintf("extra routes: %d", routeExtra)) }
 	if routeDup > 0 { failures = append(failures, fmt.Sprintf("duplicate routes: %d", routeDup)) }
@@ -633,8 +698,9 @@ func main() {
 		"raw_invalid": rawInvalid, "units": unitCounts, "types": typeCounts,
 		"tracked_records": trackedTotal, "tracked_pages": pageCount, "tracked_duplicates": trackedDup,
 		"missing_tracked": missingTracked, "extra_tracked": extraTracked,
-		"contexts_checked": checkedCtx, "missing_contexts": missingCtx,
-		"outputs_checked": checkedOut, "missing_outputs": missingOut,
+		"contexts_checked": checkedCtx, "missing_contexts": missingCtx, "extra_contexts": extraCtx,
+		"outputs_checked": checkedOut, "missing_outputs": missingOut, "extra_outputs": extraOut,
+		"file_check_mode": func() string { if opt.fastFiles { return "fast-shard-counts+sample" }; return "exhaustive-stat" }(),
 		"route_lines": routeLines, "routes_seen": len(routesSeen), "missing_routes": routeMissing,
 		"extra_routes": routeExtra, "duplicate_routes": routeDup, "bad_route_urls": routeBadURL,
 		"page_routes": pageRouteCount, "page_route_extra": pageRouteExtra,

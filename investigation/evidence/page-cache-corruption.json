@@ -1,0 +1,20 @@
+{
+ "faithful": {
+  "file": ".nift/public/page-cache.bin",
+  "corrupted_bytes": 104,
+  "rc": 0,
+  "seconds": 46.428,
+  "stdout_tail": "rebuild causes:\n  \u21b3 consolidated page build metadata is missing or corrupt \u2192 78598 files\naffected files: object/AAA.dickelea_ref65, object/AAA.smithass_ref253, object/AAA.richedga_ref923, object/AAA.browmilt_ref420, object/AAA.richedga_ref467  +78593 more\n\ud83d\udce6 78598 files rebuilt successfully\ntime taken: 46.415587 seconds\n",
+  "stderr_tail": "",
+  "target_exists": true
+ },
+ "agent": {
+  "file": ".nift/public/page-cache.bin",
+  "corrupted_bytes": 104,
+  "rc": 0,
+  "seconds": 40.387,
+  "stdout_tail": "rebuild causes:\n  \u21b3 consolidated page build metadata is missing or corrupt \u2192 67809 files\naffected files: r/0d/AAA.dickelea_ref65, r/5c/AAA.smithass_ref253, r/6b/AAA.richedga_ref923, r/98/AAA.browmilt_ref420, r/d0/AAA.richedga_ref467  +67804 more\n\ud83d\udce6 67809 files rebuilt successfully\ntime taken: 40.3753 seconds\n",
+  "stderr_tail": "",
+  "target_exists": true
+ }
+}

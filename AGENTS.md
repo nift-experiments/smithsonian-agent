@@ -21,3 +21,16 @@ Run the required parity/build checks before checkpoint commits.
 Update HANDOVER.md and investigation/STATUS.md after meaningful checkpoints.
 Do not declare completion without clean-checkout verification.
 <!-- nift:migration:end -->
+
+<!-- project-specific:migration -->
+## Project-specific instructions — Smithsonian Open Access experiment (agent)
+
+- This is an unofficial Nift Labs migration experiment; never imply affiliation with or endorsement by the Smithsonian Institution.
+- Pinned source is the public Smithsonian Open Access S3 metadata repository (`smithsonian-open-access`, `metadata/edan/`). Do not fetch live `collections.si.edu`, `si.edu` pages, `api.si.edu` or media binaries. Use `scripts/fetch_data.py` and the pinned snapshot.
+- Do not download, store, redistribute or hotlink media binaries; metadata and usage statements only.
+- Run `python3 scripts/fetch_data.py`, then `python3 scripts/prepare.py --raw /data/raw/metadata/edan --workers 6`, then `NIFT_BIN=/root/bin/nift python3 scripts/build.py --cold --raw /data/raw/metadata/edan --workers 6`, then `python3 scripts/verify.py --raw /data/raw/metadata/edan --sample 240` before checkpoint commits.
+- Preparation (`scripts/prepare_go`) and template rendering are separate measured stages. Do not move HTML page generation out of Nift into Go or Python; do not hardcode generated pages.
+- Nift is released v4.21.0 unchanged. Document reproducible core bottlenecks in `investigation/`; do not modify Nift core or depend on an unreleased version.
+- Never commit raw snapshots, `generated/`, `public/` output, `.nift/tracked.json`, search databases or evidence binaries larger than compact JSON. Commit scripts, templates, static assets, `.nift/config.json`, docs and compact evidence JSON.
+- Licence: AGPL-3.0-or-later for experiment code; upstream metadata attribution and CC0/rights statements preserved. See `docs/DATA-AND-RIGHTS.md` and `ATTRIBUTION.md`.
+<!-- /project-specific:migration -->

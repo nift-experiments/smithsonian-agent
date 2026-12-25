@@ -1,0 +1,41 @@
+{
+  "mode": "agent",
+  "project": "/data/projects/agent",
+  "nift": "/root/bin/nift",
+  "generated": "2026-12-25T13:25:35Z",
+  "scenarios": {
+    "css": {
+      "css_edit_wall_s": 0.0003,
+      "marker_present_static": true,
+      "noop_nift_after_css_s": 0.376,
+      "note": "CSS is a static asset in public/assets; pages reference it via @path and do not inline it, so no page rebuild is required."
+    },
+    "fully_dirty": {
+      "touched_contexts": 67809,
+      "touch_s": 0.552,
+      "incremental": {
+        "command": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 10.721,
+        "stdout_tail": "ated/data/routes/u/si.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/sia.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/sil.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/silaf.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/silnmahtl.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/sla-sro.json \u2192 1 file\naffected files: r/0d/AAA.dickelea_ref65, r/5c/AAA.smithass_ref253, r/6b/AAA.richedga_ref923, r/98/AAA.browmilt_ref420, r/d0/AAA.richedga_ref467  +67804 more\n\ud83d\udce6 67809 files rebuilt successfully\ntime taken: 10.657304 seconds\n",
+        "stderr_tail": "",
+        "max_rss_mib": 151.609
+      },
+      "forced_full": {
+        "command": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 10.608,
+        "stdout_tail": "\ud83d\udce6 67809 files built successfully\ntime taken: 10.596965 seconds\n",
+        "stderr_tail": "",
+        "max_rss_mib": 73.133
+      }
+    }
+  }
+}

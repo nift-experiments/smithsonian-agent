@@ -1,0 +1,74 @@
+{
+  "generated": "2026-12-25T19:26:14Z",
+  "hosts": [
+    {
+      "name": "faithful",
+      "label": "nift-smithsonian",
+      "id": 114772796,
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "ip": "172.105.174.39",
+      "created": "2026-12-25T11:21:07",
+      "hours": 8.01,
+      "cost_usd": 1.15,
+      "status": "deleted; API GET confirmed HTTP 404"
+    },
+    {
+      "name": "agent",
+      "label": "nift-smithsonian-agent",
+      "id": 114776590,
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "ip": "172.105.183.196",
+      "created": "2026-12-25T12:17:20",
+      "hours": 7.08,
+      "cost_usd": 1.02,
+      "status": "deleted; API GET confirmed HTTP 404"
+    },
+    {
+      "name": "bench",
+      "label": "nift-smithsonian-bench",
+      "id": 114780115,
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "ip": "172.105.178.65",
+      "created": "2026-12-25T13:06:31",
+      "hours": 6.26,
+      "cost_usd": 0.9,
+      "status": "deleted; API GET confirmed HTTP 404"
+    }
+  ],
+  "volumes": [
+    {
+      "name": "faithful",
+      "id": 20017305,
+      "size_gb": 1024,
+      "hours": 7.99,
+      "cost_usd": 1.12,
+      "status": "deleted; API GET confirmed HTTP 404"
+    },
+    {
+      "name": "agent",
+      "id": 20017955,
+      "size_gb": 1024,
+      "hours": 7.06,
+      "cost_usd": 0.99,
+      "status": "deleted; API GET confirmed HTTP 404"
+    },
+    {
+      "name": "bench",
+      "id": 20018701,
+      "size_gb": 1024,
+      "hours": 6.24,
+      "cost_usd": 0.88,
+      "status": "deleted; API GET confirmed HTTP 404"
+    }
+  ],
+  "price": {
+    "host_hour_usd": 0.144,
+    "volume_1024gb_hour_usd": 0.140274
+  },
+  "total_instance_hours": 21.35,
+  "estimated_total_cost_usd": 6.06,
+  "note": "Estimated from Linode list prices for g6-standard-6 ($0.144/h) and 1024 GB block storage ($0.10/GB/month, 730 h/month). Account un-invoiced balance includes unrelated instances; use this campaign estimate for attribution."
+}

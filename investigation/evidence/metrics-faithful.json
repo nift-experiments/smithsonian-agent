@@ -1,0 +1,266 @@
+{
+  "mode": "faithful",
+  "project": "/data/projects/faithful",
+  "generated": "2026-12-25T19:13:53Z",
+  "sizes": {
+    "raw_metadata": {
+      "bytes": 48790489839,
+      "files": 13568,
+      "path": "/data/raw/metadata/edan"
+    },
+    "contexts": {
+      "bytes": 65164756397,
+      "files": 17497981,
+      "path": "/data/projects/faithful/generated/data/routes"
+    },
+    "search_source": {
+      "bytes": 43194342309,
+      "files": 52,
+      "path": "/data/projects/faithful/generated/search"
+    },
+    "routes": {
+      "bytes": 2956054467,
+      "files": 54,
+      "path": "/data/projects/faithful/generated/routes"
+    },
+    "public": {
+      "bytes": 152894609540,
+      "files": 17498369,
+      "path": "/data/projects/faithful/public"
+    },
+    "nift_state": {
+      "bytes": 7892298351,
+      "files": 9,
+      "path": "/data/projects/faithful/.nift"
+    },
+    "search_database": {
+      "bytes": 18059042816,
+      "files": 1,
+      "path": "/data/projects/faithful/generated/search.sqlite"
+    },
+    "tracked_json": {
+      "bytes": 1803915399,
+      "files": 1,
+      "path": "/data/projects/faithful/.nift/tracked.json"
+    },
+    "stats_json": {
+      "bytes": 114580580,
+      "files": 1,
+      "path": "/data/projects/faithful/generated/stats.json"
+    }
+  },
+  "nift_files": [
+    {
+      "path": ".nift/.lock",
+      "bytes": 99
+    },
+    {
+      "path": ".nift/config.json",
+      "bytes": 239
+    },
+    {
+      "path": ".nift/public/authoritative-metadata",
+      "bytes": 31
+    },
+    {
+      "path": ".nift/public/dir-snapshot.bin",
+      "bytes": 4365
+    },
+    {
+      "path": ".nift/public/page-cache-delta.bin",
+      "bytes": 574239
+    },
+    {
+      "path": ".nift/public/page-cache.bin",
+      "bytes": 4826396790
+    },
+    {
+      "path": ".nift/public/sidecar-cache.bin",
+      "bytes": 4433
+    },
+    {
+      "path": ".nift/public/tracked-cache.bin",
+      "bytes": 1261402756
+    },
+    {
+      "path": ".nift/tracked.json",
+      "bytes": 1803915399
+    }
+  ],
+  "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc        991G  476G  465G  51% /data",
+  "df_i": "Filesystem        Inodes    IUsed    IFree IUse% Mounted on\n/dev/sdc       134217728 47084324 87133404   36% /data",
+  "host": {
+    "uname": "Linux localhost 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "nproc": "6",
+    "meminfo_head": "total        used        free      shared  buff/cache   available\nMem:           15992        1317         279           0       14953       14675\nSwap:          12783          47       12736"
+  },
+  "note": "Faithful context size excludes stale flat pre-route context files outside active unit-sharded directories (a failed early preparation attempt left them outside the published tree; they were being removed when measured). Active published tree uses unit-sharded contexts.",
+  "prepare-report": {
+    "collection_pages": 141175,
+    "collections_indexed": 141149,
+    "engine": "go",
+    "limit": 0,
+    "mode": "faithful",
+    "raw": "/data/raw/metadata/edan",
+    "records": 17356747,
+    "routes": 17497981,
+    "seconds": 1245.161,
+    "skipped_duplicates": 4723,
+    "skipped_invalid": 0,
+    "types": {
+      "ead_collection": 26868,
+      "ead_component": 2800929,
+      "edanmdm": 14528950
+    },
+    "units": 52,
+    "version": "v4.21.0",
+    "workers": 6
+  },
+  "build-report": {
+    "mode": "faithful",
+    "seconds": 12981.69,
+    "stages": {
+      "prepare": 1246.583,
+      "nift_build": 9146.64,
+      "search_build": 2484.591,
+      "sitemaps": 103.785
+    },
+    "stage_rss_mib": {
+      "prepare": 3706.582,
+      "nift_build": 10573.684,
+      "search_build": 398.316,
+      "sitemaps": 561.766
+    },
+    "detail": {
+      "prepare": {
+        "command": [
+          "/usr/bin/python3",
+          "/data/projects/faithful/scripts/prepare.py",
+          "--raw",
+          "/data/raw/metadata/edan",
+          "--workers",
+          "6"
+        ],
+        "seconds": 1246.583,
+        "stdout_tail": "",
+        "stderr_tail": "1 records...\nprepared 11250870 records...\nprepared 11502791 records...\nprepared 11756730 records...\nprepared 12003002 records...\nprepared 12257803 records...\nprepared 12504628 records...\nprepared 12751783 records...\nprepared 13006649 records...\nprepared 13253267 records...\nprepared 13502356 records...\nprepared 13751155 records...\nprepared 14001184 records...\nprepared 14251762 records...\nprepared 14500310 records...\nprepared 14750214 records...\nprepared 15001526 records...\nprepared 15252455 records...\nprepared 15501953 records...\nprepared 15752929 records...\nprepared 16001185 records...\nprepared 16251737 records...\nprepared 16501356 records...\nprepared 16750197 records...\nprepared 17003535 records...\nprepared 17250099 records...\nprepared 17356747 records, 141175 collection pages in 1245.2s\n",
+        "max_rss_mib": 3706.582,
+        "time_elapsed": "20:46.54"
+      },
+      "nift_build": {
+        "command": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "seconds": 9146.64,
+        "stdout_tail": "\ud83d\udce6 17497981 files built successfully\ntime taken: 9143.842823 seconds\n",
+        "stderr_tail": "",
+        "max_rss_mib": 10573.684,
+        "time_elapsed": "2:32:26"
+      },
+      "search_build": {
+        "command": [
+          "/usr/bin/python3",
+          "/data/projects/faithful/scripts/build_search.py"
+        ],
+        "seconds": 2484.591,
+        "stdout_tail": "782 rows\nindexed nmnhpaleo: 746688 rows\nindexed npg: 16273 rows\nindexed npgcap: 2 rows\nindexed npm: 11688 rows\nindexed npma: 1812 rows\nindexed nzp: 1061 rows\nindexed ocio-dpo3d: 116 rows\nindexed ofeo-sg: 23680 rows\nindexed saam: 14758 rows\nindexed saampaik: 410 rows\nindexed sc: 141 rows\nindexed si: 110 rows\nindexed sia: 869068 rows\nindexed sil: 938754 rows\nindexed silaf: 64559 rows\nindexed silnmahtl: 34666 rows\nindexed silsro: 605 rows\nindexed sla-sro: 103147 rows\n{\n  \"database\": \"/data/projects/faithful/generated/search.sqlite\",\n  \"bytes\": 18059042816,\n  \"records\": 17356747,\n  \"units\": 52,\n  \"seconds\": 2484.385,\n  \"schema\": \"faithful: records + contentless FTS5 (contentless_delete=1) + global facets\",\n  \"facets\": {\n    \"unit\": 52,\n    \"type\": 3,\n    \"ot\": 650791,\n    \"coll\": 148836\n  }\n}\n",
+        "stderr_tail": "",
+        "max_rss_mib": 398.316,
+        "time_elapsed": "41:24.57"
+      },
+      "sitemaps": {
+        "command": [
+          "/usr/bin/python3",
+          "/data/projects/faithful/scripts/build_sitemaps.py"
+        ],
+        "seconds": 103.785,
+        "stdout_tail": "{\n  \"base\": \"https://smithsonian.lab.nift.dev\",\n  \"mode\": \"full\",\n  \"units\": [],\n  \"pages\": false,\n  \"urls_written\": 17497981,\n  \"total_urls\": 17497981,\n  \"sitemap_files\": 385,\n  \"index_bytes\": 35627,\n  \"total_bytes\": 86637829,\n  \"seconds\": 103.716\n}\n",
+        "stderr_tail": "",
+        "max_rss_mib": 561.766,
+        "time_elapsed": "1:43.78"
+      }
+    }
+  },
+  "search-build-report": {
+    "database": "/data/projects/faithful/generated/search.sqlite",
+    "bytes": 18059042816,
+    "records": 17356747,
+    "units": 52,
+    "files": {
+      "aaa": 502516,
+      "aag": 59410,
+      "acah": 667938,
+      "acm": 248,
+      "acma": 17339,
+      "cfchfolklife": 90287,
+      "chndm": 58207,
+      "chsdm": 445,
+      "eepa": 59777,
+      "fbr": 1517,
+      "fsa": 30069,
+      "fsg": 4719,
+      "hac": 430,
+      "hmsg": 449,
+      "hsfa": 8481,
+      "naa": 243291,
+      "nasm": 1012,
+      "nasmac": 247760,
+      "nmaa": 1,
+      "nmaahc": 40118,
+      "nmafa": 113,
+      "nmah": 1318800,
+      "nmai": 237750,
+      "nmaia": 33695,
+      "nmnhanthro": 529668,
+      "nmnhbirds": 635483,
+      "nmnhbotany": 4587689,
+      "nmnheducation": 7076,
+      "nmnhento": 877270,
+      "nmnhfishes": 504364,
+      "nmnhherps": 633618,
+      "nmnhinv": 2036649,
+      "nmnhmammals": 626238,
+      "nmnhminsci": 466782,
+      "nmnhpaleo": 746688,
+      "npg": 16273,
+      "npgcap": 2,
+      "npm": 11688,
+      "npma": 1812,
+      "nzp": 1061,
+      "ocio-dpo3d": 116,
+      "ofeo-sg": 23680,
+      "saam": 14758,
+      "saampaik": 410,
+      "sc": 141,
+      "si": 110,
+      "sia": 869068,
+      "sil": 938754,
+      "silaf": 64559,
+      "silnmahtl": 34666,
+      "silsro": 605,
+      "sla-sro": 103147
+    },
+    "seconds": 2484.385,
+    "schema": "faithful: records + contentless FTS5 (contentless_delete=1) + global facets",
+    "facets": {
+      "unit": 52,
+      "type": 3,
+      "ot": 650791,
+      "coll": 148836
+    }
+  },
+  "sitemap-report": {
+    "base": "https://smithsonian.lab.nift.dev",
+    "mode": "full",
+    "units": [],
+    "pages": false,
+    "urls_written": 17497981,
+    "total_urls": 17497981,
+    "sitemap_files": 385,
+    "index_bytes": 35627,
+    "total_bytes": 86637829,
+    "seconds": 103.716
+  }
+}

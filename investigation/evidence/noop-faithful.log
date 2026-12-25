@@ -1,0 +1,8 @@
+built object/acm/acm_2011.0004.0091
+    ↳ dependency changed: generated/data/routes/object/acm/acm_2011.0004.0091.json
+built institutions/acm
+    ↳ dependency changed: generated/data/routes/institutions/acm.json
+built collections/acm/see-more-items-in-anacostia-community-museum-collection-677d35f3a5
+    ↳ dependency changed: generated/data/routes/collections/acm/see-more-items-in-anacostia-community-museum-collection-677d35f3a5.json
+📦 3 files rebuilt successfully
+time taken: 292.153293 seconds

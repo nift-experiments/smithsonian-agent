@@ -313,3 +313,16 @@ Then read feature documentation only when the task requires it, for example:
 - integration with other application stacks.
 
 Prefer documented Nift behaviour and the existing project structure over guessing based on another website generator or framework.
+## Campaign handover — Smithsonian Open Access final results
+
+- Mode: `agent`. Official released Nift v4.21.0 (SHA-256 `8bec42717de322d4ef30ff1021558810574bb92b19ea5045cf2f26d0a768b6e2`).
+- Pinned snapshot: 17,361,470 raw records; 17,356,747 unique identifiers; 52 units; 48,790,489,839 bytes; aggregate SHA-256 `73b3843c6ca1dfcfa9ef1b89217406e1caaf3f4718268b19c77230218bf93689`. Media binaries excluded; all raw records CC0 metadata access.
+- Routes: `/r/<shard>/<record_ID>` record pages; home tracked as `/` so `nift build /` is a real root target; institution/unit pages at `/u/<unit>`; search API `/api/search`; sitemaps sharded per unit.
+- Full clean pipeline (single Sydney `g6-standard-6`, 6 shared vCPU / 16 GiB, 1 TiB ext4 with 134M inodes):
+  - Faithful: prepare 1246.6 s · 3707 MiB; Nift full 9146.6 s · 10574 MiB RSS; search 2484.6 s · 398 MiB; sitemaps 103.8 s; complete 12,981.7 s.
+  - Agent: prepare 1397.0 s · 4153 MiB; Nift full 8171.0 s · 10974 MiB RSS; search 2935.2 s · 360 MiB; sitemaps 102.4 s; complete 12,605.7 s.
+- Warm targeted builds v4.21.0 (faithful / agent): homepage 0.310 / 0.209 s; record 0.305 / 0.205 s; 1,000 contiguous 1.425 / 1.033 s; 1,000 random 1.494 / 1.135 s at 284–286 MiB RSS; cold single record ~3.4 / 2.8 s.
+- Optimised incremental edits (full project): 1-record update 0.486 / 0.416 s total (prepare 0.054 / 0.053 s, targeted Nift 0.256 / 0.222 s, search update 0.103 / 0.071 s); 1,000-record edits 8.65 / 8.84 s. Before optimization agent 1-record update was 6.619 s (prepare 6.192 s). Additions append tracked.json and trigger Nift metadata reconciliation (~180 s); deletions fall back to global incremental (~389 s); global incremental scan/rebuild with 2–3 stale pages ~292–296 s at 17.36M pages.
+- Verification PASS for both: exhaustive raw identifiers/tracked/route inventory; per-shard context/output count checks (0 missing, 0 extra); deterministic stratified content/HTML sample; search DB counts/facets/sample FTS; sitemap URL set equality; accessibility/semantic checks; incremental fixture edit/revert/add/delete/shared partial/template/CSS/escaping/cache recovery/determinism.
+- Search DB: faithful 18.1 GB (16.8 GiB), agent 19.3 GB (18.0 GiB). Evidence: `investigation/evidence/`. Report: https://lab.nift.dev/sites/smithsonian/.
+- Do not commit raw snapshots, generated contexts, HTML output, search databases or `.nift` caches. Known divergences: `investigation/KNOWN-DIVERGENCES.md`. Status: `investigation/STATUS.md`.

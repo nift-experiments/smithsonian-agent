@@ -23,7 +23,7 @@
 
 - Source record identifiers: `record_ID` (collection objects) or `record_id` (archival components/collections); EDAN reference `edanmdm:<id>`, `ead_component:<id>`, `ead_collection:<id>`.
 - Record links vary by unit: ARK GUIDs (`n2t.net/ark:/65665/…`), unit websites (`americanart.si.edu`, `npg.si.edu`, `siris-libraries.si.edu`) and archival SOVA links (`sova.si.edu`). Each record page preserves the recorded link and the EDAN reference.
-- Faithful migrated route: `/object/<record_ID>` (mirrors the public object-identifier shape used by Smithsonian websites; experimental origin only).
+- Faithful migrated route: `/object/<unit>/<record_ID>` (unit-grouped shard preserving the record identifier; experimental origin only).
 - Agent migrated route: `/r/<hash-shard>/<record_ID>` (compact, sharded output and context directories).
 - Upstream collection search detail route shape (`https://collections.si.edu/search/detail/<edan-reference>`) is recorded in provenance metadata but not fetched.
 

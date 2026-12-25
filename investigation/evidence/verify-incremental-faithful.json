@@ -1,0 +1,297 @@
+{
+  "ok": true,
+  "mode": "faithful",
+  "problems": [],
+  "checks": {
+    "edit_targeted": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "edit_marker_present": {
+      "ok": true,
+      "detail": ""
+    },
+    "edit_search_updated": {
+      "ok": true,
+      "detail": "hits=1"
+    },
+    "edit_revert_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "edit_revert_search_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "edit_revert_tracked_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_output_marked": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_context_exists": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_sitemap_contains": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_output_removed": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_delete_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "add_delete_search_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_delete_tracked_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_existing_output_removed": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_existing_search_removed": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_restore_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "delete_restore_search_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_restore_tracked_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "escaping_script_escaped": {
+      "ok": true,
+      "detail": ""
+    },
+    "escaping_img_escaped": {
+      "ok": true,
+      "detail": ""
+    },
+    "evil_delete_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "evil_delete_search_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "shared_partial_fallback_full": {
+      "ok": true,
+      "detail": "['shared_dependency_changed']"
+    },
+    "shared_partial_marker_in_record": {
+      "ok": true,
+      "detail": ""
+    },
+    "shared_partial_marker_in_home": {
+      "ok": true,
+      "detail": ""
+    },
+    "shared_partial_restore_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "template_fallback_full": {
+      "ok": true,
+      "detail": "['shared_dependency_changed']"
+    },
+    "template_marker_in_record": {
+      "ok": true,
+      "detail": ""
+    },
+    "template_restore_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "css_edit_immediate": {
+      "ok": true,
+      "detail": ""
+    },
+    "css_noop_clean": {
+      "ok": true,
+      "detail": ""
+    },
+    "missing_output_rebuilt": {
+      "ok": true,
+      "detail": "exists=True key=object/saam/saam_2024.33.9.html cur=f01e9ba3246b8d397d576e2bccfb544d41a8a502a7fc15990ec76220b39730a0 clean=f01e9ba3246b8d397d576e2bccfb544d41a8a502a7fc15990ec76220b39730a0"
+    },
+    "cache_removed_recovered": {
+      "ok": true,
+      "detail": "removed=['.nift/public/licences.info.json', '.nift/public/about.info.json', '.nift/public/institutions.info.json', '.nift/public/rights.info.json', '.nift/public/developers.info.json']"
+    },
+    "clean_rebuild_deterministic": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "final_tracked_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "final_search_equal": {
+      "ok": true,
+      "detail": ""
+    }
+  },
+  "seconds": 4.534,
+  "fixture_records": 70,
+  "removed_cache": [
+    ".nift/public/licences.info.json",
+    ".nift/public/about.info.json",
+    ".nift/public/institutions.info.json",
+    ".nift/public/rights.info.json",
+    ".nift/public/developers.info.json",
+    ".nift/public/index.info.json",
+    ".nift/public/search.info.json",
+    ".nift/public/institutions/nmah.info.json",
+    ".nift/public/institutions/aaa.info.json",
+    ".nift/public/institutions/saam.info.json",
+    ".nift/public/institutions/nmnhbotany.info.json",
+    ".nift/public/institutions/npg.info.json",
+    ".nift/public/institutions/naa.info.json",
+    ".nift/public/institutions/sil.info.json",
+    ".nift/public/object/naa/NAA.PhotoLot.8_ref1473.info.json",
+    ".nift/public/object/naa/NAA.2015-13_ref358.info.json",
+    ".nift/public/object/naa/NAA.MS1671_ref42.info.json",
+    ".nift/public/object/naa/NAA.2014-14_ref1096.info.json",
+    ".nift/public/object/naa/NAA.2014-08_ref1258.info.json",
+    ".nift/public/object/naa/NAA.2013-01_ref1042.info.json",
+    ".nift/public/object/naa/NAA.1998-35_ref790.info.json",
+    ".nift/public/object/naa/NAA.2014-08_ref460.info.json",
+    ".nift/public/object/naa/NAA.PhotoLot.8_ref6613.info.json",
+    ".nift/public/object/naa/NAA.2015-13_ref715.info.json",
+    ".nift/public/object/aaa/AAA.chrialbe_ref615.info.json",
+    ".nift/public/object/aaa/AAA.richedga_ref923.info.json",
+    ".nift/public/object/aaa/AAA.browmilt_ref508.info.json",
+    ".nift/public/object/aaa/AAA.hadzdimi_ref146.info.json",
+    ".nift/public/object/aaa/AAA.browmilt_ref420.info.json",
+    ".nift/public/object/aaa/AAA.chrialbe_ref617.info.json",
+    ".nift/public/object/aaa/AAA.richedga_ref467.info.json",
+    ".nift/public/object/aaa/AAA.browmilt_ref616.info.json",
+    ".nift/public/object/aaa/AAA.dickelea_ref65.info.json",
+    ".nift/public/object/aaa/AAA.smithass_ref253.info.json",
+    ".nift/public/object/npg/npg_NPG.85.158.info.json",
+    ".nift/public/object/npg/NPG.CAP.00002_ref259.info.json",
+    ".nift/public/object/npg/npg_NPG.79.200.info.json",
+    ".nift/public/object/npg/npg_NPG.77.257.info.json",
+    ".nift/public/object/npg/NPG.CAP.00003_ref17.info.json",
+    ".nift/public/object/npg/npg_NPG.80.258.D.info.json",
+    ".nift/public/object/npg/npg_S_NPG.84.422.10.info.json",
+    ".nift/public/object/npg/npg_NPG.2019.24.info.json",
+    ".nift/public/object/npg/npg_S_NPG.75.14.info.json",
+    ".nift/public/object/npg/npg_NPG.76.76.info.json",
+    ".nift/public/object/saam/saam_1983.90.173.info.json",
+    ".nift/public/object/saam/saam_1971.439.94.info.json",
+    ".nift/public/object/saam/fixture_evil_20261225.info.json",
+    ".nift/public/object/saam/saam_1967.56.27.info.json",
+    ".nift/public/object/saam/saam_1976.103.17.info.json",
+    ".nift/public/object/saam/saam_2024.33.9.info.json",
+    ".nift/public/object/saam/saam_1950.2.14.info.json",
+    ".nift/public/object/saam/fixture_added_20261225.info.json",
+    ".nift/public/object/saam/saam_1929.8.175.19.info.json",
+    ".nift/public/object/saam/saam_1998.160.3.info.json",
+    ".nift/public/object/saam/saam_1983.83.171.info.json",
+    ".nift/public/object/saam/saam_1929.8.171.1.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_2409169.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_2245410.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_2362898.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_2411884.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_2401381.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_2859978.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_2423297.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_2400340.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_10046332.info.json",
+    ".nift/public/object/nmnhbotany/nmnhbotany_2292178.info.json",
+    ".nift/public/object/nmah/nmah_599661.info.json",
+    ".nift/public/object/nmah/nmah_1183729.info.json",
+    ".nift/public/object/nmah/nmah_823507.info.json",
+    ".nift/public/object/nmah/nmah_826707.info.json",
+    ".nift/public/object/nmah/nmah_829408.info.json",
+    ".nift/public/object/nmah/nmah_1463737.info.json",
+    ".nift/public/object/nmah/nmah_1335261.info.json",
+    ".nift/public/object/nmah/nmah_415942.info.json",
+    ".nift/public/object/nmah/nmah_1312893.info.json",
+    ".nift/public/object/nmah/nmah_1182020.info.json",
+    ".nift/public/object/sil/siris_sil_1167292.info.json",
+    ".nift/public/object/sil/siris_sil_1036599.info.json",
+    ".nift/public/object/sil/siris_sil_564158.info.json",
+    ".nift/public/object/sil/siris_sil_1157029.info.json",
+    ".nift/public/object/sil/siris_sil_666319.info.json",
+    ".nift/public/object/sil/siris_sil_1115039.info.json",
+    ".nift/public/object/sil/siris_sil_1155983.info.json",
+    ".nift/public/object/sil/siris_sil_1154755.info.json",
+    ".nift/public/object/sil/siris_sil_20916.info.json",
+    ".nift/public/object/sil/siris_sil_913031.info.json",
+    ".nift/public/collections/naa/see-more-items-in-phillip-walker-papers-series-5-writings-and-academic-b395783424.info.json",
+    ".nift/public/collections/naa/see-more-items-in-alan-schneider-papers-regarding-bonnichsen-v-united--253cffc7b3.info.json",
+    ".nift/public/collections/naa/see-more-items-in-john-canfield-ewers-papers-series-6-north-american-i-380831642a.info.json",
+    ".nift/public/collections/naa/see-more-items-in-ms-1671-miscellaneous-group-of-photos-showing-pictog-93c6d6a0ec.info.json",
+    ".nift/public/collections/naa/see-more-items-in-carol-zane-jolles-papers-9d88ea21c9.info.json",
+    ".nift/public/collections/naa/see-more-items-in-john-canfield-ewers-papers-4e7e982e5e.info.json",
+    ".nift/public/collections/naa/see-more-items-in-phillip-walker-papers-7612b9583b.info.json",
+    ".nift/public/collections/naa/see-more-items-in-division-of-physical-anthropology-photograph-collect-1bcfa42ec7.info.json",
+    ".nift/public/collections/naa/see-more-items-in-alan-schneider-papers-regarding-bonnichsen-v-united--69b7c34930.info.json",
+    ".nift/public/collections/naa/see-more-items-in-betty-j-meggers-and-clifford-evans-papers-19c53ebaaf.info.json",
+    ".nift/public/collections/naa/see-more-items-in-division-of-physical-anthropology-photograph-collect-a3bafecbd7.info.json",
+    ".nift/public/collections/naa/see-more-items-in-phillip-walker-papers-series-1-california-projects-a-b43415a855.info.json",
+    ".nift/public/collections/naa/see-more-items-in-division-of-physical-anthropology-photograph-collect-9e321b55a2.info.json",
+    ".nift/public/collections/naa/see-more-items-in-betty-j-meggers-and-clifford-evans-papers-series-5-c-f2b78a8dda.info.json",
+    ".nift/public/collections/naa/see-more-items-in-carol-zane-jolles-papers-series-2-little-diomede-and-f327653baf.info.json",
+    ".nift/public/collections/naa/see-more-items-in-alan-schneider-papers-regarding-bonnichsen-v-united--c4a29f33b2.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-milton-wolf-brown-papers-series-7-research-files-arc-68c68d4a11.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-milton-wolf-brown-papers-series-10-printed-material-c739c692e2.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-milton-wolf-brown-papers-034d1c1a97.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-hassel-smith-papers-a7dea54c88.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-e-p-edgar-preston-and-constance-richardson-papers-se-b6928b0b99.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-eleanor-dickinson-papers-8fa4e19ad3.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-eleanor-dickinson-papers-series-1-biographical-mater-212bcb0d8d.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-dimitri-hadzi-papers-9d58d2ce46.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-hassel-smith-papers-series-6-artwork-cd80feb28d.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-albert-christ-janer-papers-series-10-printed-materia-0276dc7420.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-e-p-edgar-preston-and-constance-richardson-papers-se-6a22f4af1a.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-dimitri-hadzi-papers-series-4-writing-files-c8f1b2e3a1.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-albert-christ-janer-papers-96f8a88739.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-e-p-edgar-preston-and-constance-richardson-papers-99bb41954b.info.json",
+    ".nift/public/collections/aaa/see-more-items-in-milton-wolf-brown-papers-series-7-research-files-9e1c23ad8c.info.json",
+    ".nift/public/collections/npg/see-more-items-in-frederick-s-voss-research-material-on-george-peter-a-67d7b60dae.info.json",
+    ".nift/public/collections/npg/location-currently-not-on-view-04dd5f01ef.info.json",
+    ".nift/public/collections/npg/see-more-items-in-robert-g-stewart-research-materials-45ef15c18b.info.json",
+    ".nift/public/collections/npg/see-more-items-in-robert-g-stewart-research-materials-series-5-various-9d2cb4c03c.info.json",
+    ".nift/public/collections/npg/see-more-items-in-frederick-s-voss-research-material-on-george-peter-a-bd5c232d23.info.json",
+    ".nift/public/collections/npg/see-more-items-in-national-portrait-gallery-collection-13940aa649.info.json",
+    ".nift/public/collections/saam/department-graphic-arts-5c98863b94.info.json",
+    ".nift/public/collections/saam/department-decorative-arts-b10bc3f353.info.json",
+    ".nift/public/collections/saam/see-more-items-in-smithsonian-american-art-museum-collection-0f1d5f2394.info.json",
+    ".nift/public/collections/saam/department-painting-and-sculpture-5d1a78a458.info.json",
+    ".nift/public/collections/nmnhbotany/see-more-items-in-botany-6a7371b527.info.json",
+    ".nift/public/collections/nmnhbotany/see-more-items-in-collection-of-paul-s-conger-628cc22bef.info.json",
+    ".nift/public/collections/nmnhbotany/see-more-items-in-collection-of-peter-s-dixon-d5f01b4329.info.json",
+    ".nift/public/collections/nmnhbotany/see-more-items-in-collection-of-h-l-smith-0bd26aa0af.info.json",
+    ".nift/public/collections/nmnhbotany/see-more-items-in-collection-of-albert-mann-11acdc3d60.info.json",
+    ".nift/public/collections/nmnhbotany/see-more-items-in-diatoms-9deca08672.info.json",
+    ".nift/public/collections/nmnhbotany/see-more-items-in-algae-a2c7ad1db1.info.json",
+    ".nift/public/collections/nmah/see-more-items-in-work-and-industry-photographic-history-b5c2c7f925.info.json",
+    ".nift/public/collections/nmah/see-more-items-in-political-history-political-history-campaign-collect-3a721d290b.info.json",
+    ".nift/public/collections/nmah/see-more-items-in-work-and-industry-graphic-arts-a588d09d1f.info.json",
+    ".nift/public/collections/nmah/see-more-items-in-military-and-society-armed-forces-history-military-184f763ba9.info.json",
+    ".nift/public/collections/nmah/see-more-items-in-home-and-community-life-textiles-aa6dba6483.info.json",
+    ".nift/public/collections/nmah/see-more-items-in-political-history-political-history-reform-movements-410824cbda.info.json",
+    ".nift/public/collections/nmah/see-more-items-in-medicine-and-science-medicine-4d5bb55542.info.json",
+    ".nift/public/collections/nmah/see-more-items-in-political-history-political-history-aa40e01c21.info.json"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "source": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/",
+ "prefix": "metadata/edan/",
+ "objects": 13568,
+ "bytes": 48790489839,
+ "seconds": 257.81,
+ "generated": "2026-12-25T11:32:35Z",
+ "aggregate_sha256": "73b3843c6ca1dfcfa9ef1b89217406e1caaf3f4718268b19c77230218bf93689",
+ "manifest_sha256": "28f48c24f917caf3d02f7cee1563311f63ac99a5299e31ff357969d6929c030b"
+}

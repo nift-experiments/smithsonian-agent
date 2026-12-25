@@ -1,0 +1,41 @@
+{
+  "mode": "faithful",
+  "project": "/data/projects/faithful",
+  "nift": "/root/bin/nift",
+  "generated": "2026-12-25T13:23:46Z",
+  "scenarios": {
+    "css": {
+      "css_edit_wall_s": 0.0002,
+      "marker_present_static": true,
+      "noop_nift_after_css_s": 0.353,
+      "note": "CSS is a static asset in public/assets; pages reference it via @path and do not inline it, so no page rebuild is required."
+    },
+    "fully_dirty": {
+      "touched_contexts": 78598,
+      "touch_s": 0.625,
+      "incremental": {
+        "command": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 16.099,
+        "stdout_tail": "pendency changed: generated/data/routes/object/slasro_99676.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/object/slasro_99680.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/object/slasro_99796.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/rights.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/search.json \u2192 1 file\naffected files: object/AAA.dickelea_ref65, object/AAA.smithass_ref253, object/AAA.richedga_ref923, object/AAA.browmilt_ref420, object/AAA.richedga_ref467  +78593 more\n\ud83d\udce6 78598 files rebuilt successfully\ntime taken: 16.029633 seconds\n",
+        "stderr_tail": "",
+        "max_rss_mib": 185.691
+      },
+      "forced_full": {
+        "command": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 16.557,
+        "stdout_tail": "\ud83d\udce6 78598 files built successfully\ntime taken: 16.54253 seconds\n",
+        "stderr_tail": "",
+        "max_rss_mib": 97.633
+      }
+    }
+  }
+}

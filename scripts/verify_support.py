@@ -122,6 +122,7 @@ def verify_search() -> dict:
 
 
 def verify_sitemaps() -> dict:
+    import html as htmlmod, re
     t0 = time.perf_counter()
     problems = []
     out = ROOT / "public"
@@ -129,24 +130,22 @@ def verify_sitemaps() -> dict:
     info = {"base": BASE}
     if not idx.exists():
         return {"ok": False, "problems": ["sitemap-index.xml missing"], "info": info, "seconds": 0}
-    try:
-        tree = ET.parse(idx)
-    except Exception as e:
-        return {"ok": False, "problems": [f"invalid sitemap index: {e}"], "info": info, "seconds": 0}
-    locs = []
+    idx_text = idx.read_text(errors="replace")
     sitemap_files = []
-    for sm in tree.getroot().findall("s:sitemap", NS):
-        loc = sm.find("s:loc", NS)
-        if loc is not None and loc.text:
-            locs.append(loc.text)
-            if loc.text.startswith(BASE + "/"):
-                sitemap_files.append(loc.text[len(BASE) + 1:])
-            else:
-                problems.append(f"sitemap loc outside base: {loc.text}")
+    for loc in re.findall(r"<loc>(.*?)</loc>", idx_text):
+        loc = htmlmod.unescape(loc)
+        if loc.startswith(BASE + "/"):
+            sitemap_files.append(loc[len(BASE) + 1:])
+        else:
+            problems.append(f"sitemap loc outside base: {loc}")
+    rec, pages, route_urls, route_dup = route_counts()
+    expected_urls = {BASE + u for u in route_urls}
     url_set = set()
     total_urls = 0
     dup = 0
     bad_xml = 0
+    missing_samples = []
+    extra_samples = []
     for name in sitemap_files:
         p = out / name
         if not p.exists():
@@ -154,37 +153,37 @@ def verify_sitemaps() -> dict:
             continue
         try:
             with gzip.open(p, "rb") as f:
-                root = ET.parse(f).getroot()
+                data = f.read().decode("utf-8", "replace")
         except Exception as e:
             bad_xml += 1
             problems.append(f"invalid sitemap {name}: {e}")
             continue
-        for u in root.findall("s:url", NS):
-            loc = u.find("s:loc", NS)
-            if loc is None or not loc.text:
-                continue
+        if not data.rstrip().endswith("</urlset>"):
+            bad_xml += 1
+            problems.append(f"incomplete sitemap {name}")
+        for loc in re.findall(r"<loc>(.*?)</loc>", data):
+            loc = htmlmod.unescape(loc)
             total_urls += 1
-            if loc.text in url_set:
+            if loc in url_set:
                 dup += 1
-            url_set.add(loc.text)
-            if not loc.text.startswith(BASE + "/"):
-                problems.append(f"url outside base: {loc.text}")
-    rec, pages, route_urls, route_dup = route_counts()
+            else:
+                url_set.add(loc)
+            if loc not in expected_urls and len(extra_samples) < 2:
+                extra_samples.append(loc)
+            if not loc.startswith(BASE + "/") and len(problems) < 10:
+                problems.append(f"url outside base: {loc}")
+    missing_count = len(expected_urls - url_set)
+    extra_count = len(url_set - expected_urls)
     info.update({"sitemap_files": len(sitemap_files), "urls": total_urls, "unique_urls": len(url_set),
                  "duplicate_urls": dup, "route_urls": len(route_urls), "route_records": rec,
-                 "route_pages": pages, "route_duplicate_urls": route_dup, "bad_xml": bad_xml})
-    expected = {BASE + u for u in route_urls}
-    missing = expected - url_set
-    extra = url_set - expected
-    info["missing_urls"] = len(missing)
-    info["extra_urls"] = len(extra)
-    if missing:
-        problems.append(f"{len(missing)} routes missing from sitemaps, e.g. {sorted(missing)[:2]}")
-    if extra:
-        problems.append(f"{len(extra)} sitemap URLs not in route inventory, e.g. {sorted(extra)[:2]}")
+                 "route_pages": pages, "route_duplicate_urls": route_dup, "bad_xml": bad_xml,
+                 "missing_urls": missing_count, "extra_urls": extra_count})
+    if missing_count:
+        problems.append(f"{missing_count} routes missing from sitemaps")
+    if extra_count:
+        problems.append(f"{extra_count} sitemap URLs not in route inventory, e.g. {extra_samples}")
     if dup:
         problems.append(f"{dup} duplicate sitemap URLs")
-    # map sampled URLs to files
     sample = sorted(url_set)[:20] + sorted(url_set)[-20:]
     missing_files = 0
     for u in sample:

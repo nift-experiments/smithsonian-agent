@@ -1,0 +1,241 @@
+{
+  "ok": true,
+  "mode": "agent",
+  "problems": [],
+  "checks": {
+    "edit_targeted": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "edit_marker_present": {
+      "ok": true,
+      "detail": ""
+    },
+    "edit_search_updated": {
+      "ok": true,
+      "detail": "hits=1"
+    },
+    "edit_revert_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "edit_revert_search_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "edit_revert_tracked_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_output_marked": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_context_exists": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_sitemap_contains": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_output_removed": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_delete_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "add_delete_search_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "add_delete_tracked_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_existing_output_removed": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_existing_search_removed": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_restore_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "delete_restore_search_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "delete_restore_tracked_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "escaping_script_escaped": {
+      "ok": true,
+      "detail": ""
+    },
+    "escaping_img_escaped": {
+      "ok": true,
+      "detail": ""
+    },
+    "evil_delete_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "evil_delete_search_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "shared_partial_fallback_full": {
+      "ok": true,
+      "detail": "['shared_dependency_changed']"
+    },
+    "shared_partial_marker_in_record": {
+      "ok": true,
+      "detail": ""
+    },
+    "shared_partial_marker_in_home": {
+      "ok": true,
+      "detail": ""
+    },
+    "shared_partial_restore_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "template_fallback_full": {
+      "ok": true,
+      "detail": "['shared_dependency_changed']"
+    },
+    "template_marker_in_record": {
+      "ok": true,
+      "detail": ""
+    },
+    "template_restore_public_equal": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "css_edit_immediate": {
+      "ok": true,
+      "detail": ""
+    },
+    "css_noop_clean": {
+      "ok": true,
+      "detail": ""
+    },
+    "missing_output_rebuilt": {
+      "ok": true,
+      "detail": "exists=True key=r/a5/saam_2024.33.9.html cur=6a6537a38f7a6538b4275b981b1ac6ee06e433a5ccb309f0bfcb177d81364370 clean=6a6537a38f7a6538b4275b981b1ac6ee06e433a5ccb309f0bfcb177d81364370"
+    },
+    "cache_removed_recovered": {
+      "ok": true,
+      "detail": "removed=['.nift/public/licences.info.json', '.nift/public/about.info.json', '.nift/public/rights.info.json', '.nift/public/u.info.json', '.nift/public/developers.info.json']"
+    },
+    "clean_rebuild_deterministic": {
+      "ok": true,
+      "detail": "{\"missing\": [], \"extra\": [], \"changed\": [], \"sitemap_urls_equal\": true}"
+    },
+    "final_tracked_equal": {
+      "ok": true,
+      "detail": ""
+    },
+    "final_search_equal": {
+      "ok": true,
+      "detail": ""
+    }
+  },
+  "seconds": 4.98,
+  "fixture_records": 70,
+  "removed_cache": [
+    ".nift/public/licences.info.json",
+    ".nift/public/about.info.json",
+    ".nift/public/rights.info.json",
+    ".nift/public/u.info.json",
+    ".nift/public/developers.info.json",
+    ".nift/public/index.info.json",
+    ".nift/public/search.info.json",
+    ".nift/public/u/nmah.info.json",
+    ".nift/public/u/aaa.info.json",
+    ".nift/public/u/saam.info.json",
+    ".nift/public/u/nmnhbotany.info.json",
+    ".nift/public/u/npg.info.json",
+    ".nift/public/u/naa.info.json",
+    ".nift/public/u/sil.info.json",
+    ".nift/public/r/c5/nmnhbotany_2423297.info.json",
+    ".nift/public/r/0e/fixture_evil_20261225.info.json",
+    ".nift/public/r/18/npg_NPG.77.257.info.json",
+    ".nift/public/r/5c/siris_sil_1036599.info.json",
+    ".nift/public/r/5c/AAA.smithass_ref253.info.json",
+    ".nift/public/r/0d/AAA.dickelea_ref65.info.json",
+    ".nift/public/r/de/nmah_599661.info.json",
+    ".nift/public/r/fe/nmah_826707.info.json",
+    ".nift/public/r/66/AAA.chrialbe_ref617.info.json",
+    ".nift/public/r/d4/nmnhbotany_2362898.info.json",
+    ".nift/public/r/97/nmah_1312893.info.json",
+    ".nift/public/r/97/siris_sil_20916.info.json",
+    ".nift/public/r/95/nmnhbotany_2401381.info.json",
+    ".nift/public/r/a3/nmnhbotany_10046332.info.json",
+    ".nift/public/r/33/siris_sil_1154755.info.json",
+    ".nift/public/r/3b/NPG.CAP.00003_ref17.info.json",
+    ".nift/public/r/98/NAA.2015-13_ref358.info.json",
+    ".nift/public/r/98/AAA.browmilt_ref420.info.json",
+    ".nift/public/r/53/saam_1983.83.171.info.json",
+    ".nift/public/r/db/saam_1967.56.27.info.json",
+    ".nift/public/r/57/NAA.PhotoLot.8_ref1473.info.json",
+    ".nift/public/r/57/saam_1976.103.17.info.json",
+    ".nift/public/r/4b/AAA.browmilt_ref616.info.json",
+    ".nift/public/r/f6/npg_NPG.2019.24.info.json",
+    ".nift/public/r/d1/nmah_823507.info.json",
+    ".nift/public/r/a4/nmnhbotany_2859978.info.json",
+    ".nift/public/r/94/NPG.CAP.00002_ref259.info.json",
+    ".nift/public/r/94/nmnhbotany_2245410.info.json",
+    ".nift/public/r/94/saam_1929.8.175.19.info.json",
+    ".nift/public/r/94/nmah_1182020.info.json",
+    ".nift/public/r/a8/NAA.MS1671_ref42.info.json",
+    ".nift/public/r/ca/NAA.2014-14_ref1096.info.json",
+    ".nift/public/r/cb/saam_1971.439.94.info.json",
+    ".nift/public/r/e1/nmah_1335261.info.json",
+    ".nift/public/r/9c/nmnhbotany_2411884.info.json",
+    ".nift/public/r/25/npg_NPG.80.258.D.info.json",
+    ".nift/public/r/a5/nmah_415942.info.json",
+    ".nift/public/r/a5/saam_2024.33.9.info.json",
+    ".nift/public/r/f5/siris_sil_1115039.info.json",
+    ".nift/public/r/da/NAA.2013-01_ref1042.info.json",
+    ".nift/public/r/da/siris_sil_913031.info.json",
+    ".nift/public/r/2e/siris_sil_564158.info.json",
+    ".nift/public/r/4f/NAA.2014-08_ref1258.info.json",
+    ".nift/public/r/5d/saam_1983.90.173.info.json",
+    ".nift/public/r/93/NAA.1998-35_ref790.info.json",
+    ".nift/public/r/07/nmnhbotany_2400340.info.json",
+    ".nift/public/r/5f/siris_sil_1155983.info.json",
+    ".nift/public/r/cd/NAA.2014-08_ref460.info.json",
+    ".nift/public/r/82/siris_sil_666319.info.json",
+    ".nift/public/r/8a/npg_NPG.76.76.info.json",
+    ".nift/public/r/61/nmnhbotany_2292178.info.json",
+    ".nift/public/r/b3/nmah_1463737.info.json",
+    ".nift/public/r/46/saam_1950.2.14.info.json",
+    ".nift/public/r/f2/siris_sil_1157029.info.json",
+    ".nift/public/r/b1/npg_NPG.85.158.info.json",
+    ".nift/public/r/40/AAA.chrialbe_ref615.info.json",
+    ".nift/public/r/02/npg_NPG.79.200.info.json",
+    ".nift/public/r/d0/AAA.richedga_ref467.info.json",
+    ".nift/public/r/6b/siris_sil_1167292.info.json",
+    ".nift/public/r/6b/AAA.richedga_ref923.info.json",
+    ".nift/public/r/55/nmnhbotany_2409169.info.json",
+    ".nift/public/r/77/npg_S_NPG.75.14.info.json",
+    ".nift/public/r/77/NAA.2015-13_ref715.info.json",
+    ".nift/public/r/e3/saam_1998.160.3.info.json",
+    ".nift/public/r/8d/AAA.browmilt_ref508.info.json",
+    ".nift/public/r/e8/fixture_added_20261225.info.json",
+    ".nift/public/r/6d/nmah_829408.info.json",
+    ".nift/public/r/df/nmah_1183729.info.json",
+    ".nift/public/r/14/NAA.PhotoLot.8_ref6613.info.json",
+    ".nift/public/r/37/AAA.hadzdimi_ref146.info.json",
+    ".nift/public/r/91/saam_1929.8.171.1.info.json",
+    ".nift/public/r/65/npg_S_NPG.84.422.10.info.json"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "mode": "faithful",
+  "seconds": 6.017,
+  "stages": {
+    "prepare": 2.194,
+    "nift_build": 2.766,
+    "search_build": 0.912,
+    "sitemaps": 0.144
+  },
+  "stage_rss_mib": {
+    "prepare": 558.93,
+    "nift_build": 18.312,
+    "search_build": 44.125,
+    "sitemaps": 14.75
+  },
+  "detail": {
+    "prepare": {
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/10k-faithful/scripts/prepare.py",
+        "--raw",
+        "/data/subset10k",
+        "--workers",
+        "6"
+      ],
+      "seconds": 2.194,
+      "stdout_tail": "{\n  \"files\": 45,\n  \"occurrences\": 9983,\n  \"duplicate_ids\": 2,\n  \"skip_entries\": 2,\n  \"seconds\": 0.065,\n  \"raw\": \"/data/subset10k\"\n}\n",
+      "stderr_tail": "prepared 9981 records, 2391 collection pages in 1.4s\n",
+      "max_rss_mib": 558.93,
+      "time_elapsed": "0:02.19"
+    },
+    "nift_build": {
+      "command": [
+        "/root/bin/nift",
+        "build",
+        "--all"
+      ],
+      "seconds": 2.766,
+      "stdout_tail": "\ud83d\udce6 12423 files built successfully\ntime taken: 2.759312 seconds\n",
+      "stderr_tail": "",
+      "max_rss_mib": 18.312,
+      "time_elapsed": "0:02.76"
+    },
+    "search_build": {
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/10k-faithful/scripts/build_search.py"
+      ],
+      "seconds": 0.912,
+      "stdout_tail": "ucation: 5 rows\nindexed nmnhento: 500 rows\nindexed nmnhfishes: 290 rows\nindexed nmnhherps: 369 rows\nindexed nmnhinv: 1178 rows\nindexed nmnhmammals: 356 rows\nindexed nmnhminsci: 257 rows\nindexed nmnhpaleo: 432 rows\nindexed npg: 7 rows\nindexed npm: 6 rows\nindexed npma: 1 rows\nindexed nzp: 1 rows\nindexed ofeo-sg: 12 rows\nindexed saam: 7 rows\nindexed si: 1 rows\nindexed sia: 506 rows\nindexed sil: 537 rows\nindexed silaf: 37 rows\nindexed silnmahtl: 19 rows\nindexed sla-sro: 62 rows\n{\n  \"database\": \"/data/projects/10k-faithful/generated/search.sqlite\",\n  \"bytes\": 17141760,\n  \"records\": 9981,\n  \"units\": 44,\n  \"seconds\": 0.854,\n  \"schema\": \"faithful: records + contentless FTS5 (contentless_delete=1) + global facets\",\n  \"facets\": {\n    \"unit\": 44,\n    \"type\": 3,\n    \"ot\": 1923,\n    \"coll\": 2396\n  }\n}\n",
+      "stderr_tail": "",
+      "max_rss_mib": 44.125,
+      "time_elapsed": "0:00.91"
+    },
+    "sitemaps": {
+      "command": [
+        "/usr/bin/python3",
+        "/data/projects/10k-faithful/scripts/build_sitemaps.py"
+      ],
+      "seconds": 0.144,
+      "stdout_tail": "{\n  \"base\": \"https://smithsonian.lab.nift.dev\",\n  \"mode\": \"full\",\n  \"units\": [],\n  \"pages\": false,\n  \"urls_written\": 12423,\n  \"total_urls\": 12423,\n  \"sitemap_files\": 45,\n  \"index_bytes\": 4199,\n  \"total_bytes\": 101584,\n  \"seconds\": 0.09\n}\n",
+      "stderr_tail": "",
+      "max_rss_mib": 14.75,
+      "time_elapsed": "0:00.14"
+    }
+  }
+}

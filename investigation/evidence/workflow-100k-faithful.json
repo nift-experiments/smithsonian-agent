@@ -1,0 +1,53 @@
+{
+  "mode": "faithful",
+  "target": "object/acm/acm_2011.0004.0091",
+  "rid": "acm_2011.0004.0091",
+  "unit": "ACM",
+  "steps": [
+    {
+      "step": "inspect source context and template",
+      "seconds": 0.0002,
+      "context_chars_read": 4000,
+      "template_chars_read": 3452
+    },
+    {
+      "step": "edit record + incremental targeted build (iteration 1)",
+      "wall_s": 0.8734,
+      "decision": "full",
+      "targets": 0,
+      "stages": {
+        "prepare": 0.193,
+        "nift_build": 0.318,
+        "search_update": 0.111
+      },
+      "marker_present": true,
+      "inspect_chars": 14091
+    },
+    {
+      "step": "correct record + incremental targeted build (iteration 2)",
+      "wall_s": 0.7492,
+      "decision": "targeted",
+      "targets": 3,
+      "stages": {
+        "prepare": 0.173,
+        "nift_build": 0.117,
+        "search_update": 0.384
+      },
+      "marker_present": true
+    },
+    {
+      "step": "revert record + targeted build",
+      "wall_s": 0.965,
+      "decision": "targeted",
+      "targets": 3,
+      "marker_absent": true
+    },
+    {
+      "step": "broader incremental verification gate (global nift build)",
+      "wall_s": 0.2582,
+      "rc": 0
+    }
+  ],
+  "total_iteration_wait_s": 2.846,
+  "note": "Targeted feedback updates only requested pages; global incremental build is the deployment readiness gate. No token-savings or live-agent productivity claim is made."
+}

@@ -73,3 +73,13 @@ Source code is AGPL-3.0-or-later. Upstream metadata belongs to the Smithsonian I
 ## Results
 
 See `investigation/evidence/`, `HANDOVER.md` and the published report at https://lab.nift.dev/sites/smithsonian/.
+
+## Measured results
+
+- Full clean pipeline (single Sydney Linode, 6 shared vCPU / 16 GiB, 1 TiB ext4 volume with 134M inodes):
+  - Faithful: prepare 1246.6 s · 3707 MiB; Nift full 9146.6 s · 10,574 MiB RSS; search 2484.6 s · 398 MiB; sitemaps 103.8 s; complete 12,981.7 s.
+  - Agent-optimised: prepare 1397.0 s · 4153 MiB; Nift full 8171.0 s · 10,974 MiB RSS; search 2935.2 s · 360 MiB; sitemaps 102.4 s; complete 12,605.7 s.
+- Warm v4.21.0 targeted builds: faithful homepage 0.310 s / record 0.305 s / 1,000 random targets 1.494 s at 286 MiB RSS; agent homepage 0.209 s / record 0.205 s / 1,000 random targets 1.135 s at 284 MiB RSS. Cold single-record builds ~2.8–3.4 s.
+- Optimised incremental edit pipeline (full project): faithful 1-record update 0.486 s, agent 0.416 s; 1,000-record edits 8.65 s / 8.84 s. Results from before the preparation optimisation (6.6 s per one-record agent edit) are retained in evidence.
+- Verification: PASS for both (17,356,747 unique IDs; exhaustive tracked/route inventory; shard-level context/output counts 0 missing/0 extra; deterministic stratified content sample; search/sitemap/a11y; incremental fixture edit/revert/add/delete/shared partial/template/CSS/escaping/cache recovery).
+- Report: https://lab.nift.dev/sites/smithsonian/ · evidence: `investigation/evidence/`.

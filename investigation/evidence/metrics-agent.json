@@ -1,0 +1,266 @@
+{
+  "mode": "agent",
+  "project": "/data/projects/agent",
+  "generated": "2026-12-25T18:24:08Z",
+  "sizes": {
+    "raw_metadata": {
+      "bytes": 48790489839,
+      "files": 13568,
+      "path": "/data/raw/metadata/edan"
+    },
+    "contexts": {
+      "bytes": 64222117557,
+      "files": 17356806,
+      "path": "/data/projects/agent/generated/data/routes"
+    },
+    "search_source": {
+      "bytes": 42520504499,
+      "files": 52,
+      "path": "/data/projects/agent/generated/search"
+    },
+    "routes": {
+      "bytes": 2557729029,
+      "files": 54,
+      "path": "/data/projects/agent/generated/routes"
+    },
+    "public": {
+      "bytes": 87144368212,
+      "files": 17357194,
+      "path": "/data/projects/agent/public"
+    },
+    "nift_state": {
+      "bytes": 6602677664,
+      "files": 9,
+      "path": "/data/projects/agent/.nift"
+    },
+    "search_database": {
+      "bytes": 19339014144,
+      "files": 1,
+      "path": "/data/projects/agent/generated/search.sqlite"
+    },
+    "tracked_json": {
+      "bytes": 1458553307,
+      "files": 1,
+      "path": "/data/projects/agent/.nift/tracked.json"
+    },
+    "stats_json": {
+      "bytes": 114580580,
+      "files": 1,
+      "path": "/data/projects/agent/generated/stats.json"
+    }
+  },
+  "nift_files": [
+    {
+      "path": ".nift/.lock",
+      "bytes": 99
+    },
+    {
+      "path": ".nift/config.json",
+      "bytes": 239
+    },
+    {
+      "path": ".nift/public/authoritative-metadata",
+      "bytes": 31
+    },
+    {
+      "path": ".nift/public/dir-snapshot.bin",
+      "bytes": 8041
+    },
+    {
+      "path": ".nift/public/page-cache-delta.bin",
+      "bytes": 1005693
+    },
+    {
+      "path": ".nift/public/page-cache.bin",
+      "bytes": 4081585542
+    },
+    {
+      "path": ".nift/public/sidecar-cache.bin",
+      "bytes": 8264
+    },
+    {
+      "path": ".nift/public/tracked-cache.bin",
+      "bytes": 1061516448
+    },
+    {
+      "path": ".nift/tracked.json",
+      "bytes": 1458553307
+    }
+  ],
+  "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc        991G  339G  601G  37% /data",
+  "df_i": "Filesystem        Inodes    IUsed    IFree IUse% Mounted on\n/dev/sdc       134217728 34728397 99489331   26% /data",
+  "host": {
+    "uname": "Linux localhost 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "nproc": "6",
+    "meminfo_head": "total        used        free      shared  buff/cache   available\nMem:           15992        1174         404           0       14943       14818\nSwap:          12783          50       12733"
+  },
+  "prepare-report": {
+    "collection_pages": 0,
+    "collections_indexed": 141149,
+    "engine": "go",
+    "limit": 0,
+    "mode": "agent",
+    "raw": "/data/raw/metadata/edan",
+    "records": 17356747,
+    "routes": 17356806,
+    "seconds": 1390.602,
+    "skipped_duplicates": 4723,
+    "skipped_invalid": 0,
+    "types": {
+      "ead_collection": 26868,
+      "ead_component": 2800929,
+      "edanmdm": 14528950
+    },
+    "units": 52,
+    "version": "v4.21.0",
+    "workers": 6
+  },
+  "build-report": {
+    "mode": "agent",
+    "seconds": 12605.708,
+    "stages": {
+      "prepare": 1396.992,
+      "nift_build": 8170.994,
+      "search_build": 2935.236,
+      "sitemaps": 102.446
+    },
+    "stage_rss_mib": {
+      "prepare": 4153.164,
+      "nift_build": 10973.605,
+      "search_build": 360.359,
+      "sitemaps": 561.668
+    },
+    "detail": {
+      "prepare": {
+        "command": [
+          "/usr/bin/python3",
+          "/data/projects/agent/scripts/prepare.py",
+          "--raw",
+          "/data/raw/metadata/edan",
+          "--workers",
+          "6"
+        ],
+        "seconds": 1396.992,
+        "stdout_tail": "",
+        "stderr_tail": "000641 records...\nprepared 11250870 records...\nprepared 11502791 records...\nprepared 11756730 records...\nprepared 12003002 records...\nprepared 12257803 records...\nprepared 12504628 records...\nprepared 12751783 records...\nprepared 13006649 records...\nprepared 13253267 records...\nprepared 13502356 records...\nprepared 13751155 records...\nprepared 14001184 records...\nprepared 14251762 records...\nprepared 14500310 records...\nprepared 14750214 records...\nprepared 15001526 records...\nprepared 15252455 records...\nprepared 15501953 records...\nprepared 15752929 records...\nprepared 16001185 records...\nprepared 16251737 records...\nprepared 16501356 records...\nprepared 16750197 records...\nprepared 17003535 records...\nprepared 17250099 records...\nprepared 17356747 records, 0 collection pages in 1390.6s\n",
+        "max_rss_mib": 4153.164,
+        "time_elapsed": "23:16.98"
+      },
+      "nift_build": {
+        "command": [
+          "/root/bin/nift",
+          "build",
+          "--all"
+        ],
+        "seconds": 8170.994,
+        "stdout_tail": "\ud83d\udce6 17356806 files built successfully\ntime taken: 8167.7856 seconds\n",
+        "stderr_tail": "",
+        "max_rss_mib": 10973.605,
+        "time_elapsed": "2:16:10"
+      },
+      "search_build": {
+        "command": [
+          "/usr/bin/python3",
+          "/data/projects/agent/scripts/build_search.py"
+        ],
+        "seconds": 2935.236,
+        "stdout_tail": "als: 626238 rows\nindexed nmnhminsci: 466782 rows\nindexed nmnhpaleo: 746688 rows\nindexed npg: 16273 rows\nindexed npgcap: 2 rows\nindexed npm: 11688 rows\nindexed npma: 1812 rows\nindexed nzp: 1061 rows\nindexed ocio-dpo3d: 116 rows\nindexed ofeo-sg: 23680 rows\nindexed saam: 14758 rows\nindexed saampaik: 410 rows\nindexed sc: 141 rows\nindexed si: 110 rows\nindexed sia: 869068 rows\nindexed sil: 938754 rows\nindexed silaf: 64559 rows\nindexed silnmahtl: 34666 rows\nindexed silsro: 605 rows\nindexed sla-sro: 103147 rows\n{\n  \"database\": \"/data/projects/agent/generated/search.sqlite\",\n  \"bytes\": 19339014144,\n  \"records\": 17356747,\n  \"units\": 52,\n  \"seconds\": 2935.038,\n  \"schema\": \"agent compact: records + contentless FTS5 + minimal facets\",\n  \"facets\": {\n    \"unit\": 52,\n    \"type\": 3,\n    \"ot\": 650791\n  }\n}\n",
+        "stderr_tail": "",
+        "max_rss_mib": 360.359,
+        "time_elapsed": "48:55.21"
+      },
+      "sitemaps": {
+        "command": [
+          "/usr/bin/python3",
+          "/data/projects/agent/scripts/build_sitemaps.py"
+        ],
+        "seconds": 102.446,
+        "stdout_tail": "{\n  \"base\": \"https://smithsonian-agent.lab.nift.dev\",\n  \"mode\": \"full\",\n  \"units\": [],\n  \"pages\": false,\n  \"urls_written\": 17356806,\n  \"total_urls\": 17356806,\n  \"sitemap_files\": 383,\n  \"index_bytes\": 37749,\n  \"total_bytes\": 125103282,\n  \"seconds\": 102.355\n}\n",
+        "stderr_tail": "",
+        "max_rss_mib": 561.668,
+        "time_elapsed": "1:42.44"
+      }
+    }
+  },
+  "search-build-report": {
+    "database": "/data/projects/agent/generated/search.sqlite",
+    "bytes": 19339014144,
+    "records": 17356747,
+    "units": 52,
+    "files": {
+      "aaa": 502516,
+      "aag": 59410,
+      "acah": 667938,
+      "acm": 248,
+      "acma": 17339,
+      "cfchfolklife": 90287,
+      "chndm": 58207,
+      "chsdm": 445,
+      "eepa": 59777,
+      "fbr": 1517,
+      "fsa": 30069,
+      "fsg": 4719,
+      "hac": 430,
+      "hmsg": 449,
+      "hsfa": 8481,
+      "naa": 243291,
+      "nasm": 1012,
+      "nasmac": 247760,
+      "nmaa": 1,
+      "nmaahc": 40118,
+      "nmafa": 113,
+      "nmah": 1318800,
+      "nmai": 237750,
+      "nmaia": 33695,
+      "nmnhanthro": 529668,
+      "nmnhbirds": 635483,
+      "nmnhbotany": 4587689,
+      "nmnheducation": 7076,
+      "nmnhento": 877270,
+      "nmnhfishes": 504364,
+      "nmnhherps": 633618,
+      "nmnhinv": 2036649,
+      "nmnhmammals": 626238,
+      "nmnhminsci": 466782,
+      "nmnhpaleo": 746688,
+      "npg": 16273,
+      "npgcap": 2,
+      "npm": 11688,
+      "npma": 1812,
+      "nzp": 1061,
+      "ocio-dpo3d": 116,
+      "ofeo-sg": 23680,
+      "saam": 14758,
+      "saampaik": 410,
+      "sc": 141,
+      "si": 110,
+      "sia": 869068,
+      "sil": 938754,
+      "silaf": 64559,
+      "silnmahtl": 34666,
+      "silsro": 605,
+      "sla-sro": 103147
+    },
+    "seconds": 2935.038,
+    "schema": "agent compact: records + contentless FTS5 + minimal facets",
+    "facets": {
+      "unit": 52,
+      "type": 3,
+      "ot": 650791
+    }
+  },
+  "sitemap-report": {
+    "base": "https://smithsonian-agent.lab.nift.dev",
+    "mode": "incremental",
+    "units": [
+      "nmaahc"
+    ],
+    "pages": true,
+    "urls_written": 40177,
+    "total_urls": null,
+    "sitemap_files": 383,
+    "index_bytes": 37749,
+    "total_bytes": 125103282,
+    "seconds": 0.29
+  }
+}

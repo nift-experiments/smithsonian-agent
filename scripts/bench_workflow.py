@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--project", default=str(ROOT))
     ap.add_argument("--raw", default="/data/raw/metadata/edan")
     ap.add_argument("--out", default="")
+    ap.add_argument("--skip-gate", action="store_true")
     a = ap.parse_args()
     project = Path(a.project).resolve()
     out = Path(a.out) if a.out else project / "generated" / "bench-workflow.json"
@@ -93,9 +94,12 @@ def main():
     r3, data3, html3 = inc(None, "revert")
     res["steps"].append({"step": "revert record + targeted build", "wall_s": r3["seconds"], "decision": data3.get("decision"), "targets": data3.get("targets"), "marker_absent": "AGENT-WORKFLOW" not in html3})
     # step 5 broader incremental gate (global no-op)
-    gate = run([NIFT, "build"], project)
-    res["steps"].append({"step": "broader incremental verification gate (global nift build)", "wall_s": gate["seconds"], "rc": gate["rc"]})
-    res["total_iteration_wait_s"] = round(sum(s.get("wall_s", s.get("seconds", 0)) for s in res["steps"]), 3)
+    if not a.skip_gate:
+        gate = run([NIFT, "build"], project)
+        res["steps"].append({"step": "broader incremental verification gate (global nift build)", "wall_s": gate["seconds"], "rc": gate["rc"]})
+    else:
+        res["steps"].append({"step": "broader incremental verification gate (measured separately as global no-op)", "wall_s": None, "rc": None})
+    res["total_iteration_wait_s"] = round(sum((s.get("wall_s") or s.get("seconds") or 0) for s in res["steps"]), 3)
     res["note"] = "Targeted feedback updates only requested pages; global incremental build is the deployment readiness gate. No token-savings or live-agent productivity claim is made."
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=2) + "\n")

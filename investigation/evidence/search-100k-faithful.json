@@ -1,0 +1,51 @@
+{
+  "mode": "faithful",
+  "database": "/data/projects/faithful/generated/search.sqlite",
+  "database_bytes": 89739264,
+  "database_gib": 0.084,
+  "queries": 36,
+  "warm_ms": {
+    "p50": 9.311,
+    "p95": 33.588,
+    "p99": 204.99,
+    "mean": 19.687,
+    "max": 204.99
+  },
+  "cold_ms": {
+    "p50": 1.093,
+    "p95": 1.577,
+    "p99": 4.742,
+    "mean": 1.272,
+    "max": 4.742
+  },
+  "cold_cache_supported": true,
+  "response_bytes": {
+    "mean": 10512.4,
+    "max": 21061
+  },
+  "result_totals_sample": [
+    12,
+    5,
+    1,
+    1,
+    1,
+    13,
+    640,
+    9,
+    1,
+    4
+  ],
+  "server_rss_mib": {
+    "idle": 21.562,
+    "after_queries": 50.77
+  },
+  "concurrency": {
+    "workers": 16,
+    "requests": 160,
+    "wall_s": 2.107,
+    "req_per_s": 75.95,
+    "p50_ms": 6.087,
+    "p95_ms": 1020.826
+  },
+  "seconds": 8.61
+}

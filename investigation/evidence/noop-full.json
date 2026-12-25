@@ -1,0 +1,5 @@
+{
+  "note": "Global incremental nift build after edit/revert left a few pages with newer mtimes; full-project scan cost is dominated by metadata open, not the handful of rebuilt pages. Pure no-op samples were measured on the 100k subset.",
+  "faithful": {"seconds": 293.10, "max_rss_mib": 8067.14, "files_rebuilt": 3, "source": "noop-faithful.time/log"},
+  "agent": {"seconds": 296.13, "max_rss_mib": 7267.89, "files_rebuilt": 2, "source": "noop-agent.time/log"}
+}

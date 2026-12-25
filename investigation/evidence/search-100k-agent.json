@@ -1,0 +1,51 @@
+{
+  "mode": "agent",
+  "database": "/data/projects/agent/generated/search.sqlite",
+  "database_bytes": 80863232,
+  "database_gib": 0.075,
+  "queries": 36,
+  "warm_ms": {
+    "p50": 26.356,
+    "p95": 90.478,
+    "p99": 386.48,
+    "mean": 44.302,
+    "max": 386.48
+  },
+  "cold_ms": {
+    "p50": 1.155,
+    "p95": 1.621,
+    "p99": 3.815,
+    "mean": 1.305,
+    "max": 3.815
+  },
+  "cold_cache_supported": true,
+  "response_bytes": {
+    "mean": 10081.2,
+    "max": 22984
+  },
+  "result_totals_sample": [
+    4,
+    5,
+    1,
+    1,
+    1,
+    12,
+    446,
+    9,
+    1,
+    4
+  ],
+  "server_rss_mib": {
+    "idle": 21.691,
+    "after_queries": 37.887
+  },
+  "concurrency": {
+    "workers": 16,
+    "requests": 160,
+    "wall_s": 1.307,
+    "req_per_s": 122.46,
+    "p50_ms": 6.86,
+    "p95_ms": 1051.382
+  },
+  "seconds": 3.899
+}
