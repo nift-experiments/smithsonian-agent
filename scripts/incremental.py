@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Apply change events through preparation, Nift build, search and sitemaps."""
+from __future__ import annotations
+import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+NIFT = os.environ.get("NIFT_BIN", "nift")
+MODE = "agent"
+STATE = ROOT / "generated" / "incremental-state.json"
+
+
+def parse_time_file(path: str) -> dict:
+    out = {}
+    try:
+        text = Path(path).read_text()
+    except Exception:
+        return out
+    m = re.search(r"Maximum resident set size \(kbytes\):\s*(\d+)", text)
+    if m:
+        out["max_rss_mib"] = round(int(m.group(1)) / 1024.0, 3)
+    return out
+
+
+def run(cmd: list[str]) -> dict:
+    t = time.perf_counter()
+    fd, tf = tempfile.mkstemp(prefix="nift-time-", suffix=".txt")
+    os.close(fd)
+    use_time = Path("/usr/bin/time").exists()
+    full = (["/usr/bin/time", "-v", "-o", tf] + cmd) if use_time else cmd
+    p = subprocess.run(full, cwd=ROOT, text=True, capture_output=True)
+    elapsed = round(time.perf_counter() - t, 3)
+    info = parse_time_file(tf) if use_time else {}
+    try:
+        os.unlink(tf)
+    except OSError:
+        pass
+    if p.returncode:
+        sys.stderr.write(p.stdout[-3000:] + "\n" + p.stderr[-3000:] + "\n")
+        raise SystemExit(f"command failed ({p.returncode}): {' '.join(cmd)}")
+    rec = {"command": cmd, "seconds": elapsed, "stdout_tail": p.stdout[-1000:], "stderr_tail": p.stderr[-1000:]}
+    rec.update(info)
+    return rec
+
+
+def shared_fingerprint() -> str:
+    h = hashlib.sha256()
+    tpl = ROOT / "templates"
+    for p in sorted(tpl.rglob("*")):
+        if p.is_file():
+            h.update(str(p.relative_to(ROOT)).encode())
+            h.update(b"\0")
+            h.update(p.read_bytes())
+            h.update(b"\0")
+    cfg = ROOT / ".nift" / "config.json"
+    if cfg.exists():
+        h.update(b".nift/config.json\0")
+        h.update(cfg.read_bytes())
+    return h.hexdigest()
+
+
+def load_events(paths: list[str]) -> list[dict]:
+    events = []
+    for p in paths:
+        obj = json.loads(Path(p).read_text())
+        if isinstance(obj, dict):
+            events.append(obj)
+        elif isinstance(obj, list):
+            events.extend(obj)
+        else:
+            raise SystemExit(f"invalid event file: {p}")
+    return events
+
+
+def load_state() -> dict:
+    try:
+        return json.loads(STATE.read_text())
+    except Exception:
+        return {}
+
+
+def save_state(state: dict) -> None:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, indent=2) + "\n")
+
+
+def invalidation_signature() -> dict:
+    sig = {}
+    for p in sorted((ROOT / "templates").rglob("*")):
+        if p.is_file():
+            sig[str(p.relative_to(ROOT))] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    cfg = ROOT / ".nift" / "config.json"
+    if cfg.exists():
+        sig[".nift/config.json"] = hashlib.sha256(cfg.read_bytes()).hexdigest()[:16]
+    return sig
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--event", action="append", default=[], help="change-event JSON file (repeatable)")
+    ap.add_argument("--strategy", choices=["auto", "targeted", "full"], default="auto")
+    ap.add_argument("--skip-build", action="store_true")
+    ap.add_argument("--skip-search", action="store_true")
+    ap.add_argument("--skip-sitemaps", action="store_true")
+    ap.add_argument("--max-targeted", type=int, default=50)
+    ap.add_argument("--max-age", type=float, default=21600.0)
+    ap.add_argument("--decide-only", action="store_true")
+    ap.add_argument("--report-out", default=str(ROOT / "generated" / "incremental-report.json"))
+    a = ap.parse_args()
+    t0 = time.perf_counter()
+    events = load_events(a.event) if a.event else []
+    ops = [str(e.get("op", "")) for e in events]
+    has_delete = "delete" in ops
+    state = load_state()
+    fp = shared_fingerprint()
+    inv = invalidation_signature()
+    prev_inv = state.get("invalidation", {})
+    changed_shared = sorted(k for k in set(inv) | set(prev_inv) if inv.get(k) != prev_inv.get(k))
+    stages = {}
+    if a.decide_only:
+        reasons = []
+        if a.strategy == "full":
+            reasons.append("explicit_full")
+        if has_delete:
+            reasons.append("delete_requires_reconciliation")
+        if not state.get("shared_fingerprint") and a.strategy != "targeted":
+            reasons.append("no_trusted_state")
+        elif state.get("shared_fingerprint") != fp:
+            reasons.append("shared_dependency_changed")
+        if changed_shared:
+            reasons.append("changed_shared_files:" + ",".join(changed_shared))
+        if state.get("targeted_since_full", 0) >= a.max_targeted:
+            reasons.append("max_targeted_reached")
+        if state and time.time() - float(state.get("last_full_epoch", 0)) > a.max_age:
+            reasons.append("reconcile_age_reached")
+        print(json.dumps({"decision_only": True, "strategy": "full" if reasons else "targeted", "fallback_reasons": reasons, "events": len(events), "ops": sorted(set(ops)), "changed_shared": changed_shared}, indent=2))
+        return
+    affected = []
+    deleted = []
+    if events:
+        prep_cmd = [sys.executable, str(ROOT / "scripts" / "prepare.py")]
+        for e in a.event:
+            prep_cmd += ["--changed", str(Path(e).resolve())]
+        stages["prepare"] = run(prep_cmd)
+        try:
+            prep = json.loads((ROOT / "generated" / "incremental-prepare-report.json").read_text())
+        except Exception:
+            prep = {}
+        affected = [str(x) for x in prep.get("affected_names", [])]
+        deleted = [str(x) for x in prep.get("deleted_names", [])]
+    else:
+        prep = {}
+    reasons = []
+    if a.strategy == "full":
+        reasons.append("explicit_full")
+    if has_delete or deleted:
+        reasons.append("delete_requires_reconciliation")
+    if prep.get("needs_full_fallback"):
+        reasons.append("prepare_requested_fallback")
+    if events and not affected and not has_delete:
+        reasons.append("no_exact_targets")
+    if changed_shared and events:
+        if a.strategy == "targeted" and not has_delete and not any(r.startswith("changed_shared") for r in reasons):
+            # targeted mode cannot reconcile shared template invalidation by itself
+            pass
+        if not any(r.startswith("changed_shared") for r in reasons):
+            reasons.append("shared_dependency_changed:" + ",".join(changed_shared))
+    if len(affected) != len(set(affected)):
+        affected = list(dict.fromkeys(affected))
+    if not state.get("shared_fingerprint"):
+        if a.strategy == "targeted":
+            pass
+        else:
+            reasons.append("no_trusted_state")
+    elif state.get("shared_fingerprint") != fp:
+        if not any(r.startswith("changed_shared") for r in reasons):
+            reasons.append("shared_dependency_changed")
+    if state.get("targeted_since_full", 0) >= a.max_targeted:
+        reasons.append("max_targeted_reached")
+    if state and time.time() - float(state.get("last_full_epoch", 0)) > a.max_age:
+        reasons.append("reconcile_age_reached")
+    if a.strategy == "targeted":
+        reasons = [r for r in reasons if r not in ("no_trusted_state", "max_targeted_reached")]
+    decision = "full" if reasons else "targeted"
+    if not a.skip_build:
+        if decision == "targeted":
+            stages["nift_build"] = run([NIFT, "build", *affected])
+        else:
+            stages["nift_build"] = run([NIFT, "build"])
+        stages["nift_build"]["mode"] = decision
+        stages["nift_build"]["targets"] = len(affected) if decision == "targeted" else 0
+    # search update only for record changes
+    changes_file = ROOT / "generated" / "changes.jsonl"
+    if not a.skip_search and events and changes_file.exists() and changes_file.stat().st_size > 0:
+        stages["search_update"] = run([sys.executable, str(ROOT / "scripts" / "update_search.py")])
+    # sitemap update for add/delete URLs
+    if not a.skip_sitemaps and any(op in ("add", "delete") for op in ops):
+        units = sorted({str(e.get("unit") or "").strip().lower() for e in events if e.get("op") in ("add", "delete") and e.get("unit")})
+        pages = True
+        cmd = [sys.executable, str(ROOT / "scripts" / "build_sitemaps.py")]
+        if units:
+            cmd += ["--units", ",".join(units)]
+        if pages:
+            cmd += ["--pages"]
+        stages["sitemaps"] = run(cmd)
+    # state
+    if not a.skip_build:
+        state = {
+            "strategy": decision, "events": len(events), "affected": len(affected),
+            "shared_fingerprint": fp, "invalidation": inv,
+            "last_success_epoch": time.time(),
+            "targeted_since_full": (0 if decision == "full" else int(state.get("targeted_since_full", 0)) + 1),
+            "last_full_epoch": (time.time() if decision == "full" else float(state.get("last_full_epoch", time.time()))),
+        }
+        if not events:
+            state["targeted_since_full"] = state.get("targeted_since_full", 0)
+        save_state(state)
+    total = round(time.perf_counter() - t0, 3)
+    report = {
+        "mode": MODE, "events": len(events), "ops": sorted(set(ops)), "strategy_requested": a.strategy,
+        "decision": decision, "fallback_reasons": reasons, "changed_shared": changed_shared,
+        "affected_names": affected, "deleted_names": deleted,
+        "targets": len(affected) if decision == "targeted" else 0,
+        "seconds": total, "stages": {k: v.get("seconds") for k, v in stages.items()},
+        "stage_rss_mib": {k: v.get("max_rss_mib") for k, v in stages.items()},
+        "detail": stages,
+    }
+    Path(a.report_out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.report_out).write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({k: report[k] for k in ("events", "decision", "fallback_reasons", "changed_shared", "targets", "seconds", "stages", "stage_rss_mib")}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

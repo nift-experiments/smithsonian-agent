@@ -1,0 +1,20 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+<script src="@path('public/assets/search.js')" defer></script>
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap">
+<h1>Search</h1>
+<p class="note">$[html_escape(d.total)] records in the pinned snapshot. Static pages remain browsable without JavaScript.</p>
+<form id="search-form" class="search" role="search" action="/search" method="get"><label class="visually-hidden" for="q">Search query</label><input id="q" name="q" type="search" placeholder="Search records…"><button type="submit">Search</button></form>
+<p id="summary" class="note" aria-live="polite"></p>
+<div class="columns"><aside id="facets" aria-label="Filters"></aside><section id="results" aria-live="polite"></section></div>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

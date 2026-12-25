@@ -1,0 +1,23 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body class="record">
+@input('templates/partials/header.html')
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="$[attr_escape(d.unit_url)]">$[html_escape(d.un)]</a> / <span>$[html_escape(d.rid)]</span></nav>
+<article>
+<p class="kicker">$[html_escape(d.tyl)] · $[html_escape(d.u)]</p>
+<h1>$[html_escape(d.t)]</h1>
+<p class="meta"><span>$[html_escape(d.rid)]</span><span>$[html_escape(d.ds)]</span>@if(d.acc){<span>Metadata: $[html_escape(d.acc)]</span>}@if(d.mod){<span>Updated $[html_escape(d.mod)]</span>}</p>
+<pre class="facts">$[html_escape(d.x)]</pre>
+@if(d.mc){<section class="media"><h2>Media metadata ($[d.mc])</h2><p class="note">Media binaries are not downloaded, stored, distributed or hotlinked; metadata and usage statements only.</p>@for(m : d.media){<details><summary>$[html_escape(m.t)] @if(m.a){<span class="chip">$[html_escape(m.a)]</span>}</summary><pre>$[html_escape(m.x)]</pre></details>}</section>}
+<section class="rights"><h2>Data and rights</h2><dl><dt>Metadata licence</dt><dd>@if(d.lic.uri){<a href="$[attr_escape(d.lic.uri)]" rel="license noopener noreferrer">$[html_escape(d.lic.name)]</a>} else {$[html_escape(d.lic.name)]}</dd><dt>Record</dt><dd>$[html_escape(d.rid)] · $[html_escape(d.edan)]</dd><dt>Source</dt><dd><a href="$[attr_escape(d.src)]" rel="noopener noreferrer">Authoritative upstream record</a></dd>@if(d.guid){<dt>GUID</dt><dd>$[html_escape(d.guid)]</dd>}</dl>@if(d.sets){<p class="sets">Collections: @for(s : d.sets){<a href="/search?coll=$[attr_escape(s)]">$[html_escape(s)]</a> }</p>}<p class="note">Unofficial experiment. See <a href="/rights">rights and attribution</a>.</p></section>
+</article>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

@@ -1,0 +1,17 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap">
+<h1>Units</h1>
+<p class="note">$[html_escape(d.total)] records across $[html_escape(d.unit_count)] units.</p>
+<ul class="units">@for(u : d.units){<li><a href="$[attr_escape(u.url)]"><strong>$[html_escape(u.code)]</strong> $[html_escape(u.name)]</a> <span>$[html_escape(u.count)]</span></li>}</ul>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

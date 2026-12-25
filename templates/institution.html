@@ -1,0 +1,21 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/u">Units</a> / <span>$[html_escape(d.code)]</span></nav>
+<h1>$[html_escape(d.name)]</h1>
+<p class="lede">$[html_escape(d.count)] records · unit $[html_escape(d.code)]</p>
+<p><a class="button" href="/search?unit=$[attr_escape(d.code)]">Search this unit</a></p>
+<section><h2>Types</h2><ul class="units">@for(t : d.types){<li><a href="/search?unit=$[attr_escape(d.code)]&type=$[attr_escape(t.key)]">$[html_escape(t.label)]</a> <span>$[html_escape(t.count)]</span></li>}</ul></section>
+<section><h2>Object types</h2><ul class="units">@for(t : d.object_types){<li><a href="/search?unit=$[attr_escape(d.code)]&ot=$[attr_escape(t.value)]">$[html_escape(t.value)]</a> <span>$[html_escape(t.count)]</span></li>}</ul></section>
+<section><h2>Data sources</h2><ul class="units">@for(s : d.sources){<li>$[html_escape(s.value)] <span>$[html_escape(s.count)]</span></li>}</ul></section>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

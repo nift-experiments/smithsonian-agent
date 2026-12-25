@@ -1,0 +1,19 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap prose">
+<h1>About this experiment</h1>
+<p class="lede">Agent-optimised static migration of $[html_escape(d.total)] Smithsonian Open Access metadata records across $[html_escape(d.units)] units, built with Nift v4.21.0.</p>
+<p>This is an unofficial Nift Labs experiment, not affiliated with or endorsed by the Smithsonian Institution. It preserves public record metadata from the Smithsonian Open Access EDAN metadata repository in a leaner page representation optimised for full, incremental and targeted builds. Media binaries are excluded. The sibling faithful implementation prioritises richer human navigation.</p>
+<h2>Scope</h2><p>Museum object records, archival components and archival collections are included. Source provenance, collection membership, rights statements, media metadata and descriptive fields are preserved in plain text form. Search is an isolated compact SQLite FTS5 service.</p>
+<p><a href="/rights">Rights and attribution</a></p>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

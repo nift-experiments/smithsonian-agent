@@ -1,0 +1,11 @@
+.build/
+generated/
+.nift/*
+!.nift/config.json
+content/
+public/**
+!public/assets/
+!public/assets/**
+__pycache__/
+*.pyc
+*.sqlite

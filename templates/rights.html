@@ -1,0 +1,18 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap prose">
+<h1>Data, rights and attribution</h1>
+<p class="lede">Independent experimental migration of public Smithsonian Open Access metadata; not an official Smithsonian service.</p>
+<h2>Metadata and media</h2><p>Metadata originates from the Smithsonian Institution and its contributing units. Per-record licence and access statements are preserved. Media binaries, thumbnails and viewers are not downloaded, stored, redistributed or hotlinked; only recorded media metadata and usage statements are shown. Check the authoritative record for current terms.</p>
+<h2>Attribution and restrictions</h2><p>Institution, museum and collection names identify the source metadata only. Recorded access restrictions, cultural sensitivities and donor conditions are preserved as text where present. This experiment implies no endorsement or partnership.</p>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>

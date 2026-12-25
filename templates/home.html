@@ -1,0 +1,20 @@
+$[p := "generated/data/routes/index.json"]$[d := inject(p)]
+<!doctype html>
+<html lang="en">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body>
+@input('templates/partials/header.html')
+<main id="main" class="wrap">
+<p class="kicker">Smithsonian Open Access metadata · compact agent-maintained publication</p>
+<h1>$[html_escape(d.total)] records. One lean static catalogue.</h1>
+<p class="lede">Unofficial Nift Labs experiment. Static record pages, institution navigation and an isolated search index, built with Nift v4.21.0. No media binaries.</p>
+<form class="search" action="/search" method="get" role="search"><label class="visually-hidden" for="q">Search records</label><input id="q" name="q" type="search" placeholder="Search records…"><button type="submit">Search</button></form>
+<p class="note">$[html_escape(d.units)] units · $[html_escape(d.collections)] collection names · <a href="/u">Browse institutions</a> · <a href="/about">About</a> · <a href="/rights">Rights</a></p>
+<section><h2>Units</h2><ul class="units">@for(u : d.top_units){<li><a href="$[attr_escape(u.url)]"><strong>$[html_escape(u.code)]</strong> $[html_escape(u.name)]</a> <span>$[html_escape(u.count)]</span></li>}</ul><p><a href="/u">All units →</a></p></section>
+@content
+</main>
+@input('templates/partials/footer.html')
+</body>
+</html>
