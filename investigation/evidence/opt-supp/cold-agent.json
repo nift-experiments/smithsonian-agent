@@ -1,0 +1,187 @@
+{
+  "project": ".",
+  "queries": [
+    {
+      "name": "title_1",
+      "params": {
+        "q": "Adams--DVDs"
+      },
+      "cold": {
+        "ms": 102.2,
+        "status": 200,
+        "total": 1,
+        "bytes": 1602
+      },
+      "warm_after_cold": {
+        "ms": 15.47,
+        "status": 200,
+        "total": 1,
+        "bytes": 1602
+      }
+    },
+    {
+      "name": "exact_identifier_0",
+      "params": {
+        "q": "AAA.dickelea_ref65"
+      },
+      "cold": {
+        "ms": 514.43,
+        "status": 200,
+        "total": 1,
+        "bytes": 1661
+      },
+      "warm_after_cold": {
+        "ms": 192.09,
+        "status": 200,
+        "total": 1,
+        "bytes": 1661
+      }
+    },
+    {
+      "name": "common_portrait",
+      "params": {
+        "q": "portrait"
+      },
+      "cold": {
+        "ms": 2392.01,
+        "status": 200,
+        "total": 154788,
+        "bytes": 15928
+      },
+      "warm_after_cold": {
+        "ms": 83.59,
+        "status": 200,
+        "total": 154788,
+        "bytes": 15928
+      }
+    },
+    {
+      "name": "common_specimen",
+      "params": {
+        "q": "specimen"
+      },
+      "cold": {
+        "ms": 11749.04,
+        "status": 200,
+        "total": 1714554,
+        "bytes": 15460
+      },
+      "warm_after_cold": {
+        "ms": 1017.57,
+        "status": 200,
+        "total": 1714554,
+        "bytes": 15460
+      }
+    },
+    {
+      "name": "uncommon_okapi",
+      "params": {
+        "q": "okapi"
+      },
+      "cold": {
+        "ms": 122.37,
+        "status": 200,
+        "total": 103,
+        "bytes": 15079
+      },
+      "warm_after_cold": {
+        "ms": 12.73,
+        "status": 200,
+        "total": 103,
+        "bytes": 15079
+      }
+    },
+    {
+      "name": "zero_zzzz",
+      "params": {
+        "q": "zzzznotfoundxyz"
+      },
+      "cold": {
+        "ms": 26.16,
+        "status": 200,
+        "total": 0,
+        "bytes": 1037
+      },
+      "warm_after_cold": {
+        "ms": 6.9,
+        "status": 200,
+        "total": 0,
+        "bytes": 1037
+      }
+    },
+    {
+      "name": "filter_unit_botany",
+      "params": {
+        "unit": "NMNHBOTANY"
+      },
+      "cold": {
+        "ms": 11.58,
+        "status": 200,
+        "total": 4587689,
+        "bytes": 17218
+      },
+      "warm_after_cold": {
+        "ms": 1.41,
+        "status": 200,
+        "total": 4587689,
+        "bytes": 17218
+      }
+    },
+    {
+      "name": "filter_unit_botany_specimen",
+      "params": {
+        "unit": "NMNHBOTANY",
+        "q": "specimen"
+      },
+      "cold": {
+        "ms": 10013.11,
+        "status": 200,
+        "total": 186091,
+        "bytes": 10648
+      },
+      "warm_after_cold": {
+        "ms": 259.48,
+        "status": 200,
+        "total": 186091,
+        "bytes": 10648
+      }
+    },
+    {
+      "name": "filter_type_component",
+      "params": {
+        "type": "ead_component"
+      },
+      "cold": {
+        "ms": 138.79,
+        "status": 200,
+        "total": 2800929,
+        "bytes": 15714
+      },
+      "warm_after_cold": {
+        "ms": 23.06,
+        "status": 200,
+        "total": 2800929,
+        "bytes": 15714
+      }
+    },
+    {
+      "name": "broad_page2",
+      "params": {
+        "q": "specimen",
+        "page": "2"
+      },
+      "cold": {
+        "ms": 10962.17,
+        "status": 200,
+        "total": 1714554,
+        "bytes": 18582
+      },
+      "warm_after_cold": {
+        "ms": 1015.07,
+        "status": 200,
+        "total": 1714554,
+        "bytes": 18582
+      }
+    }
+  ]
+}

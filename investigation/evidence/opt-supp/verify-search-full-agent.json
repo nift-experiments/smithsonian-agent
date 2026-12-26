@@ -1,0 +1,43 @@
+{
+  "mode": "agent",
+  "checks": {
+    "search": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "architecture": "sharded",
+        "database": "/data/projects/supp-agent/generated/search-shards",
+        "exists": true,
+        "shards": 52,
+        "shard_records_max": 4587689,
+        "database_bytes": 18997006336,
+        "records": 17356747,
+        "fts_count": 17356747,
+        "duplicate_ids": 0,
+        "expected_records": 17356747,
+        "facet_sums": {
+          "ot": 15133018,
+          "type": 17356747,
+          "unit": 17356747
+        },
+        "sample_fts_queries": 20,
+        "sample_fts_hits": 20,
+        "columns": [
+          "rid",
+          "id",
+          "url",
+          "unit",
+          "type",
+          "title",
+          "sub",
+          "ot",
+          "sets",
+          "places",
+          "topics"
+        ]
+      },
+      "seconds": 213.528
+    }
+  },
+  "ok": true
+}

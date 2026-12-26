@@ -1,0 +1,196 @@
+{
+  "target": "object/aaa/AAA.dickelea_ref65",
+  "warmups_excluded": true,
+  "rows": {
+    "v420": [
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1414,
+        "internal_s": 0.136,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.136003 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1381,
+        "internal_s": 0.1329,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.132947 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1379,
+        "internal_s": 0.133,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.132985 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1435,
+        "internal_s": 0.1388,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.138816 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1396,
+        "internal_s": 0.1347,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.134696 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1577,
+        "internal_s": 0.1527,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.152721 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1498,
+        "internal_s": 0.1444,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.14444 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.136,
+        "internal_s": 0.1306,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.13061 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1492,
+        "internal_s": 0.1441,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.14413 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1387,
+        "internal_s": 0.1335,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.133492 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1398,
+        "internal_s": 0.1346,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.134602 seconds\n"
+      },
+      {
+        "tag": "v420",
+        "rc": 0,
+        "wall_s": 0.1428,
+        "internal_s": 0.1373,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.137335 seconds\n"
+      }
+    ],
+    "v421": [
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1436,
+        "internal_s": 0.1382,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.138196 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.129,
+        "internal_s": 0.1241,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.124052 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1376,
+        "internal_s": 0.1323,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.132302 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1315,
+        "internal_s": 0.1268,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.126824 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1355,
+        "internal_s": 0.1304,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.130388 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1348,
+        "internal_s": 0.1294,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.129352 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1421,
+        "internal_s": 0.1364,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.13645 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1417,
+        "internal_s": 0.1365,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.136507 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1416,
+        "internal_s": 0.136,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.135977 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1397,
+        "internal_s": 0.1345,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.134539 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.1442,
+        "internal_s": 0.1384,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.138397 seconds\n"
+      },
+      {
+        "tag": "v421",
+        "rc": 0,
+        "wall_s": 0.142,
+        "internal_s": 0.1367,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.136708 seconds\n"
+      }
+    ]
+  },
+  "v420": {
+    "n": 12,
+    "wall_median": 0.1406,
+    "wall_min": 0.136,
+    "wall_max": 0.1577,
+    "internal_median": 0.1353,
+    "internal_min": 0.1306,
+    "internal_max": 0.1527
+  },
+  "v421": {
+    "n": 12,
+    "wall_median": 0.1406,
+    "wall_min": 0.129,
+    "wall_max": 0.1442,
+    "internal_median": 0.1353,
+    "internal_min": 0.1241,
+    "internal_max": 0.1384
+  }
+}

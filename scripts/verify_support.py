@@ -71,6 +71,7 @@ def verify_search() -> dict:
         info["shard_records_max"] = max((s.get("records", 0) for s in shards), default=0)
         info["database_bytes"] = manifest.get("bytes", 0)
         n = 0
+        fts_count = 0
         ids = set()
         dup_ids = 0
         cols = []
@@ -88,12 +89,16 @@ def verify_search() -> dict:
                 else:
                     ids.add(rid)
             n += len(rows)
+            fts_count += conn.execute("SELECT count(*) FROM records_fts").fetchone()[0]
             if not cols:
                 cols = [r[1] for r in conn.execute("PRAGMA table_info(records)").fetchall()]
             unit_shard[sh["unit"]] = p
             conn.close()
         info["records"] = n
+        info["fts_count"] = fts_count
         info["duplicate_ids"] = dup_ids
+        if fts_count != n:
+            problems.append(f"FTS row count {fts_count} != records {n}")
         expected = int(prep.get("records", 0))
         info["expected_records"] = expected
         if expected and n != expected:
@@ -148,8 +153,12 @@ def verify_search() -> dict:
         db = legacy
         conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
         n = conn.execute("SELECT count(*) FROM records").fetchone()[0]
+        fts_count = conn.execute("SELECT count(*) FROM records_fts").fetchone()[0]
         info["records"] = n
+        info["fts_count"] = fts_count
         info["database_bytes"] = db.stat().st_size
+        if fts_count != n:
+            problems.append(f"FTS row count {fts_count} != records {n}")
         expected = int(prep.get("records", 0))
         info["expected_records"] = expected
         if expected and n != expected:

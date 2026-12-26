@@ -1,0 +1,196 @@
+{
+  "project": "/data/projects/supp-agent-100k",
+  "nift": "/root/bin/nift",
+  "conditions": {
+    "uptime_1": "8169.32",
+    "loadavg_before": "0.26 1.68 2.07 1/180 23316",
+    "loadavg_after": "0.59 1.52 1.99 1/180 23451"
+  },
+  "target": "r/0d/AAA.dickelea_ref65",
+  "measurements": {
+    "first_global_incremental": {
+      "command": [
+        "/root/bin/nift",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 0.3187,
+      "user_s": 0.4333,
+      "sys_s": 0.7777,
+      "max_rss_kib": 44016,
+      "rebuilt": 0,
+      "built_line": "\u2713 100306 tracked files are up to date",
+      "stdout_tail": "\u2713 100306 tracked files are up to date\ntime taken: 0.313552 seconds\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 32768,
+      "cpu_iowait_ticks": 69
+    },
+    "global_incremental_dirty_pages": {
+      "command": [
+        "/root/bin/nift",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 0.3576,
+      "user_s": 0.4969,
+      "sys_s": 0.7414,
+      "max_rss_kib": 54384,
+      "rebuilt": 3,
+      "built_line": "\ud83d\udce6 3 files rebuilt successfully",
+      "stdout_tail": "built r/0d/AAA.dickelea_ref65\n    \u21b3 dependency changed: generated/data/routes/r/0d/AAA.dickelea_ref65.json\nbuilt r/83/AAG.PHS_ref20\n    \u21b3 dependency changed: generated/data/routes/r/83/AAG.PHS_ref20.json\nbuilt r/07/NMAH.AC.0300.S12_ref94\n    \u21b3 dependency changed: generated/data/routes/r/07/NMAH.AC.0300.S12_ref94.json\n\ud83d\udce6 3 files rebuilt successfully\ntime taken: 0.351226 seconds\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 155648,
+      "cpu_iowait_ticks": 91
+    },
+    "targeted_incremental_rebuild": {
+      "command": [
+        "/root/bin/nift",
+        "build",
+        "r/0d/AAA.dickelea_ref65"
+      ],
+      "rc": 0,
+      "wall_s": 0.0151,
+      "user_s": 0.0092,
+      "sys_s": 0.0175,
+      "max_rss_kib": 14656,
+      "rebuilt": null,
+      "built_line": "\ud83d\udce6 all 1 specified files built successfully",
+      "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.010617 seconds\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 118784,
+      "cpu_iowait_ticks": 5
+    },
+    "targeted_forced_repeat": {
+      "command": [
+        "/root/bin/nift",
+        "build",
+        "r/0d/AAA.dickelea_ref65"
+      ],
+      "rc": 0,
+      "wall_s": 0.02,
+      "user_s": 0.0067,
+      "sys_s": 0.0212,
+      "max_rss_kib": 14568,
+      "rebuilt": null,
+      "built_line": "\ud83d\udce6 all 1 specified files built successfully",
+      "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.016268 seconds\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 110592,
+      "cpu_iowait_ticks": 9
+    },
+    "status_after": {
+      "command": [
+        "/root/bin/nift",
+        "status"
+      ],
+      "rc": 0,
+      "wall_s": 0.2877,
+      "user_s": 0.5104,
+      "sys_s": 0.7193,
+      "max_rss_kib": 48252,
+      "rebuilt": 0,
+      "built_line": "\u2713 all 100306 tracked files are up to date",
+      "stdout_tail": "Nift status\n\u2713 all 100306 tracked files are up to date\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 0,
+      "cpu_iowait_ticks": 49
+    }
+  },
+  "settled": [
+    {
+      "command": [
+        "/root/bin/nift",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 0.3044,
+      "user_s": 0.4416,
+      "sys_s": 0.7964,
+      "max_rss_kib": 44276,
+      "rebuilt": 0,
+      "built_line": "\u2713 100306 tracked files are up to date",
+      "stdout_tail": "\u2713 100306 tracked files are up to date\ntime taken: 0.298953 seconds\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 36864,
+      "cpu_iowait_ticks": 58,
+      "sample": 1
+    },
+    {
+      "command": [
+        "/root/bin/nift",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 0.3215,
+      "user_s": 0.3957,
+      "sys_s": 0.8719,
+      "max_rss_kib": 44376,
+      "rebuilt": 0,
+      "built_line": "\u2713 100306 tracked files are up to date",
+      "stdout_tail": "\u2713 100306 tracked files are up to date\ntime taken: 0.316289 seconds\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 139264,
+      "cpu_iowait_ticks": 66,
+      "sample": 2
+    },
+    {
+      "command": [
+        "/root/bin/nift",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 0.2757,
+      "user_s": 0.4206,
+      "sys_s": 0.6289,
+      "max_rss_kib": 43816,
+      "rebuilt": 0,
+      "built_line": "\u2713 100306 tracked files are up to date",
+      "stdout_tail": "\u2713 100306 tracked files are up to date\ntime taken: 0.270997 seconds\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 94208,
+      "cpu_iowait_ticks": 60,
+      "sample": 3
+    },
+    {
+      "command": [
+        "/root/bin/nift",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 0.3198,
+      "user_s": 0.4187,
+      "sys_s": 0.9089,
+      "max_rss_kib": 44040,
+      "rebuilt": 0,
+      "built_line": "\u2713 100306 tracked files are up to date",
+      "stdout_tail": "\u2713 100306 tracked files are up to date\ntime taken: 0.314362 seconds\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 94208,
+      "cpu_iowait_ticks": 58,
+      "sample": 4
+    },
+    {
+      "command": [
+        "/root/bin/nift",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 0.3083,
+      "user_s": 0.4673,
+      "sys_s": 0.7152,
+      "max_rss_kib": 44420,
+      "rebuilt": 0,
+      "built_line": "\u2713 100306 tracked files are up to date",
+      "stdout_tail": "\u2713 100306 tracked files are up to date\ntime taken: 0.302747 seconds\n",
+      "disk_read_bytes": 0,
+      "disk_write_bytes": 151552,
+      "cpu_iowait_ticks": 66,
+      "sample": 5
+    }
+  ],
+  "dirty_targets": [
+    "r/0d/AAA.dickelea_ref65",
+    "r/83/AAG.PHS_ref20",
+    "r/07/NMAH.AC.0300.S12_ref94"
+  ]
+}

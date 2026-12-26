@@ -1,0 +1,246 @@
+{
+  "database": "generated/search-shards",
+  "largest_shard": {
+    "unit": "NMNHBOTANY",
+    "source_unit": "NMNHBOTANY",
+    "file": "NMNHBOTANY.sqlite",
+    "records": 4587689,
+    "bytes": 5482237952,
+    "seconds": 586.85
+  },
+  "cases": [
+    {
+      "name": "fts_count_unfiltered_common",
+      "sql": "SELECT count(*) FROM records_fts WHERE records_fts MATCH ?",
+      "args": [
+        "\"specimen\"*"
+      ],
+      "plan": [
+        [
+          3,
+          0,
+          0,
+          "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+        ]
+      ],
+      "seconds": 0.156,
+      "ms": 155.962,
+      "result": 186091,
+      "error": null
+    },
+    {
+      "name": "fts_rank_top_unfiltered_common",
+      "sql": "SELECT rowid, rank FROM records_fts WHERE records_fts MATCH ? ORDER BY rank, rowid LIMIT 20",
+      "args": [
+        "\"specimen\"*"
+      ],
+      "plan": [
+        [
+          4,
+          0,
+          0,
+          "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+        ],
+        [
+          19,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "seconds": 11.8069,
+      "ms": 11806.916,
+      "result": 20,
+      "error": null
+    },
+    {
+      "name": "fts_rank_explain_plan",
+      "sql": "SELECT rowid FROM records_fts WHERE records_fts MATCH ? ORDER BY rank LIMIT 20",
+      "args": [
+        "\"specimen\"*"
+      ],
+      "plan": [
+        [
+          4,
+          0,
+          0,
+          "SCAN records_fts VIRTUAL TABLE INDEX 32:M1"
+        ]
+      ],
+      "seconds": 0.334,
+      "ms": 334.025,
+      "result": 20,
+      "error": null
+    },
+    {
+      "name": "fts_rowid_top_unfiltered_common",
+      "sql": "SELECT rowid FROM records_fts WHERE records_fts MATCH ? LIMIT 20",
+      "args": [
+        "\"specimen\"*"
+      ],
+      "plan": [
+        [
+          3,
+          0,
+          0,
+          "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+        ]
+      ],
+      "seconds": 0.0098,
+      "ms": 9.838,
+      "result": 20,
+      "error": null
+    },
+    {
+      "name": "fts_count_filtered_type",
+      "sql": "SELECT count(*) FROM records_fts CROSS JOIN records r ON r.rid = records_fts.rowid WHERE records_fts MATCH ? AND r.type = ?",
+      "args": [
+        "\"specimen\"*",
+        "edanmdm"
+      ],
+      "plan": [
+        [
+          4,
+          0,
+          0,
+          "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+        ],
+        [
+          9,
+          0,
+          0,
+          "SEARCH r USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "seconds": 60.968,
+      "ms": 60968.007,
+      "result": 186091,
+      "error": null
+    },
+    {
+      "name": "fts_rank_filtered_type",
+      "sql": "SELECT records_fts.rowid AS rid, records_fts.rank AS score FROM records_fts CROSS JOIN records r ON r.rid = records_fts.rowid WHERE records_fts MATCH ? AND r.type = ? ORDER BY records_fts.rank, records_fts.rowid LIMIT 20",
+      "args": [
+        "\"specimen\"*",
+        "edanmdm"
+      ],
+      "plan": [
+        [
+          5,
+          0,
+          0,
+          "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+        ],
+        [
+          10,
+          0,
+          0,
+          "SEARCH r USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          25,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "seconds": 2.8537,
+      "ms": 2853.731,
+      "result": 20,
+      "error": null
+    },
+    {
+      "name": "filter_type_count",
+      "sql": "SELECT count(*) FROM records r WHERE r.type = ?",
+      "args": [
+        "edanmdm"
+      ],
+      "plan": [
+        [
+          3,
+          0,
+          0,
+          "SEARCH r USING COVERING INDEX idx_records_type (type=?)"
+        ]
+      ],
+      "seconds": 13.9783,
+      "ms": 13978.259,
+      "result": 4587689,
+      "error": null
+    },
+    {
+      "name": "filter_type_top",
+      "sql": "SELECT rid FROM records r WHERE r.type = ? ORDER BY r.rid LIMIT 20",
+      "args": [
+        "edanmdm"
+      ],
+      "plan": [
+        [
+          4,
+          0,
+          0,
+          "SEARCH r USING COVERING INDEX idx_records_type (type=?)"
+        ]
+      ],
+      "seconds": 0.0001,
+      "ms": 0.063,
+      "result": 20,
+      "error": null
+    },
+    {
+      "name": "filter_unit_count",
+      "sql": "SELECT count(*) FROM records r WHERE r.unit = ?",
+      "args": [
+        "NMNHBOTANY"
+      ],
+      "plan": [
+        [
+          3,
+          0,
+          0,
+          "SCAN r"
+        ]
+      ],
+      "seconds": 214.2298,
+      "ms": 214229.838,
+      "result": 4587689,
+      "error": null
+    },
+    {
+      "name": "records_by_rid",
+      "sql": "SELECT r.rid, r.id, r.url, r.unit, r.type, r.title FROM records r WHERE r.rid IN (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20)",
+      "args": [],
+      "plan": [
+        [
+          2,
+          0,
+          0,
+          "SEARCH r USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "seconds": 0.0002,
+      "ms": 0.158,
+      "result": 20,
+      "error": null
+    },
+    {
+      "name": "fts_unfiltered_uncommon",
+      "sql": "SELECT count(*) FROM records_fts WHERE records_fts MATCH ?",
+      "args": [
+        "\"okapi\"*"
+      ],
+      "plan": [
+        [
+          3,
+          0,
+          0,
+          "SCAN records_fts VIRTUAL TABLE INDEX 0:M1"
+        ]
+      ],
+      "seconds": 0.0022,
+      "ms": 2.171,
+      "result": 34,
+      "error": null
+    }
+  ]
+}

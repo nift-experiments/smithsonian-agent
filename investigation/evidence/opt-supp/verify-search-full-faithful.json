@@ -1,0 +1,49 @@
+{
+  "mode": "faithful",
+  "checks": {
+    "search": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "architecture": "sharded",
+        "database": "/data/projects/supp-faithful/generated/search-shards",
+        "exists": true,
+        "shards": 52,
+        "shard_records_max": 4587689,
+        "database_bytes": 18221305856,
+        "records": 17356747,
+        "fts_count": 17356747,
+        "duplicate_ids": 0,
+        "expected_records": 17356747,
+        "facet_sums": {
+          "coll": 35109356,
+          "ot": 15133018,
+          "place": 48874970,
+          "topic": 22379083,
+          "type": 17356747,
+          "unit": 17356747
+        },
+        "sample_fts_queries": 20,
+        "sample_fts_hits": 20,
+        "columns": [
+          "rid",
+          "id",
+          "url",
+          "unit",
+          "type",
+          "title",
+          "ds",
+          "ot",
+          "sets",
+          "places",
+          "dates",
+          "names",
+          "sci",
+          "topics"
+        ]
+      },
+      "seconds": 157.175
+    }
+  },
+  "ok": true
+}

@@ -178,6 +178,7 @@ def build(src: Path, out_root: Path, workers: int = 6) -> dict:
     fconn.executescript("""
     PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=MEMORY;
     CREATE TABLE facets(kind TEXT NOT NULL, value TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(kind,value)) WITHOUT ROWID;
+    CREATE INDEX idx_facets_kind_count ON facets(kind, count DESC);
     """)
     for sh in shards:
         sconn = sqlite3.connect(f"file:{tmp / 'shards' / sh['file']}?mode=ro", uri=True)

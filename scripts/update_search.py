@@ -187,6 +187,7 @@ def apply(changes_path: Path, db_path: Path, report_path: Path | None = None) ->
     fconn.execute("PRAGMA synchronous=NORMAL")
     with fconn:
         fconn.execute("CREATE TABLE IF NOT EXISTS facets(kind TEXT NOT NULL, value TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(kind,value)) WITHOUT ROWID")
+        fconn.execute("CREATE INDEX IF NOT EXISTS idx_facets_kind_count ON facets(kind, count DESC)")
         apply_facets(fconn, global_deltas)
     fconn.close()
     manifest_path = root / "manifest.json"

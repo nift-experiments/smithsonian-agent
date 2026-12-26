@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T03:16:35Z",
+  "generated": "2026-12-26T06:26:43Z",
   "hosts": [
     {
       "name": "faithful",
@@ -48,6 +48,18 @@
       "hours": 6.37,
       "cost_usd": 0.92,
       "status": "deleted; API GET confirmed HTTP 404"
+    },
+    {
+      "name": "supplementary",
+      "label": "nift-smithsonian-supp-12260341",
+      "id": 114841993,
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "ip": "172.105.174.39",
+      "created": "2026-12-26T03:41:22.124547Z",
+      "hours": 2.76,
+      "cost_usd": 0.4,
+      "status": "deleted; API GET confirmed HTTP 404"
     }
   ],
   "volumes": [
@@ -82,13 +94,21 @@
       "hours": 6.35,
       "cost_usd": 0.89,
       "status": "detached then deleted; API GET confirmed HTTP 404"
+    },
+    {
+      "name": "supplementary",
+      "id": 20029647,
+      "size_gb": 1024,
+      "hours": 2.76,
+      "cost_usd": 0.39,
+      "status": "detached then deleted; API GET confirmed HTTP 404"
     }
   ],
   "price": {
     "host_hour_usd": 0.144,
     "volume_1024gb_hour_usd": 0.140274
   },
-  "total_instance_hours": 27.72,
-  "estimated_total_cost_usd": 7.87,
+  "total_instance_hours": 30.48,
+  "estimated_total_cost_usd": 8.66,
   "note": "Estimated from Linode list prices for g6-standard-6 ($0.144/h) and 1024 GB block storage ($0.10/GB/month, 730 h/month). Account un-invoiced balance includes unrelated instances; use this campaign estimate for attribution. Second campaign host/volume torn down after evidence collection; optimisation host 6.37 h / volume 6.35 h."
 }

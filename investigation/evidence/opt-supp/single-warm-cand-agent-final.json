@@ -1,0 +1,1660 @@
+{
+  "project": ".",
+  "port": 18099,
+  "cold": false,
+  "drop_caches": false,
+  "rounds": 2,
+  "queries": 43,
+  "summary": {
+    "n": 86,
+    "errors": 0,
+    "ms": {
+      "p50": 25.112,
+      "p90": 1145.845,
+      "p95": 1360.121,
+      "p99": 1891.777,
+      "p999": 1947.363,
+      "max": 1947.363,
+      "mean": 229.232
+    }
+  },
+  "by_query": {
+    "common_specimen": {
+      "ms_median": 1403.401,
+      "ms_min": 1380.534,
+      "ms_max": 1426.267,
+      "status": 200,
+      "total": 1714554,
+      "bytes": 15460,
+      "error": null
+    },
+    "common_portrait": {
+      "ms_median": 122.061,
+      "ms_min": 108.946,
+      "ms_max": 135.177,
+      "status": 200,
+      "total": 154788,
+      "bytes": 15928,
+      "error": null
+    },
+    "common_photograph": {
+      "ms_median": 767.653,
+      "ms_min": 717.183,
+      "ms_max": 818.123,
+      "status": 200,
+      "total": 656741,
+      "bytes": 13670,
+      "error": null
+    },
+    "common_smithsonian": {
+      "ms_median": 1919.57,
+      "ms_min": 1891.777,
+      "ms_max": 1947.363,
+      "status": 200,
+      "total": 2141881,
+      "bytes": 16222,
+      "error": null
+    },
+    "multi_blue_whale": {
+      "ms_median": 16.884,
+      "ms_min": 15.414,
+      "ms_max": 18.353,
+      "status": 200,
+      "total": 94,
+      "bytes": 13624,
+      "error": null
+    },
+    "multi_civil_war": {
+      "ms_median": 48.152,
+      "ms_min": 46.877,
+      "ms_max": 49.427,
+      "status": 200,
+      "total": 12006,
+      "bytes": 16112,
+      "error": null
+    },
+    "multi_native_american": {
+      "ms_median": 342.78,
+      "ms_min": 335.209,
+      "ms_max": 350.352,
+      "status": 200,
+      "total": 60026,
+      "bytes": 20541,
+      "error": null
+    },
+    "uncommon_okapi": {
+      "ms_median": 10.514,
+      "ms_min": 10.382,
+      "ms_max": 10.647,
+      "status": 200,
+      "total": 103,
+      "bytes": 15079,
+      "error": null
+    },
+    "uncommon_coelacanth": {
+      "ms_median": 11.142,
+      "ms_min": 10.556,
+      "ms_max": 11.728,
+      "status": 200,
+      "total": 102,
+      "bytes": 11232,
+      "error": null
+    },
+    "zero_zzzz": {
+      "ms_median": 7.08,
+      "ms_min": 7.057,
+      "ms_max": 7.102,
+      "status": 200,
+      "total": 0,
+      "bytes": 1037,
+      "error": null
+    },
+    "broad_page2": {
+      "ms_median": 1244.584,
+      "ms_min": 1145.845,
+      "ms_max": 1343.324,
+      "status": 200,
+      "total": 1714554,
+      "bytes": 18582,
+      "error": null
+    },
+    "broad_page10": {
+      "ms_median": 1329.495,
+      "ms_min": 1316.84,
+      "ms_max": 1342.15,
+      "status": 200,
+      "total": 1714554,
+      "bytes": 9618,
+      "error": null
+    },
+    "broad_per_page50": {
+      "ms_median": 1279.233,
+      "ms_min": 1198.345,
+      "ms_max": 1360.121,
+      "status": 200,
+      "total": 1714554,
+      "bytes": 42527,
+      "error": null
+    },
+    "exact_identifier_0": {
+      "ms_median": 113.793,
+      "ms_min": 107.087,
+      "ms_max": 120.498,
+      "status": 200,
+      "total": 1,
+      "bytes": 1661,
+      "error": null
+    },
+    "exact_identifier_1": {
+      "ms_median": 31.703,
+      "ms_min": 31.279,
+      "ms_max": 32.126,
+      "status": 200,
+      "total": 1,
+      "bytes": 1612,
+      "error": null
+    },
+    "exact_identifier_2": {
+      "ms_median": 14.338,
+      "ms_min": 14.129,
+      "ms_max": 14.547,
+      "status": 200,
+      "total": 1,
+      "bytes": 1883,
+      "error": null
+    },
+    "exact_identifier_3": {
+      "ms_median": 20.324,
+      "ms_min": 19.753,
+      "ms_max": 20.895,
+      "status": 200,
+      "total": 2,
+      "bytes": 2778,
+      "error": null
+    },
+    "exact_identifier_4": {
+      "ms_median": 62.391,
+      "ms_min": 58.447,
+      "ms_max": 66.334,
+      "status": 200,
+      "total": 1,
+      "bytes": 2062,
+      "error": null
+    },
+    "exact_identifier_5": {
+      "ms_median": 16.11,
+      "ms_min": 15.043,
+      "ms_max": 17.177,
+      "status": 200,
+      "total": 1,
+      "bytes": 1973,
+      "error": null
+    },
+    "exact_identifier_6": {
+      "ms_median": 126.308,
+      "ms_min": 111.342,
+      "ms_max": 141.273,
+      "status": 200,
+      "total": 1,
+      "bytes": 1956,
+      "error": null
+    },
+    "exact_identifier_7": {
+      "ms_median": 7.563,
+      "ms_min": 7.052,
+      "ms_max": 8.075,
+      "status": 200,
+      "total": 1,
+      "bytes": 1588,
+      "error": null
+    },
+    "identifier_page_0": {
+      "ms_median": 114.334,
+      "ms_min": 109.979,
+      "ms_max": 118.689,
+      "status": 200,
+      "total": 1,
+      "bytes": 1661,
+      "error": null
+    },
+    "identifier_page_1": {
+      "ms_median": 31.163,
+      "ms_min": 30.893,
+      "ms_max": 31.434,
+      "status": 200,
+      "total": 1,
+      "bytes": 1612,
+      "error": null
+    },
+    "identifier_page_2": {
+      "ms_median": 15.29,
+      "ms_min": 15.205,
+      "ms_max": 15.374,
+      "status": 200,
+      "total": 1,
+      "bytes": 1883,
+      "error": null
+    },
+    "identifier_page_3": {
+      "ms_median": 23.396,
+      "ms_min": 21.016,
+      "ms_max": 25.776,
+      "status": 200,
+      "total": 2,
+      "bytes": 2778,
+      "error": null
+    },
+    "identifier_page_4": {
+      "ms_median": 59.963,
+      "ms_min": 56.767,
+      "ms_max": 63.159,
+      "status": 200,
+      "total": 1,
+      "bytes": 2062,
+      "error": null
+    },
+    "identifier_page_5": {
+      "ms_median": 17.445,
+      "ms_min": 15.376,
+      "ms_max": 19.514,
+      "status": 200,
+      "total": 1,
+      "bytes": 1973,
+      "error": null
+    },
+    "identifier_page_6": {
+      "ms_median": 108.053,
+      "ms_min": 107.276,
+      "ms_max": 108.83,
+      "status": 200,
+      "total": 1,
+      "bytes": 1956,
+      "error": null
+    },
+    "identifier_page_7": {
+      "ms_median": 7.636,
+      "ms_min": 7.521,
+      "ms_max": 7.752,
+      "status": 200,
+      "total": 1,
+      "bytes": 1588,
+      "error": null
+    },
+    "title_0": {
+      "ms_median": 82.891,
+      "ms_min": 81.147,
+      "ms_max": 84.634,
+      "status": 200,
+      "total": 441,
+      "bytes": 14626,
+      "error": null
+    },
+    "title_1": {
+      "ms_median": 8.075,
+      "ms_min": 7.709,
+      "ms_max": 8.441,
+      "status": 200,
+      "total": 1,
+      "bytes": 1602,
+      "error": null
+    },
+    "title_2": {
+      "ms_median": 18.645,
+      "ms_min": 17.194,
+      "ms_max": 20.095,
+      "status": 200,
+      "total": 763,
+      "bytes": 13059,
+      "error": null
+    },
+    "title_3": {
+      "ms_median": 11.905,
+      "ms_min": 10.335,
+      "ms_max": 13.476,
+      "status": 200,
+      "total": 14,
+      "bytes": 12506,
+      "error": null
+    },
+    "title_4": {
+      "ms_median": 33.617,
+      "ms_min": 32.609,
+      "ms_max": 34.626,
+      "status": 200,
+      "total": 7496,
+      "bytes": 15702,
+      "error": null
+    },
+    "title_5": {
+      "ms_median": 17.54,
+      "ms_min": 16.796,
+      "ms_max": 18.284,
+      "status": 200,
+      "total": 158,
+      "bytes": 14151,
+      "error": null
+    },
+    "title_6": {
+      "ms_median": 14.375,
+      "ms_min": 14.136,
+      "ms_max": 14.615,
+      "status": 200,
+      "total": 215,
+      "bytes": 15254,
+      "error": null
+    },
+    "title_7": {
+      "ms_median": 7.392,
+      "ms_min": 6.958,
+      "ms_max": 7.826,
+      "status": 200,
+      "total": 3,
+      "bytes": 2864,
+      "error": null
+    },
+    "filter_unit_botany": {
+      "ms_median": 1.584,
+      "ms_min": 1.539,
+      "ms_max": 1.63,
+      "status": 200,
+      "total": 4587689,
+      "bytes": 17218,
+      "error": null
+    },
+    "filter_type_component": {
+      "ms_median": 23.111,
+      "ms_min": 21.111,
+      "ms_max": 25.112,
+      "status": 200,
+      "total": 2800929,
+      "bytes": 15714,
+      "error": null
+    },
+    "filter_unit_botany_specimen": {
+      "ms_median": 249.053,
+      "ms_min": 249.044,
+      "ms_max": 249.062,
+      "status": 200,
+      "total": 186091,
+      "bytes": 10648,
+      "error": null
+    },
+    "filter_type_portrait_obj": {
+      "ms_median": 112.303,
+      "ms_min": 110.475,
+      "ms_max": 114.132,
+      "status": 200,
+      "total": 103749,
+      "bytes": 15928,
+      "error": null
+    },
+    "filter_underscore_unit": {
+      "ms_median": 1.748,
+      "ms_min": 1.498,
+      "ms_max": 1.998,
+      "status": 200,
+      "total": 103147,
+      "bytes": 13954,
+      "error": null
+    },
+    "filter_underscore_unit_q": {
+      "ms_median": 2.365,
+      "ms_min": 2.341,
+      "ms_max": 2.389,
+      "status": 200,
+      "total": 376,
+      "bytes": 9938,
+      "error": null
+    }
+  },
+  "records": [
+    {
+      "ms": 1426.267,
+      "status": 200,
+      "bytes": 15460,
+      "total": 1714554,
+      "results": 20,
+      "error": null,
+      "query": "common_specimen",
+      "kind": "common",
+      "round": 1,
+      "params": {
+        "q": "specimen"
+      }
+    },
+    {
+      "ms": 135.177,
+      "status": 200,
+      "bytes": 15928,
+      "total": 154788,
+      "results": 20,
+      "error": null,
+      "query": "common_portrait",
+      "kind": "common",
+      "round": 1,
+      "params": {
+        "q": "portrait"
+      }
+    },
+    {
+      "ms": 818.123,
+      "status": 200,
+      "bytes": 13670,
+      "total": 656741,
+      "results": 20,
+      "error": null,
+      "query": "common_photograph",
+      "kind": "common",
+      "round": 1,
+      "params": {
+        "q": "photograph"
+      }
+    },
+    {
+      "ms": 1947.363,
+      "status": 200,
+      "bytes": 16222,
+      "total": 2141881,
+      "results": 20,
+      "error": null,
+      "query": "common_smithsonian",
+      "kind": "common",
+      "round": 1,
+      "params": {
+        "q": "smithsonian"
+      }
+    },
+    {
+      "ms": 18.353,
+      "status": 200,
+      "bytes": 13624,
+      "total": 94,
+      "results": 20,
+      "error": null,
+      "query": "multi_blue_whale",
+      "kind": "multi",
+      "round": 1,
+      "params": {
+        "q": "blue whale"
+      }
+    },
+    {
+      "ms": 46.877,
+      "status": 200,
+      "bytes": 16112,
+      "total": 12006,
+      "results": 20,
+      "error": null,
+      "query": "multi_civil_war",
+      "kind": "multi",
+      "round": 1,
+      "params": {
+        "q": "civil war"
+      }
+    },
+    {
+      "ms": 350.352,
+      "status": 200,
+      "bytes": 20541,
+      "total": 60026,
+      "results": 20,
+      "error": null,
+      "query": "multi_native_american",
+      "kind": "multi",
+      "round": 1,
+      "params": {
+        "q": "native american"
+      }
+    },
+    {
+      "ms": 10.647,
+      "status": 200,
+      "bytes": 15079,
+      "total": 103,
+      "results": 20,
+      "error": null,
+      "query": "uncommon_okapi",
+      "kind": "uncommon",
+      "round": 1,
+      "params": {
+        "q": "okapi"
+      }
+    },
+    {
+      "ms": 10.556,
+      "status": 200,
+      "bytes": 11232,
+      "total": 102,
+      "results": 20,
+      "error": null,
+      "query": "uncommon_coelacanth",
+      "kind": "uncommon",
+      "round": 1,
+      "params": {
+        "q": "coelacanth"
+      }
+    },
+    {
+      "ms": 7.057,
+      "status": 200,
+      "bytes": 1037,
+      "total": 0,
+      "results": 0,
+      "error": null,
+      "query": "zero_zzzz",
+      "kind": "zero",
+      "round": 1,
+      "params": {
+        "q": "zzzznotfoundxyz"
+      }
+    },
+    {
+      "ms": 1343.324,
+      "status": 200,
+      "bytes": 18582,
+      "total": 1714554,
+      "results": 20,
+      "error": null,
+      "query": "broad_page2",
+      "kind": "broad",
+      "round": 1,
+      "params": {
+        "q": "specimen",
+        "page": "2"
+      }
+    },
+    {
+      "ms": 1316.84,
+      "status": 200,
+      "bytes": 9618,
+      "total": 1714554,
+      "results": 20,
+      "error": null,
+      "query": "broad_page10",
+      "kind": "broad",
+      "round": 1,
+      "params": {
+        "q": "specimen",
+        "page": "10"
+      }
+    },
+    {
+      "ms": 1360.121,
+      "status": 200,
+      "bytes": 42527,
+      "total": 1714554,
+      "results": 50,
+      "error": null,
+      "query": "broad_per_page50",
+      "kind": "broad",
+      "round": 1,
+      "params": {
+        "q": "specimen",
+        "per_page": "50"
+      }
+    },
+    {
+      "ms": 107.087,
+      "status": 200,
+      "bytes": 1661,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_0",
+      "kind": "exact",
+      "round": 1,
+      "params": {
+        "q": "AAA.dickelea_ref65"
+      }
+    },
+    {
+      "ms": 31.279,
+      "status": 200,
+      "bytes": 1612,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_1",
+      "kind": "exact",
+      "round": 1,
+      "params": {
+        "q": "ACMA.01-007.16_ref438"
+      }
+    },
+    {
+      "ms": 14.129,
+      "status": 200,
+      "bytes": 1883,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_2",
+      "kind": "exact",
+      "round": 1,
+      "params": {
+        "q": "EEPA.2007-003_ref2417"
+      }
+    },
+    {
+      "ms": 19.753,
+      "status": 200,
+      "bytes": 2778,
+      "total": 2,
+      "results": 2,
+      "error": null,
+      "query": "exact_identifier_3",
+      "kind": "exact",
+      "round": 1,
+      "params": {
+        "q": "fsg_F1907.115"
+      }
+    },
+    {
+      "ms": 58.447,
+      "status": 200,
+      "bytes": 2062,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_4",
+      "kind": "exact",
+      "round": 1,
+      "params": {
+        "q": "NAA.PhotoLot.8_ref6613"
+      }
+    },
+    {
+      "ms": 17.177,
+      "status": 200,
+      "bytes": 1973,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_5",
+      "kind": "exact",
+      "round": 1,
+      "params": {
+        "q": "NMAAHC.FB.M1912_ref62"
+      }
+    },
+    {
+      "ms": 111.342,
+      "status": 200,
+      "bytes": 1956,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_6",
+      "kind": "exact",
+      "round": 1,
+      "params": {
+        "q": "NMAI.AC.053_ref686"
+      }
+    },
+    {
+      "ms": 7.052,
+      "status": 200,
+      "bytes": 1588,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_7",
+      "kind": "exact",
+      "round": 1,
+      "params": {
+        "q": "nmnheducation_10009407"
+      }
+    },
+    {
+      "ms": 118.689,
+      "status": 200,
+      "bytes": 1661,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_0",
+      "kind": "exact_page",
+      "round": 1,
+      "params": {
+        "q": "AAA.dickelea_ref65",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 30.893,
+      "status": 200,
+      "bytes": 1612,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_1",
+      "kind": "exact_page",
+      "round": 1,
+      "params": {
+        "q": "ACMA.01-007.16_ref438",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 15.205,
+      "status": 200,
+      "bytes": 1883,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_2",
+      "kind": "exact_page",
+      "round": 1,
+      "params": {
+        "q": "EEPA.2007-003_ref2417",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 21.016,
+      "status": 200,
+      "bytes": 2778,
+      "total": 2,
+      "results": 2,
+      "error": null,
+      "query": "identifier_page_3",
+      "kind": "exact_page",
+      "round": 1,
+      "params": {
+        "q": "fsg_F1907.115",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 63.159,
+      "status": 200,
+      "bytes": 2062,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_4",
+      "kind": "exact_page",
+      "round": 1,
+      "params": {
+        "q": "NAA.PhotoLot.8_ref6613",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 19.514,
+      "status": 200,
+      "bytes": 1973,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_5",
+      "kind": "exact_page",
+      "round": 1,
+      "params": {
+        "q": "NMAAHC.FB.M1912_ref62",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 108.83,
+      "status": 200,
+      "bytes": 1956,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_6",
+      "kind": "exact_page",
+      "round": 1,
+      "params": {
+        "q": "NMAI.AC.053_ref686",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 7.752,
+      "status": 200,
+      "bytes": 1588,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_7",
+      "kind": "exact_page",
+      "round": 1,
+      "params": {
+        "q": "nmnheducation_10009407",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 81.147,
+      "status": 200,
+      "bytes": 14626,
+      "total": 441,
+      "results": 20,
+      "error": null,
+      "query": "title_0",
+      "kind": "title",
+      "round": 1,
+      "params": {
+        "q": "Resume for"
+      }
+    },
+    {
+      "ms": 8.441,
+      "status": 200,
+      "bytes": 1602,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "title_1",
+      "kind": "title",
+      "round": 1,
+      "params": {
+        "q": "Adams--DVDs"
+      }
+    },
+    {
+      "ms": 20.095,
+      "status": 200,
+      "bytes": 13059,
+      "total": 763,
+      "results": 20,
+      "error": null,
+      "query": "title_2",
+      "kind": "title",
+      "round": 1,
+      "params": {
+        "q": "building outside"
+      }
+    },
+    {
+      "ms": 10.335,
+      "status": 200,
+      "bytes": 12506,
+      "total": 14,
+      "results": 14,
+      "error": null,
+      "query": "title_3",
+      "kind": "title",
+      "round": 1,
+      "params": {
+        "q": "Head bodhisattva"
+      }
+    },
+    {
+      "ms": 34.626,
+      "status": 200,
+      "bytes": 15702,
+      "total": 7496,
+      "results": 20,
+      "error": null,
+      "query": "title_4",
+      "kind": "title",
+      "round": 1,
+      "params": {
+        "q": "Portrait Woman"
+      }
+    },
+    {
+      "ms": 16.796,
+      "status": 200,
+      "bytes": 14151,
+      "total": 158,
+      "results": 20,
+      "error": null,
+      "query": "title_5",
+      "kind": "title",
+      "round": 1,
+      "params": {
+        "q": "Cotton Gin"
+      }
+    },
+    {
+      "ms": 14.136,
+      "status": 200,
+      "bytes": 15254,
+      "total": 215,
+      "results": 20,
+      "error": null,
+      "query": "title_6",
+      "kind": "title",
+      "round": 1,
+      "params": {
+        "q": "Muir Glacier"
+      }
+    },
+    {
+      "ms": 6.958,
+      "status": 200,
+      "bytes": 2864,
+      "total": 3,
+      "results": 3,
+      "error": null,
+      "query": "title_7",
+      "kind": "title",
+      "round": 1,
+      "params": {
+        "q": "Knobby Brain"
+      }
+    },
+    {
+      "ms": 1.539,
+      "status": 200,
+      "bytes": 17218,
+      "total": 4587689,
+      "results": 20,
+      "error": null,
+      "query": "filter_unit_botany",
+      "kind": "filter",
+      "round": 1,
+      "params": {
+        "unit": "NMNHBOTANY"
+      }
+    },
+    {
+      "ms": 21.111,
+      "status": 200,
+      "bytes": 15714,
+      "total": 2800929,
+      "results": 20,
+      "error": null,
+      "query": "filter_type_component",
+      "kind": "filter",
+      "round": 1,
+      "params": {
+        "type": "ead_component"
+      }
+    },
+    {
+      "ms": 249.062,
+      "status": 200,
+      "bytes": 10648,
+      "total": 186091,
+      "results": 20,
+      "error": null,
+      "query": "filter_unit_botany_specimen",
+      "kind": "filtered_q",
+      "round": 1,
+      "params": {
+        "unit": "NMNHBOTANY",
+        "q": "specimen"
+      }
+    },
+    {
+      "ms": 110.475,
+      "status": 200,
+      "bytes": 15928,
+      "total": 103749,
+      "results": 20,
+      "error": null,
+      "query": "filter_type_portrait_obj",
+      "kind": "filtered_q",
+      "round": 1,
+      "params": {
+        "type": "edanmdm",
+        "q": "portrait"
+      }
+    },
+    {
+      "ms": 1.998,
+      "status": 200,
+      "bytes": 13954,
+      "total": 103147,
+      "results": 20,
+      "error": null,
+      "query": "filter_underscore_unit",
+      "kind": "filter",
+      "round": 1,
+      "params": {
+        "unit": "SLA_SRO"
+      }
+    },
+    {
+      "ms": 2.389,
+      "status": 200,
+      "bytes": 9938,
+      "total": 376,
+      "results": 20,
+      "error": null,
+      "query": "filter_underscore_unit_q",
+      "kind": "filtered_q",
+      "round": 1,
+      "params": {
+        "unit": "SLA_SRO",
+        "q": "photograph"
+      }
+    },
+    {
+      "ms": 1380.534,
+      "status": 200,
+      "bytes": 15460,
+      "total": 1714554,
+      "results": 20,
+      "error": null,
+      "query": "common_specimen",
+      "kind": "common",
+      "round": 2,
+      "params": {
+        "q": "specimen"
+      }
+    },
+    {
+      "ms": 108.946,
+      "status": 200,
+      "bytes": 15928,
+      "total": 154788,
+      "results": 20,
+      "error": null,
+      "query": "common_portrait",
+      "kind": "common",
+      "round": 2,
+      "params": {
+        "q": "portrait"
+      }
+    },
+    {
+      "ms": 717.183,
+      "status": 200,
+      "bytes": 13670,
+      "total": 656741,
+      "results": 20,
+      "error": null,
+      "query": "common_photograph",
+      "kind": "common",
+      "round": 2,
+      "params": {
+        "q": "photograph"
+      }
+    },
+    {
+      "ms": 1891.777,
+      "status": 200,
+      "bytes": 16222,
+      "total": 2141881,
+      "results": 20,
+      "error": null,
+      "query": "common_smithsonian",
+      "kind": "common",
+      "round": 2,
+      "params": {
+        "q": "smithsonian"
+      }
+    },
+    {
+      "ms": 15.414,
+      "status": 200,
+      "bytes": 13624,
+      "total": 94,
+      "results": 20,
+      "error": null,
+      "query": "multi_blue_whale",
+      "kind": "multi",
+      "round": 2,
+      "params": {
+        "q": "blue whale"
+      }
+    },
+    {
+      "ms": 49.427,
+      "status": 200,
+      "bytes": 16112,
+      "total": 12006,
+      "results": 20,
+      "error": null,
+      "query": "multi_civil_war",
+      "kind": "multi",
+      "round": 2,
+      "params": {
+        "q": "civil war"
+      }
+    },
+    {
+      "ms": 335.209,
+      "status": 200,
+      "bytes": 20541,
+      "total": 60026,
+      "results": 20,
+      "error": null,
+      "query": "multi_native_american",
+      "kind": "multi",
+      "round": 2,
+      "params": {
+        "q": "native american"
+      }
+    },
+    {
+      "ms": 10.382,
+      "status": 200,
+      "bytes": 15079,
+      "total": 103,
+      "results": 20,
+      "error": null,
+      "query": "uncommon_okapi",
+      "kind": "uncommon",
+      "round": 2,
+      "params": {
+        "q": "okapi"
+      }
+    },
+    {
+      "ms": 11.728,
+      "status": 200,
+      "bytes": 11232,
+      "total": 102,
+      "results": 20,
+      "error": null,
+      "query": "uncommon_coelacanth",
+      "kind": "uncommon",
+      "round": 2,
+      "params": {
+        "q": "coelacanth"
+      }
+    },
+    {
+      "ms": 7.102,
+      "status": 200,
+      "bytes": 1037,
+      "total": 0,
+      "results": 0,
+      "error": null,
+      "query": "zero_zzzz",
+      "kind": "zero",
+      "round": 2,
+      "params": {
+        "q": "zzzznotfoundxyz"
+      }
+    },
+    {
+      "ms": 1145.845,
+      "status": 200,
+      "bytes": 18582,
+      "total": 1714554,
+      "results": 20,
+      "error": null,
+      "query": "broad_page2",
+      "kind": "broad",
+      "round": 2,
+      "params": {
+        "q": "specimen",
+        "page": "2"
+      }
+    },
+    {
+      "ms": 1342.15,
+      "status": 200,
+      "bytes": 9618,
+      "total": 1714554,
+      "results": 20,
+      "error": null,
+      "query": "broad_page10",
+      "kind": "broad",
+      "round": 2,
+      "params": {
+        "q": "specimen",
+        "page": "10"
+      }
+    },
+    {
+      "ms": 1198.345,
+      "status": 200,
+      "bytes": 42527,
+      "total": 1714554,
+      "results": 50,
+      "error": null,
+      "query": "broad_per_page50",
+      "kind": "broad",
+      "round": 2,
+      "params": {
+        "q": "specimen",
+        "per_page": "50"
+      }
+    },
+    {
+      "ms": 120.498,
+      "status": 200,
+      "bytes": 1661,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_0",
+      "kind": "exact",
+      "round": 2,
+      "params": {
+        "q": "AAA.dickelea_ref65"
+      }
+    },
+    {
+      "ms": 32.126,
+      "status": 200,
+      "bytes": 1612,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_1",
+      "kind": "exact",
+      "round": 2,
+      "params": {
+        "q": "ACMA.01-007.16_ref438"
+      }
+    },
+    {
+      "ms": 14.547,
+      "status": 200,
+      "bytes": 1883,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_2",
+      "kind": "exact",
+      "round": 2,
+      "params": {
+        "q": "EEPA.2007-003_ref2417"
+      }
+    },
+    {
+      "ms": 20.895,
+      "status": 200,
+      "bytes": 2778,
+      "total": 2,
+      "results": 2,
+      "error": null,
+      "query": "exact_identifier_3",
+      "kind": "exact",
+      "round": 2,
+      "params": {
+        "q": "fsg_F1907.115"
+      }
+    },
+    {
+      "ms": 66.334,
+      "status": 200,
+      "bytes": 2062,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_4",
+      "kind": "exact",
+      "round": 2,
+      "params": {
+        "q": "NAA.PhotoLot.8_ref6613"
+      }
+    },
+    {
+      "ms": 15.043,
+      "status": 200,
+      "bytes": 1973,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_5",
+      "kind": "exact",
+      "round": 2,
+      "params": {
+        "q": "NMAAHC.FB.M1912_ref62"
+      }
+    },
+    {
+      "ms": 141.273,
+      "status": 200,
+      "bytes": 1956,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_6",
+      "kind": "exact",
+      "round": 2,
+      "params": {
+        "q": "NMAI.AC.053_ref686"
+      }
+    },
+    {
+      "ms": 8.075,
+      "status": 200,
+      "bytes": 1588,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "exact_identifier_7",
+      "kind": "exact",
+      "round": 2,
+      "params": {
+        "q": "nmnheducation_10009407"
+      }
+    },
+    {
+      "ms": 109.979,
+      "status": 200,
+      "bytes": 1661,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_0",
+      "kind": "exact_page",
+      "round": 2,
+      "params": {
+        "q": "AAA.dickelea_ref65",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 31.434,
+      "status": 200,
+      "bytes": 1612,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_1",
+      "kind": "exact_page",
+      "round": 2,
+      "params": {
+        "q": "ACMA.01-007.16_ref438",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 15.374,
+      "status": 200,
+      "bytes": 1883,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_2",
+      "kind": "exact_page",
+      "round": 2,
+      "params": {
+        "q": "EEPA.2007-003_ref2417",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 25.776,
+      "status": 200,
+      "bytes": 2778,
+      "total": 2,
+      "results": 2,
+      "error": null,
+      "query": "identifier_page_3",
+      "kind": "exact_page",
+      "round": 2,
+      "params": {
+        "q": "fsg_F1907.115",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 56.767,
+      "status": 200,
+      "bytes": 2062,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_4",
+      "kind": "exact_page",
+      "round": 2,
+      "params": {
+        "q": "NAA.PhotoLot.8_ref6613",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 15.376,
+      "status": 200,
+      "bytes": 1973,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_5",
+      "kind": "exact_page",
+      "round": 2,
+      "params": {
+        "q": "NMAAHC.FB.M1912_ref62",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 107.276,
+      "status": 200,
+      "bytes": 1956,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_6",
+      "kind": "exact_page",
+      "round": 2,
+      "params": {
+        "q": "NMAI.AC.053_ref686",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 7.521,
+      "status": 200,
+      "bytes": 1588,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "identifier_page_7",
+      "kind": "exact_page",
+      "round": 2,
+      "params": {
+        "q": "nmnheducation_10009407",
+        "page": "1",
+        "per_page": "10"
+      }
+    },
+    {
+      "ms": 84.634,
+      "status": 200,
+      "bytes": 14626,
+      "total": 441,
+      "results": 20,
+      "error": null,
+      "query": "title_0",
+      "kind": "title",
+      "round": 2,
+      "params": {
+        "q": "Resume for"
+      }
+    },
+    {
+      "ms": 7.709,
+      "status": 200,
+      "bytes": 1602,
+      "total": 1,
+      "results": 1,
+      "error": null,
+      "query": "title_1",
+      "kind": "title",
+      "round": 2,
+      "params": {
+        "q": "Adams--DVDs"
+      }
+    },
+    {
+      "ms": 17.194,
+      "status": 200,
+      "bytes": 13059,
+      "total": 763,
+      "results": 20,
+      "error": null,
+      "query": "title_2",
+      "kind": "title",
+      "round": 2,
+      "params": {
+        "q": "building outside"
+      }
+    },
+    {
+      "ms": 13.476,
+      "status": 200,
+      "bytes": 12506,
+      "total": 14,
+      "results": 14,
+      "error": null,
+      "query": "title_3",
+      "kind": "title",
+      "round": 2,
+      "params": {
+        "q": "Head bodhisattva"
+      }
+    },
+    {
+      "ms": 32.609,
+      "status": 200,
+      "bytes": 15702,
+      "total": 7496,
+      "results": 20,
+      "error": null,
+      "query": "title_4",
+      "kind": "title",
+      "round": 2,
+      "params": {
+        "q": "Portrait Woman"
+      }
+    },
+    {
+      "ms": 18.284,
+      "status": 200,
+      "bytes": 14151,
+      "total": 158,
+      "results": 20,
+      "error": null,
+      "query": "title_5",
+      "kind": "title",
+      "round": 2,
+      "params": {
+        "q": "Cotton Gin"
+      }
+    },
+    {
+      "ms": 14.615,
+      "status": 200,
+      "bytes": 15254,
+      "total": 215,
+      "results": 20,
+      "error": null,
+      "query": "title_6",
+      "kind": "title",
+      "round": 2,
+      "params": {
+        "q": "Muir Glacier"
+      }
+    },
+    {
+      "ms": 7.826,
+      "status": 200,
+      "bytes": 2864,
+      "total": 3,
+      "results": 3,
+      "error": null,
+      "query": "title_7",
+      "kind": "title",
+      "round": 2,
+      "params": {
+        "q": "Knobby Brain"
+      }
+    },
+    {
+      "ms": 1.63,
+      "status": 200,
+      "bytes": 17218,
+      "total": 4587689,
+      "results": 20,
+      "error": null,
+      "query": "filter_unit_botany",
+      "kind": "filter",
+      "round": 2,
+      "params": {
+        "unit": "NMNHBOTANY"
+      }
+    },
+    {
+      "ms": 25.112,
+      "status": 200,
+      "bytes": 15714,
+      "total": 2800929,
+      "results": 20,
+      "error": null,
+      "query": "filter_type_component",
+      "kind": "filter",
+      "round": 2,
+      "params": {
+        "type": "ead_component"
+      }
+    },
+    {
+      "ms": 249.044,
+      "status": 200,
+      "bytes": 10648,
+      "total": 186091,
+      "results": 20,
+      "error": null,
+      "query": "filter_unit_botany_specimen",
+      "kind": "filtered_q",
+      "round": 2,
+      "params": {
+        "unit": "NMNHBOTANY",
+        "q": "specimen"
+      }
+    },
+    {
+      "ms": 114.132,
+      "status": 200,
+      "bytes": 15928,
+      "total": 103749,
+      "results": 20,
+      "error": null,
+      "query": "filter_type_portrait_obj",
+      "kind": "filtered_q",
+      "round": 2,
+      "params": {
+        "type": "edanmdm",
+        "q": "portrait"
+      }
+    },
+    {
+      "ms": 1.498,
+      "status": 200,
+      "bytes": 13954,
+      "total": 103147,
+      "results": 20,
+      "error": null,
+      "query": "filter_underscore_unit",
+      "kind": "filter",
+      "round": 2,
+      "params": {
+        "unit": "SLA_SRO"
+      }
+    },
+    {
+      "ms": 2.341,
+      "status": 200,
+      "bytes": 9938,
+      "total": 376,
+      "results": 20,
+      "error": null,
+      "query": "filter_underscore_unit_q",
+      "kind": "filtered_q",
+      "round": 2,
+      "params": {
+        "unit": "SLA_SRO",
+        "q": "photograph"
+      }
+    }
+  ]
+}

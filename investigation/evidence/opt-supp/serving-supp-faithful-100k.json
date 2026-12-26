@@ -1,0 +1,142 @@
+{
+  "mode": "faithful",
+  "port": 8180,
+  "duration_s": 6.0,
+  "concurrency": 64,
+  "workloads": {
+    "static_record_hot": {
+      "bytes_received": 644754789,
+      "concurrency": 64,
+      "errors": 0,
+      "latency_ms": {
+        "max": 34.665,
+        "mean": 5.28,
+        "p50": 4.581,
+        "p95": 12.18,
+        "p99": 16.568,
+        "p999": 22.889
+      },
+      "requests": 72583,
+      "rps": 12059.326,
+      "statuses": {
+        "200": 72583
+      },
+      "url_count": 1,
+      "wall_s": 6.019,
+      "gzip": "on"
+    },
+    "static_home_hot": {
+      "bytes_received": 603874722,
+      "concurrency": 64,
+      "errors": 0,
+      "latency_ms": {
+        "max": 41.42,
+        "mean": 5.595,
+        "p50": 4.852,
+        "p95": 12.875,
+        "p99": 17.341,
+        "p999": 23.25
+      },
+      "requests": 68451,
+      "rps": 11385.912,
+      "statuses": {
+        "200": 68451
+      },
+      "url_count": 1,
+      "wall_s": 6.012,
+      "gzip": "on"
+    },
+    "mixed_1000": {
+      "bytes_received": 521861482,
+      "concurrency": 64,
+      "errors": 0,
+      "latency_ms": {
+        "max": 42.243,
+        "mean": 5.859,
+        "p50": 5.049,
+        "p95": 13.805,
+        "p99": 19.072,
+        "p999": 27.892
+      },
+      "requests": 65350,
+      "rps": 10855.659,
+      "statuses": {
+        "200": 65350
+      },
+      "url_count": 1000,
+      "wall_s": 6.02,
+      "gzip": "on"
+    },
+    "large_working_set_10000": {
+      "bytes_received": 516990062,
+      "concurrency": 64,
+      "errors": 0,
+      "latency_ms": {
+        "max": 133.789,
+        "mean": 6.621,
+        "p50": 5.596,
+        "p95": 16.296,
+        "p99": 24.263,
+        "p999": 51
+      },
+      "requests": 57827,
+      "rps": 9620.585,
+      "statuses": {
+        "200": 57827
+      },
+      "url_count": 10000,
+      "wall_s": 6.011,
+      "gzip": "on"
+    },
+    "mixed_with_search_api": {
+      "bytes_received": 488355156,
+      "concurrency": 64,
+      "errors": 0,
+      "latency_ms": {
+        "max": 1720.9,
+        "mean": 6.343,
+        "p50": 4.842,
+        "p95": 13.376,
+        "p99": 18.667,
+        "p999": 108.698
+      },
+      "requests": 60382,
+      "rps": 10042.798,
+      "statuses": {
+        "200": 60382
+      },
+      "url_count": 503,
+      "wall_s": 6.012,
+      "gzip": "on"
+    },
+    "mixed_1000_gzip_off": {
+      "bytes_received": 2524382521,
+      "concurrency": 64,
+      "errors": 0,
+      "latency_ms": {
+        "max": 42.96,
+        "mean": 1.211,
+        "p50": 0.668,
+        "p95": 3.949,
+        "p99": 5.818,
+        "p999": 8.66
+      },
+      "requests": 315568,
+      "rps": 52257.363,
+      "statuses": {
+        "200": 315568
+      },
+      "url_count": 1000,
+      "wall_s": 6.039,
+      "gzip": "off"
+    }
+  },
+  "notes": [],
+  "server_memory_mib": {
+    "nginx_before": 6.691,
+    "nginx_after": 6.723,
+    "search_before": 42.074,
+    "search_after": 59.914
+  },
+  "note": "All load generated against campaign-owned local nginx; never against the live Smithsonian website. Local throughput is not a production CDN claim."
+}

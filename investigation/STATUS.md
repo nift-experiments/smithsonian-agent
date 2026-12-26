@@ -33,3 +33,15 @@
 - Partition sweep 16/32/64/256 on 100k: 16.8/16.3/15.8/34.4 s vs monolithic 12.5 s; rejected for full builds. Build threads 8/-1 best.
 - Snapshot reconciliation 100k genuine fixture (76 updates, 13 deletes, 10 adds): index 3.66/3.76 s, streaming diff 0.30 s, apply 2.13 s, clean-vs-incremental public/search/facets/tracked/sitemap equality all true.
 - Caveats: agent full build missed <90 min and <8 GiB RSS targets; faithful full build not re-completed; sharded BM25 cross-shard ordering approximate; core global reconciliation/deletion scan unchanged. Evidence: `investigation/evidence/opt-*`.
+
+## Supplementary validation campaign (v4.21)
+
+- Rebuilt both full search indices from the pinned snapshot without static output regeneration: agent 630.8 s / 19.00 GB; faithful 669.0 s / 18.22 GB.
+- Diagnosed and improved search: facet-derived exact filter counts and all/none filter elimination, IDs-first count skipping, 32-worker shard fan-out with 2 read-only connections/shard and backlog 128, facet (kind,count) index. 43/43 response payloads match baseline exactly in both modes.
+- Agent warm single-client p50 fell 52.9 → 25.1 ms, mean 336 → 229 ms; narrow-query p95 199 → 121 ms; filter p95 1,895 → 249 ms. Broad multi-million-match queries remain ~1.3–1.9 s p95 and are reported separately.
+- Mixed concurrency: 64-client throughput 6.1 → 18.9 req/s agent and 6.1 → 24.0 req/s faithful with zero errors; baseline was pool/lock limited at ~200–260% CPU, candidate reached ~490–530% CPU at ~0.6 GB RSS.
+- Genuine settled no-ops on complete 102,519-record projects (5 samples, zero rebuilt): agent 0.276–0.322 s; faithful 0.186–0.237 s; 3 dirty pages rebuilt 3 pages; targeted rebuild 0.015–0.018 s. Full-scale settled no-op and exhaustive second-round Go verification remain queued for the next v4.22 full publication; old full 293–296 s values were not settled no-ops.
+- Search negative controls (missing record/FTS, missing FTS row, stale facet, missing shard) all fail verification; baseline passes; full search checks pass for both modes.
+- Serving on 100k projects: zero errors in all workloads; mixed static+search p99 ~18 ms (cached API workload) with ~9.6–10.0k req/s.
+- v4.20 vs v4.21 paired targeted record after warm-up: equal median 0.1406 s wall / 0.1353 s internal; earlier 159 vs 191 ms difference is cache/warm-state/methodology noise.
+- Supplementary host/volume torn down (HTTP 404); estimated total campaign cost US$8.66. Details: `docs/V422-HANDOVER-SUPPLEMENT.md` and `investigation/evidence/opt-supp/`.

@@ -1,0 +1,200 @@
+{
+  "baseline_pass": {
+    "rc": 0,
+    "ok": true,
+    "problems": [],
+    "info": {
+      "architecture": "sharded",
+      "database": "/data/negtest/case-qy1_x48r/p/generated/search-shards",
+      "exists": true,
+      "shards": 52,
+      "shard_records_max": 2560,
+      "database_bytes": 141185024,
+      "records": 100247,
+      "fts_count": 100247,
+      "duplicate_ids": 0,
+      "expected_records": 100247,
+      "facet_sums": {
+        "ot": 145675,
+        "type": 100247,
+        "unit": 100247
+      },
+      "sample_fts_queries": 20,
+      "sample_fts_hits": 20,
+      "columns": [
+        "rid",
+        "id",
+        "url",
+        "unit",
+        "type",
+        "title",
+        "sub",
+        "ot",
+        "sets",
+        "places",
+        "topics"
+      ]
+    }
+  },
+  "missing_record_and_fts": {
+    "rc": 1,
+    "ok": false,
+    "problems": [
+      "search record count 100246 != prepared records 100247",
+      "unit facet sum 100247 != records 100246",
+      "type facet sum 100247 != records 100246"
+    ],
+    "info": {
+      "architecture": "sharded",
+      "database": "/data/negtest/case-gfgeeqc8/p/generated/search-shards",
+      "exists": true,
+      "shards": 52,
+      "shard_records_max": 2560,
+      "database_bytes": 141185024,
+      "records": 100246,
+      "fts_count": 100246,
+      "duplicate_ids": 0,
+      "expected_records": 100247,
+      "facet_sums": {
+        "ot": 145675,
+        "type": 100247,
+        "unit": 100247
+      },
+      "sample_fts_queries": 20,
+      "sample_fts_hits": 20,
+      "columns": [
+        "rid",
+        "id",
+        "url",
+        "unit",
+        "type",
+        "title",
+        "sub",
+        "ot",
+        "sets",
+        "places",
+        "topics"
+      ]
+    }
+  },
+  "missing_fts_row": {
+    "rc": 1,
+    "ok": false,
+    "problems": [
+      "FTS row count 100246 != records 100247"
+    ],
+    "info": {
+      "architecture": "sharded",
+      "database": "/data/negtest/case-s4qte_l6/p/generated/search-shards",
+      "exists": true,
+      "shards": 52,
+      "shard_records_max": 2560,
+      "database_bytes": 141185024,
+      "records": 100247,
+      "fts_count": 100246,
+      "duplicate_ids": 0,
+      "expected_records": 100247,
+      "facet_sums": {
+        "ot": 145675,
+        "type": 100247,
+        "unit": 100247
+      },
+      "sample_fts_queries": 20,
+      "sample_fts_hits": 19,
+      "columns": [
+        "rid",
+        "id",
+        "url",
+        "unit",
+        "type",
+        "title",
+        "sub",
+        "ot",
+        "sets",
+        "places",
+        "topics"
+      ]
+    }
+  },
+  "stale_facet_count": {
+    "rc": 1,
+    "ok": false,
+    "problems": [
+      "type facet sum 100244 != records 100247"
+    ],
+    "info": {
+      "architecture": "sharded",
+      "database": "/data/negtest/case-bzp8e1ws/p/generated/search-shards",
+      "exists": true,
+      "shards": 52,
+      "shard_records_max": 2560,
+      "database_bytes": 141185024,
+      "records": 100247,
+      "fts_count": 100247,
+      "duplicate_ids": 0,
+      "expected_records": 100247,
+      "facet_sums": {
+        "ot": 145675,
+        "type": 100244,
+        "unit": 100247
+      },
+      "sample_fts_queries": 20,
+      "sample_fts_hits": 20,
+      "columns": [
+        "rid",
+        "id",
+        "url",
+        "unit",
+        "type",
+        "title",
+        "sub",
+        "ot",
+        "sets",
+        "places",
+        "topics"
+      ]
+    }
+  },
+  "missing_shard": {
+    "rc": 1,
+    "ok": false,
+    "problems": [
+      "missing shard AAA.sqlite",
+      "search record count 97687 != prepared records 100247",
+      "unit facet sum 100247 != records 97687",
+      "type facet sum 100247 != records 97687"
+    ],
+    "info": {
+      "architecture": "sharded",
+      "database": "/data/negtest/case-htzi30a4/p/generated/search-shards",
+      "exists": true,
+      "shards": 52,
+      "shard_records_max": 2560,
+      "database_bytes": 141185024,
+      "records": 97687,
+      "fts_count": 97687,
+      "duplicate_ids": 0,
+      "expected_records": 100247,
+      "facet_sums": {
+        "ot": 145675,
+        "type": 100247,
+        "unit": 100247
+      },
+      "sample_fts_queries": 17,
+      "sample_fts_hits": 17,
+      "columns": [
+        "rid",
+        "id",
+        "url",
+        "unit",
+        "type",
+        "title",
+        "sub",
+        "ot",
+        "sets",
+        "places",
+        "topics"
+      ]
+    }
+  }
+}

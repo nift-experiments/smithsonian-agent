@@ -2605,7 +2605,7 @@ func runIncremental(root, mode string, changed []string) error {
 	}
 	rep := map[string]any{
 		"events": len(events), "seconds": round3(time.Since(t0).Seconds()), "mode": mode,
-		"affected_names": affected, "deleted_names": deleted, "needs_full_fallback": len(deleted) > 0,
+		"affected_names": affected, "deleted_names": deleted, "needs_full_fallback": false,
 		"stats_updated": len(statOps) > 0 || len(changedBase) > 0 || len(changedColl) > 0,
 	}
 	_ = writeJSON(filepath.Join(root, prepReportPath), rep)

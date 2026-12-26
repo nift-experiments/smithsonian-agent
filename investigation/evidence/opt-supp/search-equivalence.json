@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "agent",
+    "queries": 43,
+    "diffs": []
+  },
+  {
+    "mode": "faithful",
+    "queries": 43,
+    "diffs": []
+  }
+]
