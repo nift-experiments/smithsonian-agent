@@ -1,0 +1,62 @@
+built ACM: 14 rows in 0.006s
+built ACMA: 998 rows in 0.111s
+built CHSDM: 25 rows in 0.005s
+built CHNDM: 3352 rows in 0.3s
+built FBR: 87 rows in 0.011s
+built AAG: 3421 rows in 0.341s
+built FSG: 271 rows in 0.03s
+built HAC: 24 rows in 0.006s
+built EEPA: 3443 rows in 0.262s
+built HMSG: 25 rows in 0.004s
+built HSFA: 488 rows in 0.035s
+built CFCHFOLKLIFE: 5200 rows in 0.419s
+built NASM: 58 rows in 0.008s
+built FSA: 1731 rows in 0.113s
+built NMAFA: 6 rows in 0.003s
+built NMAAHC: 2310 rows in 0.207s
+built NASMAC: 14270 rows in 1.032s
+built NAA: 14013 rows in 1.175s
+built NMAIA: 1940 rows in 0.112s
+built NMAI: 13694 rows in 1.355s
+built AAA: 28944 rows in 2.128s
+built NMNHEDUCATION: 407 rows in 0.037s
+built ACAH: 38472 rows in 2.955s
+built NMNHANTHRO: 30508 rows in 2.717s
+built NMNHBIRDS: 36603 rows in 2.852s
+built NMNHFISHES: 29050 rows in 2.654s
+built NMAH: 75961 rows in 6.126s
+built NMNHENTO: 50529 rows in 4.558s
+built NMNHHERPS: 36495 rows in 3.194s
+built NPG: 937 rows in 0.096s
+built NPGCAP: 1 rows in 0.003s
+built NPM: 673 rows in 0.052s
+built NPMA: 104 rows in 0.01s
+built NZP: 61 rows in 0.005s
+built OCIO-DPO3D: 6 rows in 0.003s
+built OFEO-SG: 1363 rows in 0.091s
+built SAAM: 850 rows in 0.065s
+built SAAMPAIK: 23 rows in 0.004s
+built SC: 8 rows in 0.003s
+built SI: 6 rows in 0.003s
+built NMNHMINSCI: 26886 rows in 2.04s
+built NMNHMAMMALS: 36070 rows in 3.031s
+built SILAF: 3718 rows in 0.18s
+built SILNMAHTL: 1996 rows in 0.145s
+built SILSRO: 34 rows in 0.006s
+built SLA-SRO: 5941 rows in 0.474s
+built NMNHPALEO: 43008 rows in 3.272s
+built SIA: 50057 rows in 3.524s
+built SIL: 54071 rows in 5.049s
+built NMNHINV: 117308 rows in 10.538s
+built NMNHBOTANY: 264245 rows in 25.493s
+{
+  "database": "/data/cand-prep-a-1m/generated/search-shards",
+  "bytes": 1186091008,
+  "records": 999705,
+  "units": 51,
+  "shards": 51,
+  "seconds": 27.78,
+  "schema": "sharded unit FTS5: per-unit records + contentless records_fts + shard facets + central facets.sqlite",
+  "shard_seconds_max": 25.493,
+  "shard_records_max": 264245
+}

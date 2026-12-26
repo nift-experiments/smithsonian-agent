@@ -1,0 +1,82 @@
+{
+  "mode": "agent",
+  "database": "/data/cand-prep-a-6/generated/search-shards",
+  "database_bytes": 139550720,
+  "database_gib": 0.13,
+  "architecture": "sharded",
+  "queries": 22,
+  "query_kinds": {
+    "title": 16,
+    "broad": 4,
+    "filter": 2
+  },
+  "warm_ms": {
+    "n": 22,
+    "p50": 13.549,
+    "p95": 28.893,
+    "p99": 30.075,
+    "mean": 16.458,
+    "max": 30.075
+  },
+  "warm_by_kind": {
+    "title": {
+      "n": 16,
+      "p50": 13.536,
+      "p95": 16.65,
+      "p99": 20.304,
+      "mean": 14.118,
+      "max": 20.304
+    },
+    "broad": {
+      "n": 4,
+      "p50": 21.377,
+      "p95": 30.075,
+      "p99": 30.075,
+      "mean": 21.452,
+      "max": 30.075
+    },
+    "filter": {
+      "n": 2,
+      "p50": 21.503,
+      "p95": 28.893,
+      "p99": 28.893,
+      "mean": 25.198,
+      "max": 28.893
+    }
+  },
+  "cold_ms": null,
+  "cold_by_kind": null,
+  "cold_cache_supported": false,
+  "response_bytes": {
+    "mean": 8371.2,
+    "max": 17813
+  },
+  "result_totals_sample": [
+    4,
+    6,
+    1,
+    2,
+    1,
+    14,
+    641,
+    15,
+    1,
+    7
+  ],
+  "server_rss_mib": {
+    "idle": 30.734,
+    "after_warm_queries": 41.785,
+    "cold_queries": 0.0,
+    "after_concurrency": 45.613
+  },
+  "concurrency": {
+    "workers": 16,
+    "requests": 160,
+    "wall_s": 1.109,
+    "req_per_s": 144.22,
+    "p50_ms": 14.4,
+    "p95_ms": 537.711
+  },
+  "seconds": 3.313,
+  "note": "warm/cold measurements use a fresh server process so the in-process response cache does not mask filesystem/index latency; broad and filter queries are reported separately."
+}

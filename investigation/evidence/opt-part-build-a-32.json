@@ -1,0 +1,305 @@
+{
+  "action": "build-all",
+  "shards": 32,
+  "workers": 6,
+  "nift_args": [
+    "build",
+    "--all"
+  ],
+  "wall_s": 16.251,
+  "sum_shard_wall_s": 87.095,
+  "max_shard_rss_mib": 10.152,
+  "peak_aggregate_rss_mib": 68.688,
+  "total_rss_sum_mib": 314.59,
+  "ok": true,
+  "results": [
+    {
+      "shard": "shard-000",
+      "rc": 0,
+      "wall_s": 2.662,
+      "max_rss_mib": 9.727,
+      "time_wall_s": 2.65,
+      "stdout_tail": "\ud83d\udce6 3164 files built successfully\ntime taken: 2.653719 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9960\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 973\n\tVoluntary context switches: 20\n\tInvoluntary context switches: 162\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72368\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-001",
+      "rc": 0,
+      "wall_s": 2.691,
+      "max_rss_mib": 9.699,
+      "time_wall_s": 2.68,
+      "stdout_tail": "\ud83d\udce6 3110 files built successfully\ntime taken: 2.685498 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9932\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 964\n\tVoluntary context switches: 27\n\tInvoluntary context switches: 216\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 71184\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-002",
+      "rc": 0,
+      "wall_s": 2.722,
+      "max_rss_mib": 9.723,
+      "time_wall_s": 2.71,
+      "stdout_tail": "\ud83d\udce6 3144 files built successfully\ntime taken: 2.713643 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9956\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 977\n\tVoluntary context switches: 22\n\tInvoluntary context switches: 110\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72032\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-003",
+      "rc": 0,
+      "wall_s": 2.598,
+      "max_rss_mib": 9.754,
+      "time_wall_s": 2.59,
+      "stdout_tail": "\ud83d\udce6 3089 files built successfully\ntime taken: 2.589219 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9988\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 965\n\tVoluntary context switches: 24\n\tInvoluntary context switches: 102\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 70784\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-004",
+      "rc": 0,
+      "wall_s": 2.764,
+      "max_rss_mib": 9.73,
+      "time_wall_s": 2.75,
+      "stdout_tail": "\ud83d\udce6 3184 files built successfully\ntime taken: 2.749096 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9964\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 980\n\tVoluntary context switches: 41\n\tInvoluntary context switches: 188\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72704\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-005",
+      "rc": 0,
+      "wall_s": 2.686,
+      "max_rss_mib": 9.578,
+      "time_wall_s": 2.67,
+      "stdout_tail": "\ud83d\udce6 3072 files built successfully\ntime taken: 2.669912 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9808\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 969\n\tVoluntary context switches: 33\n\tInvoluntary context switches: 218\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 70168\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-006",
+      "rc": 0,
+      "wall_s": 2.662,
+      "max_rss_mib": 9.957,
+      "time_wall_s": 2.65,
+      "stdout_tail": "\ud83d\udce6 3092 files built successfully\ntime taken: 2.652466 seconds\n",
+      "stderr_tail": "red data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10196\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 969\n\tVoluntary context switches: 25\n\tInvoluntary context switches: 254\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 70520\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-007",
+      "rc": 0,
+      "wall_s": 2.571,
+      "max_rss_mib": 9.691,
+      "time_wall_s": 2.56,
+      "stdout_tail": "\ud83d\udce6 3100 files built successfully\ntime taken: 2.562905 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9924\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 963\n\tVoluntary context switches: 22\n\tInvoluntary context switches: 182\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 70872\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-008",
+      "rc": 0,
+      "wall_s": 2.684,
+      "max_rss_mib": 9.859,
+      "time_wall_s": 2.68,
+      "stdout_tail": "\ud83d\udce6 3217 files built successfully\ntime taken: 2.675804 seconds\n",
+      "stderr_tail": "ed data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10096\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1000\n\tVoluntary context switches: 27\n\tInvoluntary context switches: 116\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 73392\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-009",
+      "rc": 0,
+      "wall_s": 2.673,
+      "max_rss_mib": 9.98,
+      "time_wall_s": 2.66,
+      "stdout_tail": "\ud83d\udce6 3195 files built successfully\ntime taken: 2.665977 seconds\n",
+      "stderr_tail": "red data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10220\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 993\n\tVoluntary context switches: 35\n\tInvoluntary context switches: 246\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72992\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-010",
+      "rc": 0,
+      "wall_s": 2.643,
+      "max_rss_mib": 9.848,
+      "time_wall_s": 2.64,
+      "stdout_tail": "\ud83d\udce6 3105 files built successfully\ntime taken: 2.635972 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10084\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 963\n\tVoluntary context switches: 23\n\tInvoluntary context switches: 86\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 70536\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-011",
+      "rc": 0,
+      "wall_s": 2.809,
+      "max_rss_mib": 10.043,
+      "time_wall_s": 2.8,
+      "stdout_tail": "\ud83d\udce6 3151 files built successfully\ntime taken: 2.799931 seconds\n",
+      "stderr_tail": "red data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10284\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 982\n\tVoluntary context switches: 25\n\tInvoluntary context switches: 183\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72104\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-012",
+      "rc": 0,
+      "wall_s": 2.772,
+      "max_rss_mib": 9.828,
+      "time_wall_s": 2.76,
+      "stdout_tail": "\ud83d\udce6 3181 files built successfully\ntime taken: 2.761507 seconds\n",
+      "stderr_tail": "red data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10064\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 980\n\tVoluntary context switches: 41\n\tInvoluntary context switches: 115\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72736\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-013",
+      "rc": 0,
+      "wall_s": 2.705,
+      "max_rss_mib": 9.855,
+      "time_wall_s": 2.7,
+      "stdout_tail": "\ud83d\udce6 3198 files built successfully\ntime taken: 2.691001 seconds\n",
+      "stderr_tail": "red data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10092\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 979\n\tVoluntary context switches: 28\n\tInvoluntary context switches: 205\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 73008\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-014",
+      "rc": 0,
+      "wall_s": 2.662,
+      "max_rss_mib": 9.672,
+      "time_wall_s": 2.65,
+      "stdout_tail": "\ud83d\udce6 3006 files built successfully\ntime taken: 2.653301 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9904\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 960\n\tVoluntary context switches: 34\n\tInvoluntary context switches: 206\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 69040\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-015",
+      "rc": 0,
+      "wall_s": 2.554,
+      "max_rss_mib": 10.082,
+      "time_wall_s": 2.55,
+      "stdout_tail": "\ud83d\udce6 3070 files built successfully\ntime taken: 2.5476 seconds\n",
+      "stderr_tail": "ed data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10324\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1000\n\tVoluntary context switches: 24\n\tInvoluntary context switches: 179\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 70272\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-016",
+      "rc": 0,
+      "wall_s": 2.717,
+      "max_rss_mib": 9.723,
+      "time_wall_s": 2.71,
+      "stdout_tail": "\ud83d\udce6 3136 files built successfully\ntime taken: 2.710938 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9956\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 976\n\tVoluntary context switches: 42\n\tInvoluntary context switches: 179\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 71936\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-017",
+      "rc": 0,
+      "wall_s": 2.752,
+      "max_rss_mib": 9.977,
+      "time_wall_s": 2.74,
+      "stdout_tail": "\ud83d\udce6 3110 files built successfully\ntime taken: 2.743198 seconds\n",
+      "stderr_tail": "ed data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10216\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1005\n\tVoluntary context switches: 41\n\tInvoluntary context switches: 178\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 71088\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-018",
+      "rc": 0,
+      "wall_s": 2.76,
+      "max_rss_mib": 9.848,
+      "time_wall_s": 2.75,
+      "stdout_tail": "\ud83d\udce6 3119 files built successfully\ntime taken: 2.752667 seconds\n",
+      "stderr_tail": "red data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10084\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 979\n\tVoluntary context switches: 29\n\tInvoluntary context switches: 164\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 71584\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-019",
+      "rc": 0,
+      "wall_s": 2.69,
+      "max_rss_mib": 9.969,
+      "time_wall_s": 2.68,
+      "stdout_tail": "\ud83d\udce6 3132 files built successfully\ntime taken: 2.678979 seconds\n",
+      "stderr_tail": "red data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10208\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 967\n\tVoluntary context switches: 36\n\tInvoluntary context switches: 136\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 71856\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-020",
+      "rc": 0,
+      "wall_s": 2.693,
+      "max_rss_mib": 10.152,
+      "time_wall_s": 2.69,
+      "stdout_tail": "\ud83d\udce6 3155 files built successfully\ntime taken: 2.687225 seconds\n",
+      "stderr_tail": "ed data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10396\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1032\n\tVoluntary context switches: 35\n\tInvoluntary context switches: 218\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72152\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-021",
+      "rc": 0,
+      "wall_s": 2.738,
+      "max_rss_mib": 9.699,
+      "time_wall_s": 2.73,
+      "stdout_tail": "\ud83d\udce6 3056 files built successfully\ntime taken: 2.732125 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9932\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 959\n\tVoluntary context switches: 36\n\tInvoluntary context switches: 196\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 69824\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-022",
+      "rc": 0,
+      "wall_s": 2.737,
+      "max_rss_mib": 10.102,
+      "time_wall_s": 2.73,
+      "stdout_tail": "\ud83d\udce6 3152 files built successfully\ntime taken: 2.732293 seconds\n",
+      "stderr_tail": "ed data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10344\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1035\n\tVoluntary context switches: 34\n\tInvoluntary context switches: 148\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72256\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-023",
+      "rc": 0,
+      "wall_s": 2.695,
+      "max_rss_mib": 9.852,
+      "time_wall_s": 2.69,
+      "stdout_tail": "\ud83d\udce6 3158 files built successfully\ntime taken: 2.687723 seconds\n",
+      "stderr_tail": "red data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10088\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 985\n\tVoluntary context switches: 37\n\tInvoluntary context switches: 177\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72568\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-024",
+      "rc": 0,
+      "wall_s": 3.061,
+      "max_rss_mib": 9.738,
+      "time_wall_s": 3.05,
+      "stdout_tail": "\ud83d\udce6 3218 files built successfully\ntime taken: 3.053404 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9972\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 997\n\tVoluntary context switches: 51\n\tInvoluntary context switches: 203\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 73512\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-025",
+      "rc": 0,
+      "wall_s": 2.946,
+      "max_rss_mib": 9.719,
+      "time_wall_s": 2.94,
+      "stdout_tail": "\ud83d\udce6 3127 files built successfully\ntime taken: 2.938341 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9952\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 998\n\tVoluntary context switches: 47\n\tInvoluntary context switches: 284\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 71704\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-026",
+      "rc": 0,
+      "wall_s": 2.562,
+      "max_rss_mib": 9.902,
+      "time_wall_s": 2.55,
+      "stdout_tail": "\ud83d\udce6 2992 files built successfully\ntime taken: 2.553023 seconds\n",
+      "stderr_tail": "ed data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10140\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1014\n\tVoluntary context switches: 34\n\tInvoluntary context switches: 211\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 68416\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-027",
+      "rc": 0,
+      "wall_s": 2.798,
+      "max_rss_mib": 9.473,
+      "time_wall_s": 2.79,
+      "stdout_tail": "\ud83d\udce6 3163 files built successfully\ntime taken: 2.790896 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9700\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 980\n\tVoluntary context switches: 33\n\tInvoluntary context switches: 249\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 72312\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-028",
+      "rc": 0,
+      "wall_s": 2.727,
+      "max_rss_mib": 9.703,
+      "time_wall_s": 2.72,
+      "stdout_tail": "\ud83d\udce6 3059 files built successfully\ntime taken: 2.717733 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9936\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 946\n\tVoluntary context switches: 27\n\tInvoluntary context switches: 162\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 70000\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-029",
+      "rc": 0,
+      "wall_s": 2.883,
+      "max_rss_mib": 9.707,
+      "time_wall_s": 2.88,
+      "stdout_tail": "\ud83d\udce6 3066 files built successfully\ntime taken: 2.876837 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 9940\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 962\n\tVoluntary context switches: 29\n\tInvoluntary context switches: 251\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 69840\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-030",
+      "rc": 0,
+      "wall_s": 2.785,
+      "max_rss_mib": 9.969,
+      "time_wall_s": 2.78,
+      "stdout_tail": "\ud83d\udce6 3111 files built successfully\ntime taken: 2.775853 seconds\n",
+      "stderr_tail": "ared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10208\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 984\n\tVoluntary context switches: 27\n\tInvoluntary context switches: 62\n\tSwaps: 0\n\tFile system inputs: 8\n\tFile system outputs: 71384\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    },
+    {
+      "shard": "shard-031",
+      "rc": 0,
+      "wall_s": 2.693,
+      "max_rss_mib": 10.031,
+      "time_wall_s": 2.69,
+      "stdout_tail": "\ud83d\udce6 3181 files built successfully\ntime taken: 2.687342 seconds\n",
+      "stderr_tail": "ed data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10272\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1002\n\tVoluntary context switches: 24\n\tInvoluntary context switches: 22\n\tSwaps: 0\n\tFile system inputs: 24\n\tFile system outputs: 72840\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    }
+  ]
+}

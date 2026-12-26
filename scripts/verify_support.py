@@ -45,81 +45,160 @@ def route_counts():
 
 def verify_search() -> dict:
     t0 = time.perf_counter()
-    db = ROOT / "generated" / "search.sqlite"
+    legacy = ROOT / "generated" / "search.sqlite"
+    shard_root = ROOT / "generated" / "search-shards"
+    sharded = (shard_root / "manifest.json").exists()
     prep = load_json(ROOT / "generated" / "prepare-report.json", {}) or {}
     problems = []
-    info = {"database": str(db), "exists": db.exists()}
-    if not db.exists():
+    info = {"architecture": "sharded" if sharded else "single", "database": str(shard_root if sharded else legacy),
+            "exists": (shard_root / "manifest.json").exists() if sharded else legacy.exists()}
+    if not info["exists"]:
         problems.append("search database missing")
         return {"ok": False, "problems": problems, "info": info, "seconds": round(time.perf_counter() - t0, 3)}
-    conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-    n = conn.execute("SELECT count(*) FROM records").fetchone()[0]
-    info["records"] = n
-    info["database_bytes"] = db.stat().st_size
-    expected = int(prep.get("records", 0))
-    info["expected_records"] = expected
-    if expected and n != expected:
-        problems.append(f"search record count {n} != prepared records {expected}")
-    dup_ids = conn.execute("SELECT count(*) - count(DISTINCT id) FROM records").fetchone()[0]
-    info["duplicate_ids"] = dup_ids
-    if dup_ids:
-        problems.append(f"{dup_ids} duplicate search ids")
-    facets = {k: v for k, v in conn.execute("SELECT kind, sum(count) FROM facets GROUP BY kind").fetchall()}
-    info["facet_sums"] = facets
-    if facets.get("unit") != n:
-        problems.append(f"unit facet sum {facets.get('unit')} != records {n}")
-    if facets.get("type") != n:
-        problems.append(f"type facet sum {facets.get('type')} != records {n}")
-    # sample FTS queries using real titles/names from prepared contexts
-    sample_ids = []
-    routes = sorted((ROOT / "generated" / "routes" / "units").glob("*.jsonl"))
-    for f in routes:
-        if f.name == "pages.jsonl":
-            continue
-        with f.open() as fh:
-            for i, line in enumerate(fh):
-                if i >= 3:
-                    break
-                r = json.loads(line)
-                sample_ids.append(r["id"])
-        if len(sample_ids) >= 60:
-            break
-    tested = 0
-    hits = 0
-    for name in sample_ids[:20]:
-        cp = ROOT / "generated" / "data" / "routes" / (name + ".json")
-        if not cp.exists():
-            continue
-        ctx = json.loads(cp.read_text())
-        title = str(ctx.get("t") or "")
-        tokens = re.findall(r"[A-Za-z0-9\u00c0-\uffff]{3,}", title)[:2]
-        if not tokens:
-            continue
-        fts = " AND ".join(f'"{t.replace(chr(34), chr(34)*2)}"*' for t in tokens)
-        try:
-            row = conn.execute("SELECT rowid FROM records_fts WHERE records_fts MATCH ? LIMIT 1", (fts,)).fetchone()
-            tested += 1
-            if row:
-                hits += 1
-        except sqlite3.OperationalError:
-            pass
-    info["sample_fts_queries"] = tested
-    info["sample_fts_hits"] = hits
-    if tested and hits == 0:
-        problems.append("no sample FTS queries returned a hit")
-    # check schema contains expected fields for mode
-    cols = [r[1] for r in conn.execute("PRAGMA table_info(records)").fetchall()]
-    info["columns"] = cols
     if MODE == "faithful":
         need = ["id", "url", "unit", "type", "title", "ds", "ot", "sets", "places", "dates", "names", "sci", "topics"]
     else:
         need = ["id", "url", "unit", "type", "title", "sub", "ot", "sets", "places", "topics"]
+    def fts_match(conn, fts):
+        try:
+            return conn.execute("SELECT rowid FROM records_fts WHERE records_fts MATCH ? LIMIT 1", (fts,)).fetchone()
+        except sqlite3.OperationalError:
+            return None
+    if sharded:
+        manifest = load_json(shard_root / "manifest.json", {})
+        shards = manifest.get("shards", [])
+        info["shards"] = len(shards)
+        info["shard_records_max"] = max((s.get("records", 0) for s in shards), default=0)
+        info["database_bytes"] = manifest.get("bytes", 0)
+        n = 0
+        ids = set()
+        dup_ids = 0
+        cols = []
+        unit_shard = {}
+        for sh in shards:
+            p = shard_root / "shards" / sh["file"]
+            if not p.exists():
+                problems.append(f"missing shard {sh['file']}")
+                continue
+            conn = sqlite3.connect(f"file:{p}?mode=ro", uri=True)
+            rows = conn.execute("SELECT id FROM records").fetchall()
+            for (rid,) in rows:
+                if rid in ids:
+                    dup_ids += 1
+                else:
+                    ids.add(rid)
+            n += len(rows)
+            if not cols:
+                cols = [r[1] for r in conn.execute("PRAGMA table_info(records)").fetchall()]
+            unit_shard[sh["unit"]] = p
+            conn.close()
+        info["records"] = n
+        info["duplicate_ids"] = dup_ids
+        expected = int(prep.get("records", 0))
+        info["expected_records"] = expected
+        if expected and n != expected:
+            problems.append(f"search record count {n} != prepared records {expected}")
+        if dup_ids:
+            problems.append(f"{dup_ids} duplicate search ids")
+        fconn = sqlite3.connect(f"file:{shard_root / 'facets.sqlite'}?mode=ro", uri=True)
+        facets = {k: v for k, v in fconn.execute("SELECT kind, sum(count) FROM facets GROUP BY kind").fetchall()}
+        fconn.close()
+        info["facet_sums"] = facets
+        if facets.get("unit") != n:
+            problems.append(f"unit facet sum {facets.get('unit')} != records {n}")
+        if facets.get("type") != n:
+            problems.append(f"type facet sum {facets.get('type')} != records {n}")
+        sample_ids = []
+        routes = sorted((ROOT / "generated" / "routes" / "units").glob("*.jsonl"))
+        for f in routes:
+            if f.name == "pages.jsonl":
+                continue
+            with f.open() as fh:
+                for i, line in enumerate(fh):
+                    if i >= 3:
+                        break
+                    sample_ids.append(json.loads(line)["id"])
+            if len(sample_ids) >= 60:
+                break
+        tested = hits = 0
+        for name in sample_ids[:20]:
+            cp = ROOT / "generated" / "data" / "routes" / (name + ".json")
+            if not cp.exists():
+                continue
+            ctx = json.loads(cp.read_text())
+            tokens = re.findall(r"[A-Za-z0-9\u00c0-\uffff]{3,}", str(ctx.get("t") or ""))[:2]
+            if not tokens:
+                continue
+            fts = " AND ".join(f'"{t.replace(chr(34), chr(34)*2)}"*' for t in tokens)
+            unit = str(ctx.get("u") or "")
+            cand = unit_shard.get(unit)
+            conn = sqlite3.connect(f"file:{cand}?mode=ro", uri=True) if cand and cand.exists() else None
+            if conn:
+                row = fts_match(conn, fts)
+                conn.close()
+                tested += 1
+                if row:
+                    hits += 1
+        info["sample_fts_queries"] = tested
+        info["sample_fts_hits"] = hits
+        if tested and hits == 0:
+            problems.append("no sample FTS queries returned a hit")
+        info["columns"] = cols
+    else:
+        db = legacy
+        conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        n = conn.execute("SELECT count(*) FROM records").fetchone()[0]
+        info["records"] = n
+        info["database_bytes"] = db.stat().st_size
+        expected = int(prep.get("records", 0))
+        info["expected_records"] = expected
+        if expected and n != expected:
+            problems.append(f"search record count {n} != prepared records {expected}")
+        dup_ids = conn.execute("SELECT count(*) - count(DISTINCT id) FROM records").fetchone()[0]
+        info["duplicate_ids"] = dup_ids
+        if dup_ids:
+            problems.append(f"{dup_ids} duplicate search ids")
+        facets = {k: v for k, v in conn.execute("SELECT kind, sum(count) FROM facets GROUP BY kind").fetchall()}
+        info["facet_sums"] = facets
+        if facets.get("unit") != n:
+            problems.append(f"unit facet sum {facets.get('unit')} != records {n}")
+        if facets.get("type") != n:
+            problems.append(f"type facet sum {facets.get('type')} != records {n}")
+        sample_ids = []
+        for f in sorted((ROOT / "generated" / "routes" / "units").glob("*.jsonl")):
+            if f.name == "pages.jsonl":
+                continue
+            with f.open() as fh:
+                for i, line in enumerate(fh):
+                    if i >= 3:
+                        break
+                    sample_ids.append(json.loads(line)["id"])
+            if len(sample_ids) >= 60:
+                break
+        tested = hits = 0
+        for name in sample_ids[:20]:
+            cp = ROOT / "generated" / "data" / "routes" / (name + ".json")
+            if not cp.exists():
+                continue
+            ctx = json.loads(cp.read_text())
+            tokens = re.findall(r"[A-Za-z0-9\u00c0-\uffff]{3,}", str(ctx.get("t") or ""))[:2]
+            if not tokens:
+                continue
+            fts = " AND ".join(f'"{t.replace(chr(34), chr(34)*2)}"*' for t in tokens)
+            if fts_match(conn, fts):
+                hits += 1
+            tested += 1
+        info["sample_fts_queries"] = tested
+        info["sample_fts_hits"] = hits
+        if tested and hits == 0:
+            problems.append("no sample FTS queries returned a hit")
+        cols = [r[1] for r in conn.execute("PRAGMA table_info(records)").fetchall()]
+        info["columns"] = cols
+        conn.close()
     for c in need:
         if c not in cols:
             problems.append(f"missing search column {c}")
-    conn.close()
     return {"ok": not problems, "problems": problems, "info": info, "seconds": round(time.perf_counter() - t0, 3)}
-
 
 def verify_sitemaps() -> dict:
     import html as htmlmod, re

@@ -1,0 +1,13 @@
+{
+  "mode": "agent",
+  "sizes": {
+    "search_source": {
+      "bytes": 6686016083,
+      "path": "/data/projects/opt-agent-full/generated/search"
+    },
+    "search_database": {
+      "bytes": 18997006336,
+      "path": "/data/projects/opt-agent-full/generated/search-shards"
+    }
+  }
+}

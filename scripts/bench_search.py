@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODE = "agent"
 PORT = 8099 if MODE == "faithful" else 8098
-DB = ROOT / "generated" / "search.sqlite"
+DB = ROOT / "generated" / "search-shards"
 
 
 def wait_port(port, timeout=20):
@@ -55,7 +55,7 @@ def query(port, params):
 
 
 def start_server(project, port):
-    p = subprocess.Popen([sys.executable, str(project / "scripts" / "search_server.py"), "--db", str(project / "generated" / "search.sqlite"), "--port", str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    p = subprocess.Popen([sys.executable, str(project / "scripts" / "search_server.py"), "--db", str(project / "generated" / "search-shards"), "--port", str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if not wait_port(port, 30):
         raise SystemExit("search server failed to start")
     time.sleep(0.3)
@@ -122,7 +122,8 @@ def main() -> None:
     project = Path(a.project).resolve()
     out = Path(a.out)
     t0 = time.perf_counter()
-    if not (project / "generated" / "search.sqlite").exists():
+    shard_root = project / "generated" / "search-shards"
+    if not (shard_root / "manifest.json").exists():
         raise SystemExit("search database missing; run build_search.py first")
     queries = build_queries()
     # warm OS cache and then restart to clear server response cache for uncached warm measurement
@@ -166,9 +167,10 @@ def main() -> None:
     rss_after = rss_mib(p.pid)
     stop_server(p)
     result = {
-        "mode": MODE, "database": str(project / "generated" / "search.sqlite"),
-        "database_bytes": (project / "generated" / "search.sqlite").stat().st_size,
-        "database_gib": round((project / "generated" / "search.sqlite").stat().st_size / (1024 ** 3), 3),
+        "mode": MODE, "database": str(project / "generated" / "search-shards"),
+        "database_bytes": json.loads((shard_root / "manifest.json").read_text()).get("bytes", 0),
+        "database_gib": round(json.loads((shard_root / "manifest.json").read_text()).get("bytes", 0) / (1024 ** 3), 3),
+        "architecture": "sharded",
         "queries": len(queries), "query_kinds": {k: len(v) for k, v in warm_kinds.items()},
         "warm_ms": stats(warm_lat), "warm_by_kind": {k: stats(v) for k, v in warm_kinds.items()},
         "cold_ms": stats(cold_lat) if cold_lat else None,

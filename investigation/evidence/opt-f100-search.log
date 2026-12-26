@@ -1,0 +1,62 @@
+built ACM: 1 rows in 0.004s
+built ACMA: 99 rows in 0.015s
+built CHSDM: 2 rows in 0.003s
+built CHNDM: 335 rows in 0.032s
+built FBR: 8 rows in 0.003s
+built AAG: 342 rows in 0.045s
+built CFCHFOLKLIFE: 520 rows in 0.047s
+built EEPA: 344 rows in 0.032s
+built HAC: 2 rows in 0.002s
+built FSG: 27 rows in 0.006s
+built FSA: 173 rows in 0.013s
+built HMSG: 2 rows in 0.003s
+built NASM: 5 rows in 0.002s
+built HSFA: 48 rows in 0.005s
+built NMAFA: 1 rows in 0.002s
+built NMAAHC: 231 rows in 0.028s
+built NAA: 1401 rows in 0.116s
+built NASMAC: 1427 rows in 0.121s
+built NMAIA: 194 rows in 0.018s
+built NMAI: 1369 rows in 0.147s
+built AAA: 2894 rows in 0.237s
+built NMNHEDUCATION: 40 rows in 0.005s
+built ACAH: 3847 rows in 0.329s
+built NMNHANTHRO: 3050 rows in 0.255s
+built NMNHBIRDS: 3660 rows in 0.304s
+built NMNHFISHES: 2905 rows in 0.241s
+built NMAH: 7596 rows in 0.677s
+built NMNHHERPS: 3649 rows in 0.306s
+built NMNHENTO: 5052 rows in 0.522s
+built NPG: 93 rows in 0.056s
+built NPGCAP: 1 rows in 0.003s
+built NPM: 67 rows in 0.009s
+built NPMA: 10 rows in 0.003s
+built NZP: 6 rows in 0.002s
+built OCIO_DPO3D: 1 rows in 0.002s
+built OFEO-SG: 136 rows in 0.015s
+built SAAM: 85 rows in 0.011s
+built SAAMPAIK: 2 rows in 0.002s
+built SC: 1 rows in 0.002s
+built SI: 1 rows in 0.002s
+built NMNHMAMMALS: 3607 rows in 0.308s
+built NMNHMINSCI: 2688 rows in 0.215s
+built SILAF: 371 rows in 0.026s
+built SILNMAHTL: 199 rows in 0.029s
+built SILSRO: 3 rows in 0.003s
+built SLA_SRO: 594 rows in 0.056s
+built NMNHPALEO: 4300 rows in 0.368s
+built SIA: 5005 rows in 0.325s
+built SIL: 5407 rows in 0.55s
+built NMNHINV: 11730 rows in 1.129s
+built NMNHBOTANY: 26424 rows in 2.609s
+{
+  "database": "/data/projects/opt-faithful-100k/generated/search-shards",
+  "bytes": 143466496,
+  "records": 99955,
+  "units": 51,
+  "shards": 51,
+  "seconds": 3.401,
+  "schema": "sharded unit FTS5: per-unit records + contentless records_fts + shard facets + central facets.sqlite",
+  "shard_seconds_max": 2.609,
+  "shard_records_max": 26424
+}

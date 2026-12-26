@@ -24,23 +24,29 @@ def parse_time_file(path: str) -> dict:
 
 def run(cmd: list[str]) -> dict:
     t = time.perf_counter()
-    fd, tf = tempfile.mkstemp(prefix="nift-time-", suffix=".txt")
-    os.close(fd)
-    use_time = Path("/usr/bin/time").exists()
-    full = (["/usr/bin/time", "-v", "-o", tf] + cmd) if use_time else cmd
-    p = subprocess.run(full, cwd=ROOT, text=True, capture_output=True)
-    elapsed = round(time.perf_counter() - t, 3)
-    info = parse_time_file(tf) if use_time else {}
-    try:
-        os.unlink(tf)
-    except OSError:
-        pass
-    if p.returncode:
-        sys.stderr.write(p.stdout[-3000:] + "\n" + p.stderr[-3000:] + "\n")
-        raise SystemExit(f"command failed ({p.returncode}): {' '.join(cmd)}")
-    rec = {"command": cmd, "seconds": elapsed, "stdout_tail": p.stdout[-1000:], "stderr_tail": p.stderr[-1000:]}
-    rec.update(info)
-    return rec
+    with tempfile.TemporaryFile() as out:
+        p = subprocess.Popen(cmd, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT)
+        _, status, ru = os.wait4(p.pid, 0)
+        rc = os.waitstatus_to_exitcode(status)
+        p.returncode = rc
+        out.seek(0)
+        text = out.read().decode("utf-8", "replace")
+    elapsed = round(time.perf_counter() - t, 4)
+    if rc:
+        sys.stderr.write(text[-3000:] + "\n")
+        raise SystemExit(f"command failed ({rc}): {' '.join(cmd)}")
+    return {"command": cmd, "seconds": elapsed, "max_rss_mib": round(ru.ru_maxrss / 1024.0, 3), "stdout_tail": text[-1000:], "stderr_tail": ""}
+
+
+def ensure_prepare_binary() -> Path:
+    src = ROOT / "scripts" / "prepare_go"
+    binp = ROOT / ".build" / "prepare-go"
+    sources = list(src.glob("*.go")) + [src / "go.mod"]
+    newest = max(p.stat().st_mtime_ns for p in sources if p.exists())
+    if not binp.exists() or binp.stat().st_mtime_ns < newest:
+        binp.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["go", "build", "-buildvcs=false", "-o", str(binp), "."], cwd=src, check=True)
+    return binp
 
 
 def shared_fingerprint() -> str:
@@ -107,6 +113,7 @@ def main() -> None:
     ap.add_argument("--decide-only", action="store_true")
     ap.add_argument("--report-out", default=str(ROOT / "generated" / "incremental-report.json"))
     a = ap.parse_args()
+    os.environ.setdefault("GOGC", "400")
     t0 = time.perf_counter()
     events = load_events(a.event) if a.event else []
     ops = [str(e.get("op", "")) for e in events]
@@ -138,7 +145,7 @@ def main() -> None:
     affected = []
     deleted = []
     if events:
-        prep_cmd = [sys.executable, str(ROOT / "scripts" / "prepare.py")]
+        prep_cmd = [str(ensure_prepare_binary()), "--root", str(ROOT), "--mode", MODE]
         for e in a.event:
             prep_cmd += ["--changed", str(Path(e).resolve())]
         stages["prepare"] = run(prep_cmd)
@@ -148,6 +155,9 @@ def main() -> None:
             prep = {}
         affected = [str(x) for x in prep.get("affected_names", [])]
         deleted = [str(x) for x in prep.get("deleted_names", [])]
+        batch_path = ROOT / "generated" / "tracked-batch.jsonl"
+        if batch_path.exists() and batch_path.stat().st_size > 0:
+            stages["tracking_registry"] = run([NIFT, "track", "--batch", str(batch_path)])
     else:
         prep = {}
     reasons = []
@@ -192,7 +202,10 @@ def main() -> None:
     # search update only for record changes
     changes_file = ROOT / "generated" / "changes.jsonl"
     if not a.skip_search and events and changes_file.exists() and changes_file.stat().st_size > 0:
-        stages["search_update"] = run([sys.executable, str(ROOT / "scripts" / "update_search.py")])
+        t_s = time.perf_counter()
+        import update_search
+        sr = update_search.apply(changes_file, ROOT / "generated" / "search-shards", ROOT / "generated" / "search-incremental-report.json")
+        stages["search_update"] = {"command": ["in-process", "update_search.apply"], "seconds": round(time.perf_counter() - t_s, 4), "changes": sr.get("changes")}
     # sitemap update for add/delete URLs
     if not a.skip_sitemaps and any(op in ("add", "delete") for op in ops):
         units = sorted({str(e.get("unit") or "").strip().lower() for e in events if e.get("op") in ("add", "delete") and e.get("unit")})

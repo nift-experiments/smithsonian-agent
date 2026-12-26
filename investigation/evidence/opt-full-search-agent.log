@@ -1,0 +1,63 @@
+built ACM: 248 rows in 0.029s
+built ACMA: 17339 rows in 1.406s
+built CHSDM: 445 rows in 0.031s
+built AAG: 59410 rows in 5.455s
+built CHNDM: 58207 rows in 5.463s
+built FBR: 1517 rows in 0.129s
+built FSG: 4719 rows in 0.702s
+built HAC: 430 rows in 0.046s
+built EEPA: 59777 rows in 4.92s
+built HMSG: 449 rows in 0.034s
+built HSFA: 8481 rows in 1.192s
+built NASM: 1012 rows in 0.103s
+built FSA: 30069 rows in 2.768s
+built NMAA: 1 rows in 0.002s
+built CFCHFOLKLIFE: 90287 rows in 8.542s
+built NMAFA: 113 rows in 0.028s
+built NMAAHC: 40118 rows in 4.904s
+built NASMAC: 247760 rows in 20.648s
+built NAA: 243291 rows in 23.662s
+built NMAIA: 33695 rows in 2.399s
+built NMAI: 237750 rows in 27.654s
+built AAA: 502516 rows in 43.573s
+built NMNHEDUCATION: 7076 rows in 0.751s
+built ACAH: 667938 rows in 64.492s
+built NMNHANTHRO: 529668 rows in 55.748s
+built NMNHBIRDS: 635483 rows in 62.955s
+built NMNHFISHES: 504364 rows in 55.261s
+built NMNHENTO: 877270 rows in 105.242s
+built NMNHHERPS: 633618 rows in 65.358s
+built NMAH: 1318800 rows in 166.068s
+built NPG: 16273 rows in 2.115s
+built NPGCAP: 2 rows in 0.003s
+built NPM: 11688 rows in 1.129s
+built NPMA: 1812 rows in 0.116s
+built NZP: 1061 rows in 0.059s
+built OCIO_DPO3D: 116 rows in 0.014s
+built OFEO-SG: 23680 rows in 1.874s
+built SAAM: 14758 rows in 1.355s
+built SAAMPAIK: 410 rows in 0.024s
+built SC: 141 rows in 0.01s
+built SI: 110 rows in 0.009s
+built NMNHMAMMALS: 626238 rows in 69.641s
+built NMNHMINSCI: 466782 rows in 44.521s
+built SILAF: 64559 rows in 3.897s
+built SILNMAHTL: 34666 rows in 2.909s
+built SILSRO: 605 rows in 0.049s
+built SLA_SRO: 103147 rows in 10.35s
+built NMNHPALEO: 746688 rows in 78.86s
+built SIA: 869068 rows in 71.038s
+built SIL: 938754 rows in 113.685s
+built NMNHINV: 2036649 rows in 269.236s
+built NMNHBOTANY: 4587689 rows in 691.899s
+{
+  "database": "/data/projects/opt-agent-full/generated/search-shards",
+  "bytes": 18997006336,
+  "records": 17356747,
+  "units": 52,
+  "shards": 52,
+  "seconds": 739.988,
+  "schema": "sharded unit FTS5: per-unit records + contentless records_fts + shard facets + central facets.sqlite",
+  "shard_seconds_max": 691.899,
+  "shard_records_max": 4587689
+}

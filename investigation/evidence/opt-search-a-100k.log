@@ -1,0 +1,62 @@
+built ACM: 1 rows in 0.004s
+built ACMA: 99 rows in 0.013s
+built CHSDM: 2 rows in 0.003s
+built AAG: 342 rows in 0.037s
+built CHNDM: 335 rows in 0.034s
+built FBR: 8 rows in 0.004s
+built EEPA: 344 rows in 0.028s
+built HAC: 2 rows in 0.003s
+built FSG: 27 rows in 0.006s
+built HMSG: 2 rows in 0.002s
+built FSA: 173 rows in 0.013s
+built HSFA: 48 rows in 0.006s
+built NASM: 5 rows in 0.003s
+built CFCHFOLKLIFE: 520 rows in 0.063s
+built NMAFA: 1 rows in 0.003s
+built NMAAHC: 231 rows in 0.024s
+built NASMAC: 1427 rows in 0.094s
+built NAA: 1401 rows in 0.105s
+built NMAIA: 194 rows in 0.017s
+built AAA: 2894 rows in 0.205s
+built NMAI: 1369 rows in 0.131s
+built NMNHEDUCATION: 40 rows in 0.005s
+built ACAH: 3847 rows in 0.295s
+built NMNHANTHRO: 3050 rows in 0.234s
+built NMNHBIRDS: 3660 rows in 0.271s
+built NMNHFISHES: 2905 rows in 0.227s
+built NMNHENTO: 5052 rows in 0.353s
+built NMAH: 7596 rows in 0.572s
+built NMNHHERPS: 3649 rows in 0.267s
+built NPG: 93 rows in 0.012s
+built NPGCAP: 1 rows in 0.003s
+built NPM: 67 rows in 0.007s
+built NPMA: 10 rows in 0.003s
+built NZP: 6 rows in 0.002s
+built OCIO-DPO3D: 1 rows in 0.002s
+built OFEO-SG: 136 rows in 0.01s
+built SAAM: 85 rows in 0.009s
+built SAAMPAIK: 2 rows in 0.002s
+built SC: 1 rows in 0.002s
+built SI: 1 rows in 0.002s
+built NMNHMINSCI: 2688 rows in 0.172s
+built NMNHMAMMALS: 3607 rows in 0.275s
+built SILAF: 371 rows in 0.019s
+built SILNMAHTL: 199 rows in 0.016s
+built SILSRO: 3 rows in 0.002s
+built SLA-SRO: 594 rows in 0.047s
+built NMNHPALEO: 4300 rows in 0.308s
+built SIA: 5005 rows in 0.282s
+built SIL: 5407 rows in 0.434s
+built NMNHINV: 11730 rows in 0.894s
+built NMNHBOTANY: 26424 rows in 2.182s
+{
+  "database": "/data/cand-prep-a-6/generated/search-shards",
+  "bytes": 139550720,
+  "records": 99955,
+  "units": 51,
+  "shards": 51,
+  "seconds": 2.473,
+  "schema": "sharded unit FTS5: per-unit records + contentless records_fts + shard facets + central facets.sqlite",
+  "shard_seconds_max": 2.182,
+  "shard_records_max": 26424
+}

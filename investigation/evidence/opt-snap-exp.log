@@ -1,0 +1,81 @@
+{
+  "counts": {
+    "updates": 76,
+    "deletes": 13,
+    "adds": 10
+  },
+  "stages": [
+    {
+      "stage": "index_old",
+      "seconds": 3.663,
+      "detail": "{\n  \"raw\": \"/data/subset100k\",\n  \"index\": \"/data/snap-old.sqlite\",\n  \"files\": 52,\n  \"records\": 99955,\n  \"skipped\": 0,\n  \"bytes\": 12374016,\n  \"seconds\": 3.559\n}\n"
+    },
+    {
+      "stage": "index_new",
+      "seconds": 3.757,
+      "detail": "{\n  \"raw\": \"/data/snap-new\",\n  \"index\": \"/data/snap-new.sqlite\",\n  \"files\": 52,\n  \"records\": 99952,\n  \"skipped\": 0,\n  \"bytes\": 12386304,\n  \"seconds\": 3.656\n}\n"
+    },
+    {
+      "stage": "diff",
+      "seconds": 0.298,
+      "detail": "{\n  \"old_index\": \"/data/snap-old.sqlite\",\n  \"new_index\": \"/data/snap-new.sqlite\",\n  \"old_records\": 99955,\n  \"new_records\": 99952,\n  \"events\": 99,\n  \"counts\": {\n    \"add\": 10,\n    \"update\": 76,\n    \"delete\": 13\n  },\n  \"event_file\": \"/data/snap-events.json\",\n  \"event_bytes\": 289813,\n  \"seconds\": 0.211\n}\n"
+    },
+    {
+      "stage": "old_prepare",
+      "seconds": 9.355,
+      "detail": ""
+    },
+    {
+      "stage": "old_build",
+      "seconds": 13.466,
+      "detail": ""
+    },
+    {
+      "stage": "old_search_build",
+      "seconds": 2.783,
+      "detail": ""
+    },
+    {
+      "stage": "old_sitemaps",
+      "seconds": 0.612,
+      "detail": ""
+    },
+    {
+      "stage": "incremental_apply",
+      "seconds": 2.132,
+      "detail": "{\n  \"events\": 99,\n  \"decision\": \"full\",\n  \"fallback_reasons\": [\n    \"delete_requires_reconciliation\",\n    \"prepare_requested_fallback\"\n  ],\n  \"changed_shared\": [],\n  \"targets\": 0,\n  \"seconds\": 2.068,\n  \"stages\": {\n    \"prepare\": 0.578,\n    \"nift_build\": 0.8199,\n    \"search_update\": 0.5227,\n    \"sitemaps\": 0.1377\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 40.043,\n    \"nift_build\": 71.027,\n    \"search_update\": null,\n    \"sitemaps\": 23.277\n  }\n}\n"
+    },
+    {
+      "stage": "verify_equal",
+      "seconds": 0,
+      "detail": "{\"public_files_old\": 100066, \"public_files_new\": 100066, \"public_diff_count\": 0, \"public_diff_sample\": [], \"sitemaps_equal\": true, \"search_rows_equal\": true, \"search_facets_equal\": true, \"search_fts_equal\": true, \"tracked_equal\": true}"
+    }
+  ],
+  "diff": {
+    "old_index": "/data/snap-old.sqlite",
+    "new_index": "/data/snap-new.sqlite",
+    "old_records": 99955,
+    "new_records": 99952,
+    "events": 99,
+    "counts": {
+      "add": 10,
+      "update": 76,
+      "delete": 13
+    },
+    "event_file": "/data/snap-events.json",
+    "event_bytes": 289813,
+    "seconds": 0.211
+  },
+  "verification": {
+    "public_files_old": 100066,
+    "public_files_new": 100066,
+    "public_diff_count": 0,
+    "public_diff_sample": [],
+    "sitemaps_equal": true,
+    "search_rows_equal": true,
+    "search_facets_equal": true,
+    "search_fts_equal": true,
+    "tracked_equal": true
+  },
+  "total_seconds": 111.932
+}

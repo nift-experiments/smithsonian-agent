@@ -1,0 +1,290 @@
+{
+  "counts": {
+    "updates": 76,
+    "deletes": 13,
+    "adds": 10
+  },
+  "stages": [
+    {
+      "stage": "index_old",
+      "seconds": 3.663,
+      "detail": "{\n  \"raw\": \"/data/subset100k\",\n  \"index\": \"/data/snap-old.sqlite\",\n  \"files\": 52,\n  \"records\": 99955,\n  \"skipped\": 0,\n  \"bytes\": 12374016,\n  \"seconds\": 3.559\n}\n"
+    },
+    {
+      "stage": "index_new",
+      "seconds": 3.757,
+      "detail": "{\n  \"raw\": \"/data/snap-new\",\n  \"index\": \"/data/snap-new.sqlite\",\n  \"files\": 52,\n  \"records\": 99952,\n  \"skipped\": 0,\n  \"bytes\": 12386304,\n  \"seconds\": 3.656\n}\n"
+    },
+    {
+      "stage": "diff",
+      "seconds": 0.298,
+      "detail": "{\n  \"old_index\": \"/data/snap-old.sqlite\",\n  \"new_index\": \"/data/snap-new.sqlite\",\n  \"old_records\": 99955,\n  \"new_records\": 99952,\n  \"events\": 99,\n  \"counts\": {\n    \"add\": 10,\n    \"update\": 76,\n    \"delete\": 13\n  },\n  \"event_file\": \"/data/snap-events.json\",\n  \"event_bytes\": 289813,\n  \"seconds\": 0.211\n}\n"
+    },
+    {
+      "stage": "old_prepare",
+      "seconds": 9.355,
+      "detail": ""
+    },
+    {
+      "stage": "old_build",
+      "seconds": 13.466,
+      "detail": ""
+    },
+    {
+      "stage": "old_search_build",
+      "seconds": 2.783,
+      "detail": ""
+    },
+    {
+      "stage": "old_sitemaps",
+      "seconds": 0.612,
+      "detail": ""
+    },
+    {
+      "stage": "incremental_apply",
+      "seconds": 2.132,
+      "detail": "{\n  \"events\": 99,\n  \"decision\": \"full\",\n  \"fallback_reasons\": [\n    \"delete_requires_reconciliation\",\n    \"prepare_requested_fallback\"\n  ],\n  \"changed_shared\": [],\n  \"targets\": 0,\n  \"seconds\": 2.068,\n  \"stages\": {\n    \"prepare\": 0.578,\n    \"nift_build\": 0.8199,\n    \"search_update\": 0.5227,\n    \"sitemaps\": 0.1377\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 40.043,\n    \"nift_build\": 71.027,\n    \"search_update\": null,\n    \"sitemaps\": 23.277\n  }\n}\n"
+    },
+    {
+      "stage": "verify_equal",
+      "seconds": 0,
+      "detail": "{\"public_files_old\": 100066, \"public_files_new\": 100066, \"public_diff_count\": 0, \"public_diff_sample\": [], \"sitemaps_equal\": true, \"search_rows_equal\": true, \"search_facets_equal\": true, \"search_fts_equal\": true, \"tracked_equal\": true}"
+    }
+  ],
+  "diff": {
+    "old_index": "/data/snap-old.sqlite",
+    "new_index": "/data/snap-new.sqlite",
+    "old_records": 99955,
+    "new_records": 99952,
+    "events": 99,
+    "counts": {
+      "add": 10,
+      "update": 76,
+      "delete": 13
+    },
+    "event_file": "/data/snap-events.json",
+    "event_bytes": 289813,
+    "seconds": 0.211
+  },
+  "incremental_report": {
+    "mode": "agent",
+    "events": 99,
+    "ops": [
+      "add",
+      "delete",
+      "update"
+    ],
+    "strategy_requested": "auto",
+    "decision": "full",
+    "fallback_reasons": [
+      "delete_requires_reconciliation",
+      "prepare_requested_fallback"
+    ],
+    "changed_shared": [],
+    "affected_names": [
+      "r/98/AAA.browmilt_ref420",
+      "r/d0/AAA.richedga_ref467",
+      "r/0a/AAG.FAV_ref1118",
+      "r/0c/AAG.FLE_ref54",
+      "r/fe/ACMA.03-036_ref1148",
+      "r/21/ACMA.03-036_ref1167",
+      "r/d7/CFCH.RINZ_ref607",
+      "r/40/CFCH.RINZ_ref6943",
+      "r/ec/EEPA.1998-006_ref15217",
+      "r/9a/EEPA.1998-006_ref15624",
+      "r/98/FSA.A2001.11_ref405",
+      "r/32/FSA.A2001.11_ref788",
+      "r/37/HSFA.2015.16_ref108",
+      "r/0a/HSFA.2015.16_ref604",
+      "r/cd/NAA.2014-08_ref460",
+      "r/a8/NAA.MS1671_ref42",
+      "r/32/NASM.1987.0029_ref686",
+      "r/50/NASM.1987.0125_ref1501",
+      "r/f6/NMAAHC.FB.M1905_ref1059",
+      "r/58/NMAAHC.FB.M1910_ref951",
+      "r/37/NMAH.AC.0510_ref844",
+      "r/75/NMAH.AC.0585_ref264",
+      "r/c2/NMAI.AC.023_ref210",
+      "r/98/NMAI.AC.087_ref65",
+      "r/9d/NMAI_212533",
+      "r/34/NMAI_28001",
+      "r/3b/NPG.CAP.00003_ref17",
+      "r/78/NPMA.2026.10_ref35",
+      "r/31/NPMA.2026.10_ref43",
+      "r/6b/SIA.FA16-131_refIDd1e2808",
+      "r/b0/SIA.FA16-131_refIDd1e4609",
+      "r/cc/SILAF_110849",
+      "r/d5/SILAF_84864",
+      "r/65/SILNMAHTL_14600",
+      "r/cd/SILNMAHTL_36415",
+      "r/f7/SNAPSHOT_ADDED_00_20261226",
+      "r/9a/SNAPSHOT_ADDED_01_20261226",
+      "r/39/SNAPSHOT_ADDED_02_20261226",
+      "r/54/SNAPSHOT_ADDED_03_20261226",
+      "r/73/SNAPSHOT_ADDED_04_20261226",
+      "r/66/SNAPSHOT_ADDED_05_20261226",
+      "r/c5/SNAPSHOT_ADDED_06_20261226",
+      "r/10/SNAPSHOT_ADDED_07_20261226",
+      "r/ff/SNAPSHOT_ADDED_08_20261226",
+      "r/e2/SNAPSHOT_ADDED_09_20261226",
+      "r/ba/chndm_1921-6-390-60",
+      "r/64/chndm_1921-6-553-10",
+      "r/35/fbr_item_MODSI4197",
+      "r/16/fbr_item_MODSI7526",
+      "r/64/nasm_A19601472000",
+      "r/16/nasm_A19710884000",
+      "r/e1/nmah_1335261",
+      "r/de/nmah_599661",
+      "r/4e/nmnhanthropology_8201822",
+      "r/aa/nmnhanthropology_8214675",
+      "r/a3/nmnhbotany_10046332",
+      "r/55/nmnhbotany_2409169",
+      "r/a0/nmnheducation_10009227",
+      "r/6c/nmnheducation_11041002",
+      "r/45/nmnhentomology_13577934",
+      "r/2d/nmnhentomology_14369536",
+      "r/81/nmnhinvertebratezoology_12045442",
+      "r/37/nmnhinvertebratezoology_38227",
+      "r/14/nmnhmineralsciences_1347423",
+      "r/19/nmnhmineralsciences_1354738",
+      "r/a7/nmnhpaleobiology_3563513",
+      "r/54/nmnhpaleobiology_3565165",
+      "r/2a/nmnhvz_13347533",
+      "r/94/nmnhvz_14674018",
+      "r/af/nmnhvz_14843244",
+      "r/2c/nmnhvz_15042333",
+      "r/fd/nmnhvz_16368105",
+      "r/22/nmnhvz_17029622",
+      "r/ae/nmnhvz_17178036",
+      "r/01/nmnhvz_17178114",
+      "r/b1/npg_NPG.85.158",
+      "r/89/npm_1991.0073.532",
+      "r/2f/npm_1991.0073.8",
+      "r/54/nzp_NZP-20080424-365MM",
+      "r/8d/nzp_NZP-20090114-099MM",
+      "r/64/ofeo-sg_2008-1522A",
+      "r/11/ofeo-sg_2023-0372A",
+      "r/91/saam_1929.8.171.1",
+      "r/db/saam_1967.56.27",
+      "r/5c/siris_sil_1036599",
+      "r/33/siris_sil_1154755",
+      "about",
+      "developers",
+      "/",
+      "licences",
+      "rights",
+      "search",
+      "u",
+      "u/aaa",
+      "u/aag",
+      "u/acah",
+      "u/acm",
+      "u/acma",
+      "u/cfchfolklife",
+      "u/chndm",
+      "u/chsdm",
+      "u/eepa",
+      "u/fbr",
+      "u/fsa",
+      "u/hsfa",
+      "u/naa",
+      "u/nasmac",
+      "u/nmaahc"
+    ],
+    "deleted_names": [
+      "r/8d/AAA.browmilt_ref508",
+      "r/c3/AAG.GCA.ARC_ref550",
+      "r/cc/ACMA.10-012.3_ref9",
+      "r/64/CFCH.RINZ_ref7834",
+      "r/6b/EEPA.2007-003_ref3243",
+      "r/4e/FSA.A2001.11_ref911",
+      "r/ee/HSFA.2015.16_ref402",
+      "r/98/NAA.2015-13_ref358",
+      "r/d2/NASM.1987.0125_ref1301",
+      "r/ba/NMAH.AC.0060.S01.01.Newspapers_ref1575",
+      "r/ca/chndm_1921-6-480-28",
+      "r/7b/fbr_item_MODSI6720",
+      "r/f8/nmaahc_2018.94.3.1"
+    ],
+    "targets": 0,
+    "seconds": 2.068,
+    "stages": {
+      "prepare": 0.578,
+      "nift_build": 0.8199,
+      "search_update": 0.5227,
+      "sitemaps": 0.1377
+    },
+    "stage_rss_mib": {
+      "prepare": 40.043,
+      "nift_build": 71.027,
+      "search_update": null,
+      "sitemaps": 23.277
+    },
+    "detail": {
+      "prepare": {
+        "command": [
+          "/data/projects/opt-snap/.build/prepare-go",
+          "--root",
+          "/data/projects/opt-snap",
+          "--mode",
+          "agent",
+          "--changed",
+          "/data/snap-events.json"
+        ],
+        "seconds": 0.578,
+        "max_rss_mib": 40.043,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      "nift_build": {
+        "command": [
+          "/root/bin/nift",
+          "build"
+        ],
+        "seconds": 0.8199,
+        "max_rss_mib": 71.027,
+        "stdout_tail": "\u21b3 dependency changed: generated/data/routes/u/acma.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/cfchfolklife.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/chndm.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/chsdm.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/eepa.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/fbr.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/fsa.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/hsfa.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/naa.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/nasmac.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/nmaahc.json \u2192 1 file\n  \u21b3 page build metadata is missing \u2192 10 files\naffected files: r/98/AAA.browmilt_ref420, r/d0/AAA.richedga_ref467, r/0a/AAG.FAV_ref1118, r/0c/AAG.FLE_ref54, r/37/NMAH.AC.0510_ref844  +103 more\n\ud83d\udce6 108 files rebuilt successfully\ntime taken: 0.811822 seconds\n",
+        "stderr_tail": "",
+        "mode": "full",
+        "targets": 0
+      },
+      "search_update": {
+        "command": [
+          "in-process",
+          "update_search.apply"
+        ],
+        "seconds": 0.5227,
+        "changes": {
+          "update": 76,
+          "add": 10,
+          "delete": 13
+        }
+      },
+      "sitemaps": {
+        "command": [
+          "/usr/bin/python3",
+          "/data/projects/opt-snap/scripts/build_sitemaps.py",
+          "--units",
+          "aaa,aag,acah,acm,acma,cfchfolklife,chndm,chsdm,eepa,fbr,fsa,hsfa,naa,nasmac,nmaahc",
+          "--pages"
+        ],
+        "seconds": 0.1377,
+        "max_rss_mib": 23.277,
+        "stdout_tail": "{\n  \"base\": \"https://smithsonian-agent.lab.nift.dev\",\n  \"mode\": \"incremental\",\n  \"units\": [\n    \"aaa\",\n    \"aag\",\n    \"acah\",\n    \"acm\",\n    \"acma\",\n    \"cfchfolklife\",\n    \"chndm\",\n    \"chsdm\",\n    \"eepa\",\n    \"fbr\",\n    \"fsa\",\n    \"hsfa\",\n    \"naa\",\n    \"nasmac\",\n    \"nmaahc\"\n  ],\n  \"pages\": true,\n  \"urls_written\": 11727,\n  \"total_urls\": null,\n  \"sitemap_files\": 52,\n  \"index_bytes\": 5148,\n  \"total_bytes\": 735661,\n  \"seconds\": 0.082\n}\n",
+        "stderr_tail": ""
+      }
+    }
+  },
+  "verification": {
+    "public_files_old": 100066,
+    "public_files_new": 100066,
+    "public_diff_count": 0,
+    "public_diff_sample": [],
+    "sitemaps_equal": true,
+    "search_rows_equal": true,
+    "search_facets_equal": true,
+    "search_fts_equal": true,
+    "tracked_equal": true
+  },
+  "total_seconds": 111.932
+}

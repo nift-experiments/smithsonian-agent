@@ -1,0 +1,77 @@
+{
+  "mode": "faithful",
+  "checks": {
+    "search": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "architecture": "sharded",
+        "database": "/data/projects/opt-faithful-100k/generated/search-shards",
+        "exists": true,
+        "shards": 51,
+        "shard_records_max": 26424,
+        "database_bytes": 143466496,
+        "records": 99955,
+        "duplicate_ids": 0,
+        "expected_records": 99955,
+        "facet_sums": {
+          "coll": 200871,
+          "ot": 86358,
+          "place": 280090,
+          "topic": 127610,
+          "type": 99955,
+          "unit": 99955
+        },
+        "sample_fts_queries": 20,
+        "sample_fts_hits": 20,
+        "columns": [
+          "rid",
+          "id",
+          "url",
+          "unit",
+          "type",
+          "title",
+          "ds",
+          "ot",
+          "sets",
+          "places",
+          "dates",
+          "names",
+          "sci",
+          "topics"
+        ]
+      },
+      "seconds": 0.15
+    },
+    "sitemaps": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "base": "https://smithsonian.lab.nift.dev",
+        "sitemap_files": 52,
+        "urls": 114007,
+        "unique_urls": 114007,
+        "duplicate_urls": 0,
+        "route_urls": 114007,
+        "route_records": 99955,
+        "route_pages": 14052,
+        "route_duplicate_urls": 0,
+        "bad_xml": 0,
+        "missing_urls": 0,
+        "extra_urls": 0,
+        "sample_url_file_checks": 40,
+        "sample_url_missing_files": 0
+      },
+      "seconds": 1.081
+    },
+    "a11y": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "pages_checked": 66
+      },
+      "seconds": 0.042
+    }
+  },
+  "ok": true
+}

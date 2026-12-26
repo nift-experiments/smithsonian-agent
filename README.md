@@ -20,13 +20,15 @@ native Go preparation engine (scripts/prepare_go)
   statistics and base pages, incremental change events
   ├─ generated/data/routes/r/<shard>/<record_id>.json
   ├─ generated/routes/units/<unit>.jsonl + pages.jsonl
-  ├─ generated/search/<unit>.jsonl
+  ├─ generated/search/<unit>.jsonl.gz
   ├─ .nift/tracked.json
   └─ generated/changes.jsonl
         │
         ├─ Nift v4.21.0 → public/ static HTML (compact record/institution pages)
-        ├─ build_search.py → generated/search.sqlite (SQLite FTS5 + facets)
-        ├─ search_server.py → /api/search
+        ├─ build_search.py → generated/search-shards/ (per-unit SQLite FTS5 shards, manifest, global facets)
+        ├─ search_server.py → /api/search (unit-routed parallel shard queries)
+        ├─ incremental.py → direct Go prepare + targeted Nift build + in-process shard update
+        ├─ snapshot_reconcile.py → weekly raw-snapshot index/diff → add/update/delete events
         └─ build_sitemaps.py → deterministic per-unit sitemap shards
 ```
 
@@ -48,8 +50,17 @@ NIFT_BIN=/root/bin/nift python3 scripts/build.py --cold --raw /data/raw/metadata
 # Stage by stage
 python3 scripts/prepare.py --raw /data/raw/metadata/edan --workers 6
 NIFT_BIN=/root/bin/nift /root/bin/nift build --all
-python3 scripts/build_search.py
+python3 scripts/build_search.py --workers 6
 python3 scripts/build_sitemaps.py
+
+# Weekly snapshot reconciliation (build baseline index once, then compare new snapshot)
+python3 scripts/snapshot_reconcile.py index --raw /data/raw/metadata/edan --out generated/snapshot-index.sqlite --workers 6
+python3 scripts/snapshot_reconcile.py diff --old generated/snapshot-index.sqlite --new generated/snapshot-new.sqlite --new-raw /data/new-snapshot --events-out generated/snapshot-events.json
+python3 scripts/incremental.py --event generated/snapshot-events.json
+
+# Optional partitioned full builds (shared templates/contexts/public output)
+python3 scripts/partition_build.py init --root . --shards 64 --threads 1
+NIFT_BIN=/root/bin/nift python3 scripts/partition_build.py build-all --root . --workers 6
 
 # Verification and benchmarks
 python3 scripts/verify.py --raw /data/raw/metadata/edan --sample 240
@@ -74,7 +85,19 @@ Source code is AGPL-3.0-or-later. Upstream metadata belongs to the Smithsonian I
 
 See `investigation/evidence/`, `HANDOVER.md` and the published report at https://lab.nift.dev/sites/smithsonian/.
 
-## Measured results
+## Second optimisation campaign
+
+The second campaign re-ran the pipeline on the official released v4.21.0 binary (SHA-256 `38185e85…`) with project-side changes only: gzip-compressed per-unit search source, compacted agent contexts, sharded per-unit SQLite FTS5 search indexes with exact counts/facets and unit-routed queries, direct Go preparation and in-process touched-shard search updates for incremental runs, build-thread/partition tuning, and a deterministic snapshot reconciliation tool.
+
+- **Full agent corpus:** preparation 1,305 s / 3,837 MiB (baseline 1,397 s / 4,153 MiB), gzip search source 6.69 GB (baseline 42.52 GB, −84%), sharded search build 740 s / 19.00 GB (baseline 2,935 s / 19.34 GB, 4.0× faster), Nift full build 6,525 s / 10,962 MiB (baseline 8,171 s / 10,974 MiB, 1.25× faster; peak RSS above the 8 GiB aspirational target).
+- **Search API full agent (sharded):** warm title p50 22.4 ms vs 219 ms baseline; broad p50 1,507 ms vs 5,062 ms; filter p50 79.9 ms vs 474 ms; server warm RSS 174 MiB vs 224 MiB.
+- **Full faithful preparation/search:** preparation 1,235 s / 4,176 MiB, sharded search build 772 s / 18.22 GB (baseline 2,484 s / 18.06 GB). The faithful full HTML rebuild was attempted (6.45M/17.35M files after 96 min) and stopped for campaign time budget; the first campaign's complete faithful full build/verification remains the full faithful evidence, while an optimised faithful 100k build/verification passed.
+- **Incremental (agent 100k):** 1-record edit 0.135 s (prepare 0.032 / Nift 0.016 / search 0.019); 1,000-record edit 2.25 s; add 0.77 s; delete reconciliation 1.08 s. Full-agent first edit cold 3.91 s (revert warm 0.32 s), 1,000 edits cold 12.36 s (revert warm 3.11 s).
+- **Build tuning (100k):** Nift build threads 8/-1 = 12.5–12.6 s vs 66.1 s at 1, 34.0 s at 2, 18.5 s at 4; 16/32/64/256-way partitions = 16.8/16.3/15.8/34.4 s, rejected for full builds.
+- **Snapshot reconciliation (100k genuine fixture):** 76 in-place updates, 13 deletions, 10 additions; deterministic index builds 3.66/3.76 s, streaming SQL diff 0.30 s, incremental apply 2.13 s; public diff 0, sitemaps/search/facets/tracked equality true.
+- **Correctness:** both faithful and agent incremental fixtures pass after the changes (sharded search update, add/delete/restore, escaping, shared invalidation, cache recovery); full agent `verify_support --all` passes; snapshot reconciliation clean-vs-incremental equality passes. Remaining caveats: core Nift global reconciliation/deletion cost, full-agent build >90 min and >8 GiB peak RSS targets missed, full faithful build not re-completed in this round, and cross-shard BM25 ordering is approximate. Full details and raw evidence: `investigation/evidence/opt-*` and the published report.
+
+## First campaign measured results
 
 - Full clean pipeline (single Sydney Linode, 6 shared vCPU / 16 GiB, 1 TiB ext4 volume with 134M inodes):
   - Faithful: prepare 1246.6 s · 3707 MiB; Nift full 9146.6 s · 10,574 MiB RSS; search 2484.6 s · 398 MiB; sitemaps 103.8 s; complete 12,981.7 s.

@@ -36,7 +36,61 @@ def run(cmd: list[str], cwd: Path, env=None, check=True, timeout=600):
     return rec
 
 
+def search_path(proj: Path) -> Path:
+    shard_root = proj / "generated" / "search-shards"
+    if (shard_root / "manifest.json").exists():
+        return shard_root
+    return proj / "generated" / "search.sqlite"
+
+
+def search_conns(path: Path):
+    if path.is_dir():
+        manifest = json.loads((path / "manifest.json").read_text())
+        for sh in manifest["shards"]:
+            yield sqlite3.connect(f"file:{path / 'shards' / sh['file']}?mode=ro", uri=True)
+    else:
+        yield sqlite3.connect(path)
+
+
+def search_fts_count(proj: Path, query: str) -> int:
+    n = 0
+    for conn in search_conns(search_path(proj)):
+        try:
+            n += conn.execute("SELECT count(*) FROM records_fts WHERE records_fts MATCH ?", (query,)).fetchone()[0]
+        except sqlite3.OperationalError:
+            pass
+        conn.close()
+    return n
+
+
+def search_id_count(proj: Path, rec_id: str) -> int:
+    n = 0
+    for conn in search_conns(search_path(proj)):
+        n += conn.execute("SELECT count(*) FROM records WHERE id=?", (rec_id,)).fetchone()[0]
+        conn.close()
+    return n
+
+
 def dump_search(db: Path):
+    if db.is_dir():
+        rows = []
+        facets = {}
+        fts_count = 0
+        manifest = json.loads((db / "manifest.json").read_text())
+        for sh in manifest["shards"]:
+            conn = sqlite3.connect(f"file:{db / 'shards' / sh['file']}?mode=ro", uri=True)
+            if MODE == "faithful":
+                cols = ["id", "url", "unit", "type", "title", "ds", "ot", "sets", "places", "dates", "names", "sci", "topics"]
+            else:
+                cols = ["id", "url", "unit", "type", "title", "sub", "ot", "sets", "places", "topics"]
+            rows.extend(conn.execute("SELECT " + ",".join(cols) + " FROM records ORDER BY id").fetchall())
+            for k, v, c in conn.execute("SELECT kind, value, count FROM facets").fetchall():
+                facets[(k, v)] = facets.get((k, v), 0) + c
+            fts_count += conn.execute("SELECT count(*) FROM records_fts").fetchone()[0]
+            conn.close()
+        rows.sort(key=lambda r: r[0])
+        facet_list = sorted((k, v, c) for (k, v), c in facets.items() if c)
+        return {"rows": rows, "facets": facet_list, "fts_count": fts_count}
     conn = sqlite3.connect(db)
     if MODE == "faithful":
         cols = ["id", "url", "unit", "type", "title", "ds", "ot", "sets", "places", "dates", "names", "sci", "topics"]
@@ -47,8 +101,6 @@ def dump_search(db: Path):
     fts_count = conn.execute("SELECT count(*) FROM records_fts").fetchone()[0]
     conn.close()
     return {"rows": rows, "facets": facets, "fts_count": fts_count}
-
-
 def slugify(s: str) -> str:
     import re
     s = re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")
@@ -172,7 +224,7 @@ def main() -> None:
     empty.write_text("[]")
     run([sys.executable, str(proj / "scripts" / "incremental.py"), "--event", str(empty), "--skip-search", "--skip-sitemaps"], proj, env=env)
     clean_pub = manifest(proj / "public")
-    clean_search = dump_search(proj / "generated" / "search.sqlite")
+    clean_search = dump_search(search_path(proj))
     clean_tracked = sorted(json.loads((proj / ".nift" / "tracked.json").read_text())["tracked"], key=lambda x: x["name"])
     checks = {}
     problems = []
@@ -231,7 +283,7 @@ def main() -> None:
         return cur == clean_tracked
 
     def search_equals_clean():
-        return dump_search(proj / "generated" / "search.sqlite") == clean_search
+        return dump_search(search_path(proj)) == clean_search
 
     # pick a record object with a safe record id
     target = next(r for r in recs if rid_of(r))
@@ -244,9 +296,7 @@ def main() -> None:
     rep = inc([make_event("update", target, marker=marker)], "edit")
     check("edit_targeted", rep.get("decision") == "targeted", json.dumps(rep.get("fallback_reasons")))
     check("edit_marker_present", marker in html_path.read_text(errors="replace"))
-    conn = sqlite3.connect(proj / "generated" / "search.sqlite")
-    hit = conn.execute("SELECT count(*) FROM records_fts WHERE records_fts MATCH ?", ('"FIXTURE" AND "EDIT"',)).fetchone()[0]
-    conn.close()
+    hit = search_fts_count(proj, '"FIXTURE" AND "EDIT"')
     check("edit_search_updated", hit >= 1, f"hits={hit}")
     rep_r = inc([make_event("update", target)], "revert")
     ok, detail = same_public_except()
@@ -286,9 +336,7 @@ def main() -> None:
     # 3 delete existing and restore
     rep = inc([make_event("delete", None, rid=rid, unit=str(target.get("unitCode") or "").upper())], "delete-existing")
     check("delete_existing_output_removed", not html_path.exists())
-    conn = sqlite3.connect(proj / "generated" / "search.sqlite")
-    hit = conn.execute("SELECT count(*) FROM records WHERE id=?", (name,)).fetchone()[0]
-    conn.close()
+    hit = search_id_count(proj, name)
     check("delete_existing_search_removed", hit == 0)
     rep = inc([make_event("add", target)], "restore-existing")
     ok, detail = same_public_except()

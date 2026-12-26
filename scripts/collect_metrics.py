@@ -62,8 +62,8 @@ def main() -> None:
     ap_assets = project / "public" / "assets"
     if ap_assets.exists():
         assets = sum(1 for p in ap_assets.rglob("*") if p.is_file())
-    routes_files = len(list((project / "generated" / "routes" / "units").glob("*.jsonl"))) if (project / "generated" / "routes" / "units").exists() else 0
-    search_source_files = len(list((project / "generated" / "search").glob("*.jsonl"))) if (project / "generated" / "search").exists() else 0
+    routes_files = len(list((project / "generated" / "routes" / "units").glob("*.jsonl*"))) if (project / "generated" / "routes" / "units").exists() else 0
+    search_source_files = len(list((project / "generated" / "search").glob("*.jsonl*"))) if (project / "generated" / "search").exists() else 0
     counts = {
         "contexts": tracked_total,
         "public": tracked_total + sitemaps + assets + (1 if (project / "public" / "robots.txt").exists() else 0),
@@ -79,7 +79,7 @@ def main() -> None:
         "routes": project / "generated" / "routes",
         "public": project / "public",
         "nift_state": project / ".nift",
-        "search_database": project / "generated" / "search.sqlite",
+        "search_database": (project / "generated" / "search-shards") if (project / "generated" / "search-shards" / "manifest.json").exists() else (project / "generated" / "search.sqlite"),
         "tracked_json": project / ".nift" / "tracked.json",
         "stats_json": project / "generated" / "stats.json",
     }

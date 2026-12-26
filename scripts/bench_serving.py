@@ -140,7 +140,7 @@ def main() -> None:
     results = {"mode": MODE, "port": PORT, "duration_s": a.duration, "concurrency": a.concurrency, "workloads": {}, "notes": []}
     try:
         # start search service
-        search_proc = subprocess.Popen([sys.executable, str(project / "scripts" / "search_server.py"), "--db", str(project / "generated" / "search.sqlite"), "--port", str(SEARCH_PORT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        search_proc = subprocess.Popen([sys.executable, str(project / "scripts" / "search_server.py"), "--db", str(project / "generated" / "search-shards"), "--port", str(SEARCH_PORT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if not wait_port(SEARCH_PORT):
             results["notes"].append("search service did not start")
         conf = nginx_config(tmp, project, gzip=True)

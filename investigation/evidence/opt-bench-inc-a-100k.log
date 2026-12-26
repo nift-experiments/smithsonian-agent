@@ -1,0 +1,11 @@
+noop 1: wall=0.386s rss=44.031
+noop 2: wall=0.373s rss=44.055
+noop 3: wall=0.343s rss=43.695
+edit 1: update wall=0.135s stages={'prepare': 0.0318, 'nift_build': 0.0162, 'search_update': 0.0188} markers=1/1; revert wall=0.104s restored=1/1
+edit 100: update wall=0.498s stages={'prepare': 0.28, 'nift_build': 0.1009, 'search_update': 0.0406} markers=100/100; revert wall=0.354s restored=100/100
+edit 1000: update wall=2.248s stages={'prepare': 1.0621, 'nift_build': 0.7449, 'search_update': 0.3265} markers=1000/1000; revert wall=1.699s restored=1000/1000
+add wall=0.767s ok=True; delete wall=1.075s removed=True
+css: static edit 0.0002s marker=True noop=0.337s
+{
+  "out": "/root/bench-inc-a-100k.json"
+}

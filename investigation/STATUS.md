@@ -23,3 +23,13 @@
 - Verification passed for both: exhaustive raw/unique/duplicate scan, tracked registry set equality (17,356,747 record entries; 141,234 pages faithful / 59 pages agent), shard-level context/output counts (0 missing, 0 extra), route inventory equality, search DB counts/facets/sample FTS, sitemap URL set equality, accessibility/semantic sample checks, and clean-vs-incremental fixture equivalence (edit/revert/add/delete/restore/shared partial/template/CSS/malicious escaping/cache recovery/deterministic rebuild).
 - Portability on 100k subset: modified no-op 0.25–0.31 s, hash no-op ~3.4–4.5 s, hybrid no-op ~3.4–4.4 s; relocation, changed mtimes, missing cache, corrupted page-cache (full page-cache recovery rebuild), interrupted builds and incremental preparation recovery all tested; see `investigation/evidence/portability-*.json` and `page-cache-corruption.json`.
 - Complete report: https://lab.nift.dev/sites/smithsonian/ (built after campaign closeout).
+
+## Second optimisation campaign (official release binary)
+
+- Official release binary SHA-256 `38185e851a7f775480e900e30ec528f750cece7f89e18b3ad62635ae338a9795`; Nift core unchanged.
+- Full agent: prepare 1304 s / 3837 MiB; gzip search source 6.69 GB vs 42.52 GB; sharded search build 740 s / 19.00 GB vs 2935 s / 19.34 GB; Nift full build 6525 s / 10962 MiB vs 8171 s / 10974 MiB. Warm title p50 22.4 ms vs 219 ms; broad p50 1507 ms vs 5062 ms; filter p50 79.9 ms vs 474 ms.
+- Full faithful preparation 1235 s / 4176 MiB and sharded search build 772 s / 18.22 GB completed. The second-round faithful full HTML build was stopped after 96 min at 6.45M/17.35M output files for time budget; first-campaign full faithful build/verification remains the full faithful evidence. Optimised faithful 100k build + support verification passed.
+- Incremental agent 100k: 0.135 s single edit, 2.25 s for 1000 edits, 0.77 s add, 1.08 s delete; full agent edit cold 3.91 s / 1000 edits 12.36 s (warm reverts 0.32 s / 3.11 s).
+- Partition sweep 16/32/64/256 on 100k: 16.8/16.3/15.8/34.4 s vs monolithic 12.5 s; rejected for full builds. Build threads 8/-1 best.
+- Snapshot reconciliation 100k genuine fixture (76 updates, 13 deletes, 10 adds): index 3.66/3.76 s, streaming diff 0.30 s, apply 2.13 s, clean-vs-incremental public/search/facets/tracked/sitemap equality all true.
+- Caveats: agent full build missed <90 min and <8 GiB RSS targets; faithful full build not re-completed; sharded BM25 cross-shard ordering approximate; core global reconciliation/deletion scan unchanged. Evidence: `investigation/evidence/opt-*`.

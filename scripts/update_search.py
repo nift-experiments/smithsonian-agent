@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Apply prepared change lines to the compact agent search database."""
+"""Apply prepared change lines to a sharded unit search database."""
 from __future__ import annotations
-import argparse, json, sqlite3, time
-from collections import Counter
+import argparse, json, os, sqlite3, time
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "generated" / "search.sqlite"
+DB_ROOT = ROOT / "generated" / "search-shards"
 CHANGES = ROOT / "generated" / "changes.jsonl"
 SEP = "\x1f"
 FACET_KINDS = ["unit", "type", "ot"]
 INS_COLS = ["id", "url", "unit", "type", "title", "sub", "ot", "sets", "places", "topics"]
+TEXT_CAP = 1000
 
 
 def pack(v) -> str:
@@ -20,7 +21,9 @@ def pack(v) -> str:
         vals = [str(v)]
     else:
         vals = []
-    return (SEP + SEP.join(vals) + SEP) if vals else ""
+    if not vals:
+        return ""
+    return SEP + SEP.join(vals) + SEP
 
 
 def values(row: dict) -> dict:
@@ -30,7 +33,7 @@ def values(row: dict) -> dict:
     sets = row.get("sets") if isinstance(row.get("sets"), list) else []
     places = row.get("places") if isinstance(row.get("places"), list) else []
     topics = row.get("topics") if isinstance(row.get("topics"), list) else []
-    fts_text = (str(row.get("t") or "") + " " + str(row.get("sub") or "") + " " + " ".join(ot) + " " + " ".join(sets) + " " + str(row.get("text") or ""))[:1000]
+    fts_text = (str(row.get("t") or "") + " " + str(row.get("sub") or "") + " " + " ".join(ot) + " " + " ".join(sets) + " " + str(row.get("text") or ""))[:TEXT_CAP]
     return {
         "id": str(row.get("id") or ""), "url": str(row.get("url") or ""), "unit": str(row.get("u") or ""),
         "type": str(row.get("ty") or ""), "title": str(row.get("t") or ""), "sub": str(row.get("sub") or ""),
@@ -40,68 +43,192 @@ def values(row: dict) -> dict:
     }
 
 
-def facet_delta(conn: sqlite3.Connection, v: dict, delta: int) -> None:
-    if not v:
-        return
-    for kind in FACET_KINDS:
-        for value in set(str(x).strip() for x in v["_facets"][kind] if str(x).strip()):
+def unpack_packed(s) -> list:
+    if not s:
+        return []
+    return [x for x in str(s).split(SEP) if x]
+
+
+def stored_values(conn: sqlite3.Connection, ident: str) -> dict:
+    cols = ",".join(INS_COLS)
+    row = conn.execute("SELECT " + cols + " FROM records WHERE id=?", (ident,)).fetchone()
+    if not row:
+        return {}
+    d = dict(zip(INS_COLS, row))
+    if "sub" in INS_COLS:
+        ot = unpack_packed(d.get("ot")); sets = unpack_packed(d.get("sets")); places = unpack_packed(d.get("places")); topics = unpack_packed(d.get("topics"))
+        return {"id": d["id"], "url": d["url"], "u": d["unit"], "ty": d["type"], "t": d["title"], "sub": d["sub"],
+                "ot": ot, "sets": sets, "places": places, "topics": topics, "text": ""}
+    ot = unpack_packed(d.get("ot")); sets = unpack_packed(d.get("sets")); places = unpack_packed(d.get("places")); topics = unpack_packed(d.get("topics"))
+    return {"id": d["id"], "url": d["url"], "u": d["unit"], "ty": d["type"], "t": d["title"], "ds": d.get("ds", ""),
+            "ot": ot, "sets": sets, "places": places, "dates": d.get("dates", ""), "names": d.get("names", ""),
+            "sci": d.get("sci", ""), "topics": topics, "text": ""}
+
+
+def shard_map(root: Path) -> dict[str, Path]:
+    manifest = json.loads((root / "manifest.json").read_text())
+    out = {}
+    for unit, info in manifest.get("units", {}).items():
+        if info.get("shards"):
+            out[unit] = root / "shards" / info["shards"][0]
+    return out
+
+
+def apply_facets(conn: sqlite3.Connection, deltas: dict[str, Counter]) -> None:
+    for kind, counter in deltas.items():
+        for value, delta in counter.items():
+            if not delta:
+                continue
             cur = conn.execute("SELECT count FROM facets WHERE kind=? AND value=?", (kind, value)).fetchone()
-            new = (cur[0] if cur else 0) + delta
-            if new > 0:
-                conn.execute("INSERT INTO facets(kind,value,count) VALUES (?,?,?) ON CONFLICT(kind,value) DO UPDATE SET count=excluded.count", (kind, value, new))
+            newcount = (cur[0] if cur else 0) + delta
+            if newcount > 0:
+                conn.execute("INSERT INTO facets(kind,value,count) VALUES (?,?,?) ON CONFLICT(kind,value) DO UPDATE SET count=excluded.count", (kind, value, newcount))
             else:
                 conn.execute("DELETE FROM facets WHERE kind=? AND value=?", (kind, value))
 
 
-def apply(changes_path: Path, db_path: Path) -> dict:
+def apply_change(conn: sqlite3.Connection, next_rid: list[int], ch: dict, deltas: dict[str, Counter]) -> str:
+    op = ch.get("op")
+    old = values(ch.get("old"))
+    new = values(ch.get("new"))
+    if not old and ch.get("id") and op in ("delete", "update"):
+        old = stored_values(conn, str(ch.get("id")))
+    rid = None
+    if old:
+        for kind in FACET_KINDS:
+            for value in set(str(x).strip() for x in old["_facets"][kind] if str(x).strip()):
+                deltas[kind][value] -= 1
+        row = conn.execute("SELECT rid FROM records WHERE id=?", (old["id"],)).fetchone()
+        if row:
+            rid = row[0]
+            conn.execute("DELETE FROM records_fts WHERE rowid=?", (rid,))
+            if not new:
+                conn.execute("DELETE FROM records WHERE rid=?", (rid,))
+    if new:
+        for kind in FACET_KINDS:
+            for value in set(str(x).strip() for x in new["_facets"][kind] if str(x).strip()):
+                deltas[kind][value] += 1
+        rowvals = [new[k] for k in INS_COLS]
+        existing = conn.execute("SELECT rid FROM records WHERE id=?", (new["id"],)).fetchone()
+        if existing:
+            rid = existing[0]
+            conn.execute("DELETE FROM records_fts WHERE rowid=?", (rid,))
+            conn.execute("UPDATE records SET " + ",".join(f"{k}=?" for k in INS_COLS[1:]) + " WHERE rid=?", (*rowvals[1:], rid))
+        elif rid is not None:
+            conn.execute("INSERT INTO records(rid," + ",".join(INS_COLS) + ") VALUES (" + ",".join("?" * (len(INS_COLS) + 1)) + ")", (rid, *rowvals))
+        else:
+            next_rid[0] += 1
+            rid = next_rid[0]
+            conn.execute("INSERT INTO records(rid," + ",".join(INS_COLS) + ") VALUES (" + ",".join("?" * (len(INS_COLS) + 1)) + ")", (rid, *rowvals))
+        conn.execute("INSERT INTO records_fts(rowid,text) VALUES (?,?)", (rid, new["_fts"]))
+    return op or "unknown"
+
+
+def apply(changes_path: Path, db_path: Path, report_path: Path | None = None) -> dict:
     t0 = time.perf_counter()
     if not changes_path.exists():
         raise SystemExit("changes file missing")
-    conn = sqlite3.connect(db_path, timeout=60)
-    conn.execute("PRAGMA synchronous=NORMAL")
+    root = Path(db_path)
+    smap = shard_map(root)
+    lines = [ln for ln in changes_path.read_bytes().split(b"\n") if ln.strip()]
+    ops_by_shard: dict[str, list[dict]] = defaultdict(list)
+    unknown_units = set()
+    for ln in lines:
+        ch = json.loads(ln.decode("utf-8"))
+        old = ch.get("old") or {}
+        new = ch.get("new") or {}
+        ou = str(old.get("u") or ch.get("unit") or "").upper()
+        nu = str(new.get("u") or ch.get("unit") or "").upper()
+        if old and new and ou == nu:
+            if ou not in smap: unknown_units.add(ou)
+            else: ops_by_shard[ou].append(ch)
+        elif old and new:
+            if ou not in smap: unknown_units.add(ou)
+            else: ops_by_shard[ou].append({"op": ch.get("op"), "old": old})
+            if nu not in smap: unknown_units.add(nu)
+            else: ops_by_shard[nu].append({"op": ch.get("op"), "new": new})
+        elif old:
+            if ou not in smap: unknown_units.add(ou)
+            else: ops_by_shard[ou].append(ch)
+        elif new:
+            if nu not in smap: unknown_units.add(nu)
+            else: ops_by_shard[nu].append(ch)
+        elif ch.get("id") and ch.get("unit"):
+            if nu not in smap: unknown_units.add(nu)
+            else: ops_by_shard[nu].append(ch)
+    if unknown_units:
+        raise SystemExit(f"unknown search units in changes: {sorted(unknown_units)[:10]}")
     applied = Counter()
-    with conn:
-        for line in changes_path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            ch = json.loads(line)
-            op = ch.get("op")
-            old = values(ch.get("old"))
-            new = values(ch.get("new"))
-            rid = None
-            if old:
-                facet_delta(conn, old, -1)
-                row = conn.execute("SELECT rid FROM records WHERE id=?", (old["id"],)).fetchone()
-                if row:
-                    rid = row[0]
-                    conn.execute("DELETE FROM records_fts WHERE rowid=?", (rid,))
-                    if not new:
-                        conn.execute("DELETE FROM records WHERE rid=?", (rid,))
-            if new:
-                facet_delta(conn, new, +1)
-                rowvals = [new[k] for k in INS_COLS]
-                existing = conn.execute("SELECT rid FROM records WHERE id=?", (new["id"],)).fetchone()
-                if existing:
-                    rid = existing[0]
-                    conn.execute("DELETE FROM records_fts WHERE rowid=?", (rid,))
-                    conn.execute("UPDATE records SET " + ",".join(f"{k}=?" for k in INS_COLS[1:]) + " WHERE rid=?", (*rowvals[1:], rid))
-                elif rid is not None:
-                    conn.execute("INSERT INTO records(rid," + ",".join(INS_COLS) + ") VALUES (" + ",".join("?" * (len(INS_COLS) + 1)) + ")", (rid, *rowvals))
-                else:
-                    rid = conn.execute("SELECT COALESCE(MAX(rid),0)+1 FROM records").fetchone()[0]
-                    conn.execute("INSERT INTO records(rid," + ",".join(INS_COLS) + ") VALUES (" + ",".join("?" * (len(INS_COLS) + 1)) + ")", (rid, *rowvals))
-                conn.execute("INSERT INTO records_fts(rowid,text) VALUES (?,?)", (rid, new["_fts"]))
-            applied[op or "unknown"] += 1
-    conn.close()
-    result = {"ok": True, "changes": dict(applied), "seconds": round(time.perf_counter() - t0, 3), "database": str(db_path), "applied_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    (ROOT / "generated" / "search-incremental-report.json").write_text(json.dumps(result, indent=2) + "\n")
+    global_deltas: dict[str, Counter] = {kind: Counter() for kind in FACET_KINDS}
+    shard_times = {}
+    shard_counts = {}
+    touched = 0
+    for unit, ops in sorted(ops_by_shard.items()):
+        st = time.perf_counter()
+        conn = sqlite3.connect(smap[unit], timeout=60)
+        conn.execute("PRAGMA synchronous=NORMAL")
+        conn.execute("PRAGMA cache_size=-32000")
+        local_deltas: dict[str, Counter] = {kind: Counter() for kind in FACET_KINDS}
+        next_rid = [conn.execute("SELECT COALESCE(MAX(rid),0) FROM records").fetchone()[0]]
+        with conn:
+            for ch in ops:
+                applied[apply_change(conn, next_rid, ch, local_deltas)] += 1
+            apply_facets(conn, local_deltas)
+            shard_counts[unit] = conn.execute("SELECT count(*) FROM records").fetchone()[0]
+        conn.close()
+        touched += 1
+        shard_times[unit] = round(time.perf_counter() - st, 4)
+        for kind in FACET_KINDS:
+            for value, delta in local_deltas[kind].items():
+                if delta:
+                    global_deltas[kind][value] += delta
+    # update central facets table
+    fconn = sqlite3.connect(root / "facets.sqlite", timeout=60)
+    fconn.execute("PRAGMA synchronous=NORMAL")
+    with fconn:
+        fconn.execute("CREATE TABLE IF NOT EXISTS facets(kind TEXT NOT NULL, value TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(kind,value)) WITHOUT ROWID")
+        apply_facets(fconn, global_deltas)
+    fconn.close()
+    manifest_path = root / "manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text())
+        total_records = 0
+        total_bytes = 0
+        for sh in manifest.get("shards", []):
+            unit = sh.get("unit")
+            if unit in shard_counts:
+                sh["records"] = shard_counts[unit]
+            sp = root / "shards" / sh["file"]
+            if sp.exists():
+                sh["bytes"] = sp.stat().st_size
+            total_records += int(sh.get("records", 0))
+            total_bytes += int(sh.get("bytes", 0))
+        manifest["records"] = total_records
+        fpath = root / "facets.sqlite"
+        if fpath.exists():
+            total_bytes += fpath.stat().st_size
+        manifest["bytes"] = total_bytes
+        manifest["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        tmpm = manifest_path.with_suffix(".json.tmp")
+        tmpm.write_text(json.dumps(manifest, indent=2) + "\n")
+        os.replace(tmpm, manifest_path)
+    except Exception:
+        pass
+    result = {"ok": True, "changes": dict(applied), "seconds": round(time.perf_counter() - t0, 3),
+              "database": str(root), "architecture": "sharded", "shards_touched": touched,
+              "shard_seconds_max": max(shard_times.values()) if shard_times else 0,
+              "shard_seconds": shard_times,
+              "applied_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    rp = report_path or (ROOT / "generated" / "search-incremental-report.json")
+    rp.parent.mkdir(parents=True, exist_ok=True)
+    rp.write_text(json.dumps(result, indent=2) + "\n")
     return result
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--changes", type=Path, default=CHANGES)
-    ap.add_argument("--db", type=Path, default=DB)
+    ap.add_argument("--db", type=Path, default=DB_ROOT)
     a = ap.parse_args()
     print(json.dumps(apply(a.changes, a.db), indent=2))
 
