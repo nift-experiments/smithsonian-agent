@@ -79,6 +79,8 @@ def timed_search(mod, params):
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--server',type=Path,required=True); ap.add_argument('--project',type=Path,required=True); ap.add_argument('--db',type=Path,required=True); ap.add_argument('--out',type=Path,required=True); ap.add_argument('--rounds',type=int,default=1); a=ap.parse_args()
     mod=load_mod(a.server,a.db); qs=build_queries(a.project)
+    if mod._shards and not hasattr(mod._shards[0], 'lock'):
+        raise SystemExit('profile_search_stages.py targets the archived lock/conn baseline server; use search_server_baseline.py for stage decomposition')
     out={'server':str(a.server),'queries':[]}
     for q in qs:
         recs=[timed_search(mod,q['params']) for _ in range(a.rounds)]
