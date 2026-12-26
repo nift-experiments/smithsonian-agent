@@ -37,6 +37,7 @@ _facet_cache_lock = threading.Lock()
 _central_facet_cache = {}
 _shard_facet_cache = {}
 _available_facet_kinds = set()
+_meta_version = None
 NO_CACHE = os.environ.get("SEARCH_NO_CACHE") == "1"
 POOL_WORKERS = int(os.environ.get("SEARCH_POOL_WORKERS", "32"))
 QUEUE_SIZE = int(os.environ.get("SEARCH_QUEUE_SIZE", "128"))
@@ -177,38 +178,62 @@ def facet_rows(version) -> dict:
         return out
 
 
-def _central_facet_count(kind: str, value: str) -> int:
+def _ensure_meta_version(version: tuple) -> None:
+    global _meta_version
+    with _facet_cache_lock:
+        if _meta_version == version:
+            return
+        _central_facet_cache.clear()
+        _shard_facet_cache.clear()
+        try:
+            manifest = json.loads((_root / "manifest.json").read_text())
+            counts = {str(x.get("unit")): int(x.get("records", 0)) for x in manifest.get("shards", [])}
+            for sh in _shards:
+                if sh.unit in counts:
+                    sh.records = counts[sh.unit]
+        except Exception:
+            pass
+        _meta_version = version
+
+
+def _central_facet_count(kind: str, value: str):
     key = (kind, value)
     with _facet_cache_lock:
         if key in _central_facet_cache:
             return _central_facet_cache[key]
-    val = 0
     try:
         conn = sqlite3.connect(f"file:{_root / 'facets.sqlite'}?mode=ro", uri=True, timeout=20)
         row = conn.execute("SELECT count FROM facets WHERE kind=? AND value=?", (kind, value)).fetchone()
         val = int(row[0]) if row else 0
         conn.close()
     except Exception:
-        val = 0
+        return None
     with _facet_cache_lock:
+        if len(_central_facet_cache) > 2048:
+            _central_facet_cache.clear()
         _central_facet_cache[key] = val
     return val
 
 
-def _shard_facet_count(sh: "Shard", kind: str, value: str) -> int:
+def _shard_facet_count(sh: "Shard", kind: str, value: str):
     if kind == "unit" and value == sh.unit:
         return sh.records
     key = (sh.idx, kind, value)
     with _facet_cache_lock:
         if key in _shard_facet_cache:
             return _shard_facet_cache[key]
-    conn = sh.acquire()
     try:
-        row = conn.execute("SELECT count FROM facets WHERE kind=? AND value=?", (kind, value)).fetchone()
-        val = int(row[0]) if row else 0
-    finally:
-        sh.release(conn)
+        conn = sh.acquire()
+        try:
+            row = conn.execute("SELECT count FROM facets WHERE kind=? AND value=?", (kind, value)).fetchone()
+            val = int(row[0]) if row else 0
+        finally:
+            sh.release(conn)
+    except Exception:
+        return None
     with _facet_cache_lock:
+        if len(_shard_facet_cache) > 8192:
+            _shard_facet_cache.clear()
         _shard_facet_cache[key] = val
     return val
 
@@ -219,6 +244,9 @@ def _plan_shard(sh: "Shard", active: list[dict]):
     for f in active:
         if f["facet"] in _available_facet_kinds:
             cnt = _shard_facet_count(sh, f["facet"], f["value"])
+            if cnt is None:
+                remaining.append(f["sql"]); args.append(f["arg"])
+                continue
             if cnt <= 0:
                 return None
             if cnt >= sh.records:
@@ -302,6 +330,7 @@ def search(params: dict[str, str]) -> tuple[int, dict]:
     for f in active_filters:
         base_params[f["name"]] = f["value"]
     version = db_version()
+    _ensure_meta_version(version)
     cache_key = (tuple(sorted(base_params.items())), page, per_page, version)
     cached = None if NO_CACHE else cache_get(cache_key, version)
     if cached is not None:
@@ -311,7 +340,7 @@ def search(params: dict[str, str]) -> tuple[int, dict]:
     single_facet_total = None
     if not fts and len(active_filters) == 1 and active_filters[0]["facet"] in _available_facet_kinds:
         single_facet_total = _central_facet_count(active_filters[0]["facet"], active_filters[0]["value"])
-        if single_facet_total <= 0:
+        if single_facet_total is not None and single_facet_total <= 0:
             base_shards = []
     jobs = []
     total = 0

@@ -72,6 +72,7 @@ def verify_search() -> dict:
         info["database_bytes"] = manifest.get("bytes", 0)
         n = 0
         fts_count = 0
+        shard_facet_sums = {}
         ids = set()
         dup_ids = 0
         cols = []
@@ -90,6 +91,8 @@ def verify_search() -> dict:
                     ids.add(rid)
             n += len(rows)
             fts_count += conn.execute("SELECT count(*) FROM records_fts").fetchone()[0]
+            for fk, fs in conn.execute("SELECT kind, sum(count) FROM facets GROUP BY kind").fetchall():
+                shard_facet_sums[fk] = shard_facet_sums.get(fk, 0) + int(fs or 0)
             if not cols:
                 cols = [r[1] for r in conn.execute("PRAGMA table_info(records)").fetchall()]
             unit_shard[sh["unit"]] = p
@@ -109,6 +112,13 @@ def verify_search() -> dict:
         facets = {k: v for k, v in fconn.execute("SELECT kind, sum(count) FROM facets GROUP BY kind").fetchall()}
         fconn.close()
         info["facet_sums"] = facets
+        info["shard_facet_sums"] = shard_facet_sums
+        for fk, fv in facets.items():
+            if shard_facet_sums.get(fk, 0) != fv:
+                problems.append(f"central facet {fk} sum {fv} != per-shard sum {shard_facet_sums.get(fk, 0)}")
+        for fk in ("unit", "type"):
+            if shard_facet_sums.get(fk, 0) != n:
+                problems.append(f"shard facet {fk} sum {shard_facet_sums.get(fk, 0)} != records {n}")
         if facets.get("unit") != n:
             problems.append(f"unit facet sum {facets.get('unit')} != records {n}")
         if facets.get("type") != n:
@@ -169,6 +179,13 @@ def verify_search() -> dict:
             problems.append(f"{dup_ids} duplicate search ids")
         facets = {k: v for k, v in conn.execute("SELECT kind, sum(count) FROM facets GROUP BY kind").fetchall()}
         info["facet_sums"] = facets
+        info["shard_facet_sums"] = shard_facet_sums
+        for fk, fv in facets.items():
+            if shard_facet_sums.get(fk, 0) != fv:
+                problems.append(f"central facet {fk} sum {fv} != per-shard sum {shard_facet_sums.get(fk, 0)}")
+        for fk in ("unit", "type"):
+            if shard_facet_sums.get(fk, 0) != n:
+                problems.append(f"shard facet {fk} sum {shard_facet_sums.get(fk, 0)} != records {n}")
         if facets.get("unit") != n:
             problems.append(f"unit facet sum {facets.get('unit')} != records {n}")
         if facets.get("type") != n:

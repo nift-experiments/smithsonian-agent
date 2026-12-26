@@ -1,0 +1,10 @@
+{
+  "stale_shard_facet_local": {
+    "ok": false,
+    "rc": 1,
+    "problems": [
+      "central facet unit sum 2 != per-shard sum 1",
+      "shard facet unit sum 1 != records 2"
+    ]
+  }
+}
