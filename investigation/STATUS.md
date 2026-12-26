@@ -2,7 +2,7 @@
 
 - Snapshot acquired and pinned: 17,361,470 raw records; 17,356,747 unique identifiers published; 52 units; 48,790,489,839 bytes raw JSONL; aggregate SHA-256 `73b3843c6ca1dfcfa9ef1b89217406e1caaf3f4718268b19c77230218bf93689`.
 - Deterministic duplicate policy skipped 4,723 duplicate identifier occurrences; both implementations publish 17,356,747 record pages. All raw records record CC0 metadata access; media binaries are excluded.
-- Official Nift v4.21.0 used throughout (SHA-256 `8bec42717de322d4ef30ff1021558810574bb92b19ea5045cf2f26d0a768b6e2`).
+- First campaign used locally built Nift v4.21.0 (SHA-256 `8bec4271…6b9e2`); second optimisation campaign used official released v4.21.0 (SHA-256 `38185e851a7f775480e900e30ec528f750cece7f89e18b3ad62635ae338a9795`).
 
 ## Full clean pipeline (single clean Sydney Linode per implementation)
 

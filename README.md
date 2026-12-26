@@ -32,7 +32,7 @@ native Go preparation engine (scripts/prepare_go)
         └─ build_sitemaps.py → deterministic per-unit sitemap shards
 ```
 
-- Faithful routes: `/r/<shard>/<record_ID>` for records; `/institutions`, `/institutions/<unit>`, `/collections/<unit>/<slug>-<hash>`, `/search`, `/about`, `/rights`, `/developers`. Home is tracked as `/` so `nift build /` is a genuine root target.
+- Agent routes: `/r/<shard>/<record_ID>` for records; `/u`, `/u/<unit>`, `/search`, `/about`, `/rights`, `/developers`; no collection pages. Home is tracked as `/` so `nift build /` is a genuine root target. Home is tracked as `/` so `nift build /` is a genuine root target.
 - Search is isolated behind `/api/search`; static record pages remain directly browsable without JavaScript.
 
 ## Reproduce
