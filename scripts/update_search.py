@@ -108,8 +108,10 @@ def apply_change(conn: sqlite3.Connection, next_rid: list[int], ch: dict, deltas
         if row:
             rid = row[0]
             conn.execute("DELETE FROM records_fts WHERE rowid=?", (rid,))
-            if not new:
+            if not new or new.get("id") != old.get("id"):
                 conn.execute("DELETE FROM records WHERE rid=?", (rid,))
+                if new:
+                    rid = None
     if new:
         for kind in FACET_KINDS:
             for value in set(str(x).strip() for x in new["_facets"][kind] if str(x).strip()):

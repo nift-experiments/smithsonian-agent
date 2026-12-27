@@ -193,8 +193,8 @@ def _ensure_meta_version(version: tuple) -> None:
         _meta_version = version
 
 
-def _central_facet_count(kind: str, value: str):
-    key = (kind, value)
+def _central_facet_count(kind: str, value: str, version: tuple):
+    key = (version, kind, value)
     with _facet_cache_lock:
         if key in _central_facet_cache:
             return _central_facet_cache[key]
@@ -212,10 +212,10 @@ def _central_facet_count(kind: str, value: str):
     return val
 
 
-def _shard_facet_count(sh: "Shard", kind: str, value: str):
+def _shard_facet_count(sh: "Shard", kind: str, value: str, version: tuple):
     if kind == "unit" and value == sh.unit:
         return sh.records
-    key = (sh.idx, kind, value)
+    key = (version, sh.idx, kind, value)
     with _facet_cache_lock:
         if key in _shard_facet_cache:
             return _shard_facet_cache[key]
@@ -235,12 +235,12 @@ def _shard_facet_count(sh: "Shard", kind: str, value: str):
     return val
 
 
-def _plan_shard(sh: "Shard", active: list[dict]):
+def _plan_shard(sh: "Shard", active: list[dict], version: tuple):
     remaining = []
     args = []
     for f in active:
         if f["facet"] in _available_facet_kinds:
-            cnt = _shard_facet_count(sh, f["facet"], f["value"])
+            cnt = _shard_facet_count(sh, f["facet"], f["value"], version)
             if cnt is None:
                 remaining.append(f["sql"]); args.append(f["arg"])
                 continue
@@ -336,13 +336,13 @@ def search(params: dict[str, str]) -> tuple[int, dict]:
     limit = offset + per_page
     single_facet_total = None
     if not fts and len(active_filters) == 1 and active_filters[0]["facet"] in _available_facet_kinds:
-        single_facet_total = _central_facet_count(active_filters[0]["facet"], active_filters[0]["value"])
+        single_facet_total = _central_facet_count(active_filters[0]["facet"], active_filters[0]["value"], version)
         if single_facet_total is not None and single_facet_total <= 0:
             base_shards = []
     jobs = []
     total = 0
     for sh in base_shards:
-        plan = _plan_shard(sh, active_filters) if active_filters else ("", [])
+        plan = _plan_shard(sh, active_filters, version) if active_filters else ("", [])
         if plan is None:
             continue
         swhere, sargs = plan
@@ -350,7 +350,6 @@ def search(params: dict[str, str]) -> tuple[int, dict]:
             need_count, known = False, None
         elif not fts and not swhere:
             need_count, known = False, sh.records
-            total += known
         else:
             need_count, known = True, None
         jobs.append((sh, swhere, sargs, need_count, known))

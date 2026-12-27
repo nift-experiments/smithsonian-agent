@@ -22,14 +22,14 @@ Agent full publication missed the 90-minute objective by 7.4 min; faithful compl
 
 ## Renderer and incremental-mode selection
 
-- Full builds used `NIFT_VM_TEMPLATES=fallback`. Agent admission was 100% on 50k/100k subsets; faithful admission was 99.96% (47/51 legacy fallback pages: `template-for-header-unadmitted`). `require` is suitable for agent template certification; keep `fallback` for faithful production until the header template is normalised.
+- Full builds used `NIFT_VM_TEMPLATES=fallback`. Agent admission was 100% on 50k/100k subsets; faithful admission was 58,865/58,912 (99.92%, 47 fallbacks) on 50k and 114,292/114,343 (99.96%, 51 fallbacks) on 100k, all `template-for-header-unadmitted`. `require` is suitable for agent template certification; keep `fallback` for faithful production until the header template is normalised.
 - VM delivered 1.7–2.0× on 50k/100k subsets (agent 7.08→3.87 s / 13.93→8.03 s; faithful 10.80→5.36 s / 23.50→13.97 s) but full gain was only ~10% because I/O/metadata dominates at 17M.
 - Controlled 50k matrix: all eight legacy/VM × modified/hash/hybrid/hybrid-exp combinations produced byte-identical output; genuine no-ops rebuilt 0; template mtime-only changes rebuilt all pages under modified and hybrid, 0 under hash and hybrid-exp (hash reconciliation). Recommend `modified` for normal human editing, `hybrid-exp` for cross-machine/local conservative reconciliation where available, and `hash` when mtime portability is required; keep `modified` as default until more production evidence.
 - Collection labels in templates now replace newlines with spaces so legacy and VM HTML are byte-identical; Go preparation normalises collection whitespace for search links.
 
 ## Incremental workflows
 
-100k projects (v4.22 tracking batch): 1/10/100/1000-record edits 0.12/0.10/0.28/1.78 s agent and 0.12/0.12/0.34/2.20 s faithful; add/delete complete pipelines 0.45/0.36 s agent and 1.0/1.0 s faithful with cleanup verified. Full-corpus add/delete is **not certified**: after a full-project add/delete test mutated the tracking registry, a targeted base-page build ran >10 min and was aborted; 100k verification passed. Treat full addition/deletion as a core metadata-validation investigation for the next milestone.
+100k projects (v4.22 tracking batch): 1/10/100/1000-record edits 0.12/0.10/0.28/1.78 s agent and 0.12/0.12/0.34/2.20 s faithful. Agent add/delete were targeted at 0.45/0.36 s with tracking_registry stage; faithful add was targeted at 1.0 s and delete fell back to full incremental at 1.04 s. Basic page creation/removal was asserted; faithful search/sitemap/tracked cleanup was not independently asserted. Full-corpus add/delete is **not certified**: after a full-project add/delete test mutated the tracking registry, a targeted base-page build ran >10 min and was aborted; 100k verification passed. Treat full addition/deletion as a core metadata-validation investigation for the next milestone.
 
 ## Search
 
