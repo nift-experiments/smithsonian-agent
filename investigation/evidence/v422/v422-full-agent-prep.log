@@ -1,0 +1,14 @@
+extracted 2000/13568 files
+extracted 4000/13568 files
+extracted 6000/13568 files
+extracted 8000/13568 files
+extracted 10000/13568 files
+extracted 12000/13568 files
+{
+  "files": 13568,
+  "occurrences": 17361470,
+  "duplicate_ids": 4723,
+  "skip_entries": 4723,
+  "seconds": 188.492,
+  "raw": "/data/raw/metadata/edan"
+}

@@ -1,0 +1,12 @@
+{
+  "base": "https://smithsonian-agent.lab.nift.dev",
+  "mode": "full",
+  "units": [],
+  "pages": false,
+  "urls_written": 17356806,
+  "total_urls": 17356806,
+  "sitemap_files": 383,
+  "index_bytes": 37749,
+  "total_bytes": 125103282,
+  "seconds": 85.354
+}

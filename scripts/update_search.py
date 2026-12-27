@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply prepared change lines to a sharded unit search database."""
 from __future__ import annotations
-import argparse, json, os, sqlite3, time
+import argparse, json, os, sqlite3, time, zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -65,13 +65,19 @@ def stored_values(conn: sqlite3.Connection, ident: str) -> dict:
             "sci": d.get("sci", ""), "topics": topics, "text": ""}
 
 
-def shard_map(root: Path) -> dict[str, Path]:
+def shard_map(root: Path) -> dict[str, list[Path]]:
     manifest = json.loads((root / "manifest.json").read_text())
     out = {}
     for unit, info in manifest.get("units", {}).items():
         if info.get("shards"):
-            out[unit] = root / "shards" / info["shards"][0]
+            out[unit] = [root / "shards" / f for f in info["shards"]]
     return out
+
+
+def shard_for(paths: list[Path], ident: str) -> Path:
+    if len(paths) == 1:
+        return paths[0]
+    return paths[(zlib.crc32(str(ident).encode("utf-8")) & 0xffffffff) % len(paths)]
 
 
 def apply_facets(conn: sqlite3.Connection, deltas: dict[str, Counter]) -> None:
@@ -131,7 +137,7 @@ def apply(changes_path: Path, db_path: Path, report_path: Path | None = None) ->
     root = Path(db_path)
     smap = shard_map(root)
     lines = [ln for ln in changes_path.read_bytes().split(b"\n") if ln.strip()]
-    ops_by_shard: dict[str, list[dict]] = defaultdict(list)
+    ops_by_shard: dict[Path, list[dict]] = defaultdict(list)
     unknown_units = set()
     for ln in lines:
         ch = json.loads(ln.decode("utf-8"))
@@ -139,23 +145,26 @@ def apply(changes_path: Path, db_path: Path, report_path: Path | None = None) ->
         new = ch.get("new") or {}
         ou = str(old.get("u") or ch.get("unit") or "").upper()
         nu = str(new.get("u") or ch.get("unit") or "").upper()
-        if old and new and ou == nu:
-            if ou not in smap: unknown_units.add(ou)
-            else: ops_by_shard[ou].append(ch)
-        elif old and new:
-            if ou not in smap: unknown_units.add(ou)
-            else: ops_by_shard[ou].append({"op": ch.get("op"), "old": old})
-            if nu not in smap: unknown_units.add(nu)
-            else: ops_by_shard[nu].append({"op": ch.get("op"), "new": new})
-        elif old:
-            if ou not in smap: unknown_units.add(ou)
-            else: ops_by_shard[ou].append(ch)
-        elif new:
-            if nu not in smap: unknown_units.add(nu)
-            else: ops_by_shard[nu].append(ch)
-        elif ch.get("id") and ch.get("unit"):
-            if nu not in smap: unknown_units.add(nu)
-            else: ops_by_shard[nu].append(ch)
+        oid = str(old.get("id") or ch.get("id") or "")
+        nid = str(new.get("id") or ch.get("id") or "")
+        if old and ou not in smap: unknown_units.add(ou)
+        if new and nu not in smap: unknown_units.add(nu)
+        if not old and not new and ch.get("unit") and nu not in smap: unknown_units.add(nu)
+        if old and ou in smap:
+            opath = shard_for(smap[ou], oid)
+            if new and nu in smap:
+                npath = shard_for(smap[nu], nid)
+                if opath == npath:
+                    ops_by_shard[opath].append(ch)
+                else:
+                    ops_by_shard[opath].append({"op": ch.get("op"), "old": old})
+                    ops_by_shard[npath].append({"op": ch.get("op"), "new": new})
+            else:
+                ops_by_shard[opath].append(ch)
+        elif new and nu in smap:
+            ops_by_shard[shard_for(smap[nu], nid)].append(ch)
+        elif ch.get("unit") and nu in smap:
+            ops_by_shard[shard_for(smap[nu], nid)].append(ch)
     if unknown_units:
         raise SystemExit(f"unknown search units in changes: {sorted(unknown_units)[:10]}")
     applied = Counter()
@@ -163,26 +172,26 @@ def apply(changes_path: Path, db_path: Path, report_path: Path | None = None) ->
     shard_times = {}
     shard_counts = {}
     touched = 0
-    for unit, ops in sorted(ops_by_shard.items()):
+    for path in sorted(ops_by_shard, key=lambda p: str(p)):
+        rel = str(path.relative_to(root / "shards"))
         st = time.perf_counter()
-        conn = sqlite3.connect(smap[unit], timeout=60)
+        conn = sqlite3.connect(path, timeout=60)
         conn.execute("PRAGMA synchronous=NORMAL")
         conn.execute("PRAGMA cache_size=-32000")
         local_deltas: dict[str, Counter] = {kind: Counter() for kind in FACET_KINDS}
         next_rid = [conn.execute("SELECT COALESCE(MAX(rid),0) FROM records").fetchone()[0]]
         with conn:
-            for ch in ops:
+            for ch in ops_by_shard[path]:
                 applied[apply_change(conn, next_rid, ch, local_deltas)] += 1
             apply_facets(conn, local_deltas)
-            shard_counts[unit] = conn.execute("SELECT count(*) FROM records").fetchone()[0]
+            shard_counts[rel] = conn.execute("SELECT count(*) FROM records").fetchone()[0]
         conn.close()
         touched += 1
-        shard_times[unit] = round(time.perf_counter() - st, 4)
+        shard_times[rel] = round(time.perf_counter() - st, 4)
         for kind in FACET_KINDS:
             for value, delta in local_deltas[kind].items():
                 if delta:
                     global_deltas[kind][value] += delta
-    # update central facets table
     fconn = sqlite3.connect(root / "facets.sqlite", timeout=60)
     fconn.execute("PRAGMA synchronous=NORMAL")
     with fconn:
@@ -196,9 +205,8 @@ def apply(changes_path: Path, db_path: Path, report_path: Path | None = None) ->
         total_records = 0
         total_bytes = 0
         for sh in manifest.get("shards", []):
-            unit = sh.get("unit")
-            if unit in shard_counts:
-                sh["records"] = shard_counts[unit]
+            if sh.get("file") in shard_counts:
+                sh["records"] = shard_counts[sh["file"]]
             sp = root / "shards" / sh["file"]
             if sp.exists():
                 sh["bytes"] = sp.stat().st_size
@@ -224,8 +232,6 @@ def apply(changes_path: Path, db_path: Path, report_path: Path | None = None) ->
     rp.parent.mkdir(parents=True, exist_ok=True)
     rp.write_text(json.dumps(result, indent=2) + "\n")
     return result
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--changes", type=Path, default=CHANGES)

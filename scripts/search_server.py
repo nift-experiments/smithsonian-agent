@@ -82,12 +82,11 @@ def load_index(root: Path) -> None:
     _unit_shards = {}
     for idx, sh in enumerate(_manifest["shards"]):
         s = Shard(idx, sh["unit"], root / "shards" / sh["file"])
+        s.records = int(sh.get("records", 0))
         _shards.append(s)
         _unit_shards.setdefault(sh["unit"], []).append(s)
     _pool = ThreadPoolExecutor(max_workers=max(1, min(POOL_WORKERS, max(1, len(_shards)))), thread_name_prefix="shard")
     _facets_cache = (None, None)
-    for sh in _shards:
-        sh.records = int(next((x.get("records", 0) for x in _manifest["shards"] if x.get("unit") == sh.unit), 0))
     global _available_facet_kinds
     kinds = set()
     try:
@@ -187,10 +186,8 @@ def _ensure_meta_version(version: tuple) -> None:
         _shard_facet_cache.clear()
         try:
             manifest = json.loads((_root / "manifest.json").read_text())
-            counts = {str(x.get("unit")): int(x.get("records", 0)) for x in manifest.get("shards", [])}
-            for sh in _shards:
-                if sh.unit in counts:
-                    sh.records = counts[sh.unit]
+            for sh, entry in zip(_shards, manifest.get("shards", [])):
+                sh.records = int(entry.get("records", sh.records))
         except Exception:
             pass
         _meta_version = version

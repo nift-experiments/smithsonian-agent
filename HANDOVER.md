@@ -326,3 +326,7 @@ Prefer documented Nift behaviour and the existing project structure over guessin
 - Verification PASS for both: exhaustive raw identifiers/tracked/route inventory; per-shard context/output count checks (0 missing, 0 extra); deterministic stratified content/HTML sample; search DB counts/facets/sample FTS; sitemap URL set equality; accessibility/semantic checks; incremental fixture edit/revert/add/delete/shared partial/template/CSS/escaping/cache recovery/determinism.
 - Search DB: faithful 18.1 GB (16.8 GiB), agent 19.3 GB (18.0 GiB). Evidence: `investigation/evidence/`. Report: https://lab.nift.dev/sites/smithsonian/.
 - Do not commit raw snapshots, generated contexts, HTML output, search databases or `.nift` caches. Known divergences: `investigation/KNOWN-DIVERGENCES.md`. Status: `investigation/STATUS.md`.
+
+## v4.22 optimisation round
+
+Official v4.22.0 full rebuild completed for both migrations (VM fallback): agent 97 min build / 142 min complete pipeline; faithful 91 min build / 127 min complete pipeline; genuine full settled no-ops verified 0 rebuilt (median 149 s agent / 227 s faithful). All 50k renderer/mode matrix outputs matched; 100k edits/add/delete clean. See `docs/V422-ROUND.md`, `investigation/evidence/v422/` and the updated report. Full-corpus add/delete remains uncertified after a >10 min targeted post-mutation build; do not initiate full builds casually.

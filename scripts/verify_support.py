@@ -68,6 +68,10 @@ def verify_search() -> dict:
         manifest = load_json(shard_root / "manifest.json", {})
         shards = manifest.get("shards", [])
         info["shards"] = len(shards)
+        for unit, ui in (manifest.get("units") or {}).items():
+            for fn in ui.get("shards", []):
+                if not (shard_root / "shards" / fn).exists():
+                    problems.append(f"manifest unit {unit} missing sub-shard {fn}")
         info["shard_records_max"] = max((s.get("records", 0) for s in shards), default=0)
         info["database_bytes"] = manifest.get("bytes", 0)
         n = 0
@@ -95,7 +99,7 @@ def verify_search() -> dict:
                 shard_facet_sums[fk] = shard_facet_sums.get(fk, 0) + int(fs or 0)
             if not cols:
                 cols = [r[1] for r in conn.execute("PRAGMA table_info(records)").fetchall()]
-            unit_shard[sh["unit"]] = p
+            unit_shard.setdefault(sh["unit"], []).append(p)
             conn.close()
         info["records"] = n
         info["fts_count"] = fts_count
@@ -146,13 +150,20 @@ def verify_search() -> dict:
                 continue
             fts = " AND ".join(f'"{t.replace(chr(34), chr(34)*2)}"*' for t in tokens)
             unit = str(ctx.get("u") or "")
-            cand = unit_shard.get(unit)
-            conn = sqlite3.connect(f"file:{cand}?mode=ro", uri=True) if cand and cand.exists() else None
-            if conn:
+            cands = unit_shard.get(unit, [])
+            found = False
+            for cand in cands:
+                if not cand.exists():
+                    continue
+                conn = sqlite3.connect(f"file:{cand}?mode=ro", uri=True)
                 row = fts_match(conn, fts)
                 conn.close()
-                tested += 1
                 if row:
+                    found = True
+                    break
+            if cands:
+                tested += 1
+                if found:
                     hits += 1
         info["sample_fts_queries"] = tested
         info["sample_fts_hits"] = hits

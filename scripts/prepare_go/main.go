@@ -568,6 +568,10 @@ func buildRec(r map[string]any, unitOverride string, mode string, unitNames map[
 		return uniq(out)
 	}
 	sets := collect(ftValues["setName"], ftValues["collection"], toStrings(mget(is, "setName")))
+	wsRep := strings.NewReplacer("\r", " ", "\n", " ", "\t", " ")
+	for i := range sets {
+		sets[i] = wsRep.Replace(sets[i])
+	}
 	objectTypes := collect(ftValues["objectType"], toStrings(mget(is, "object_type")))
 	places := collect(ftValues["place"], toStrings(mget(is, "place")))
 	dates := collect(ftValues["date"], toStrings(mget(is, "date")))

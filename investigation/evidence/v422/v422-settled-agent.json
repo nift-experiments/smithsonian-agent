@@ -1,0 +1,196 @@
+{
+  "project": "/data/projects/v422-agent",
+  "nift": "/root/bin/nift-4.22.0",
+  "conditions": {
+    "uptime_1": "18345.03",
+    "loadavg_before": "0.15 1.14 2.72 1/177 11730",
+    "loadavg_after": "5.23 5.46 4.78 1/171 12222"
+  },
+  "target": "r/0d/AAA.dickelea_ref65",
+  "measurements": {
+    "first_global_incremental": {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 191.8916,
+      "user_s": 64.0565,
+      "sys_s": 489.7915,
+      "max_rss_kib": 5249288,
+      "rebuilt": 0,
+      "built_line": "\u2713 17356806 tracked files are up to date",
+      "stdout_tail": "\u2713 17356806 tracked files are up to date\ntime taken: 190.78155 seconds\n",
+      "disk_read_bytes": 9526812672,
+      "disk_write_bytes": 249856,
+      "cpu_iowait_ticks": 52036
+    },
+    "global_incremental_dirty_pages": {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 163.6918,
+      "user_s": 78.026,
+      "sys_s": 487.8455,
+      "max_rss_kib": 6865096,
+      "rebuilt": 3,
+      "built_line": "\ud83d\udce6 3 files rebuilt successfully",
+      "stdout_tail": "built r/0d/AAA.dickelea_ref65\n    \u21b3 dependency changed: generated/data/routes/r/0d/AAA.dickelea_ref65.json\nbuilt r/83/AAG.PHS_ref20\n    \u21b3 dependency changed: generated/data/routes/r/83/AAG.PHS_ref20.json\nbuilt r/07/NMAH.AC.0300.S12_ref94\n    \u21b3 dependency changed: generated/data/routes/r/07/NMAH.AC.0300.S12_ref94.json\n\ud83d\udce6 3 files rebuilt successfully\ntime taken: 162.682312 seconds\n",
+      "disk_read_bytes": 8488304640,
+      "disk_write_bytes": 253952,
+      "cpu_iowait_ticks": 31890
+    },
+    "targeted_incremental_rebuild": {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "build",
+        "r/0d/AAA.dickelea_ref65"
+      ],
+      "rc": 0,
+      "wall_s": 0.4296,
+      "user_s": 0.0052,
+      "sys_s": 0.0146,
+      "max_rss_kib": 14080,
+      "rebuilt": null,
+      "built_line": "\ud83d\udce6 all 1 specified files built successfully",
+      "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.393026 seconds\n",
+      "disk_read_bytes": 262144,
+      "disk_write_bytes": 65536,
+      "cpu_iowait_ticks": 254
+    },
+    "targeted_forced_repeat": {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "build",
+        "r/0d/AAA.dickelea_ref65"
+      ],
+      "rc": 0,
+      "wall_s": 0.0279,
+      "user_s": 0.0012,
+      "sys_s": 0.0078,
+      "max_rss_kib": 14080,
+      "rebuilt": null,
+      "built_line": "\ud83d\udce6 all 1 specified files built successfully",
+      "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.019516 seconds\n",
+      "disk_read_bytes": 4096,
+      "disk_write_bytes": 98304,
+      "cpu_iowait_ticks": 17
+    },
+    "status_after": {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "status"
+      ],
+      "rc": 0,
+      "wall_s": 248.5216,
+      "user_s": 85.5641,
+      "sys_s": 533.3207,
+      "max_rss_kib": 5692276,
+      "rebuilt": 0,
+      "built_line": "\u2713 all 17356806 tracked files are up to date",
+      "stdout_tail": "Nift status\n\u2713 all 17356806 tracked files are up to date\n",
+      "disk_read_bytes": 7584034816,
+      "disk_write_bytes": 217088,
+      "cpu_iowait_ticks": 78139
+    }
+  },
+  "settled": [
+    {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 202.5672,
+      "user_s": 68.3997,
+      "sys_s": 507.0426,
+      "max_rss_kib": 4681172,
+      "rebuilt": 0,
+      "built_line": "\u2713 17356806 tracked files are up to date",
+      "stdout_tail": "\u2713 17356806 tracked files are up to date\ntime taken: 202.08644 seconds\n",
+      "disk_read_bytes": 8464998400,
+      "disk_write_bytes": 200704,
+      "cpu_iowait_ticks": 54128,
+      "sample": 1
+    },
+    {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 140.1335,
+      "user_s": 63.8192,
+      "sys_s": 481.299,
+      "max_rss_kib": 5030576,
+      "rebuilt": 0,
+      "built_line": "\u2713 17356806 tracked files are up to date",
+      "stdout_tail": "\u2713 17356806 tracked files are up to date\ntime taken: 139.67431 seconds\n",
+      "disk_read_bytes": 8322203648,
+      "disk_write_bytes": 61440,
+      "cpu_iowait_ticks": 20330,
+      "sample": 2
+    },
+    {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 149.1258,
+      "user_s": 62.394,
+      "sys_s": 475.1477,
+      "max_rss_kib": 4804024,
+      "rebuilt": 0,
+      "built_line": "\u2713 17356806 tracked files are up to date",
+      "stdout_tail": "\u2713 17356806 tracked files are up to date\ntime taken: 148.721514 seconds\n",
+      "disk_read_bytes": 8301056000,
+      "disk_write_bytes": 200704,
+      "cpu_iowait_ticks": 27023,
+      "sample": 3
+    },
+    {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 142.4887,
+      "user_s": 63.012,
+      "sys_s": 484.2595,
+      "max_rss_kib": 4685484,
+      "rebuilt": 0,
+      "built_line": "\u2713 17356806 tracked files are up to date",
+      "stdout_tail": "\u2713 17356806 tracked files are up to date\ntime taken: 141.819754 seconds\n",
+      "disk_read_bytes": 8482455552,
+      "disk_write_bytes": 200704,
+      "cpu_iowait_ticks": 21512,
+      "sample": 4
+    },
+    {
+      "command": [
+        "/root/bin/nift-4.22.0",
+        "build"
+      ],
+      "rc": 0,
+      "wall_s": 158.9933,
+      "user_s": 65.6591,
+      "sys_s": 488.3628,
+      "max_rss_kib": 4639840,
+      "rebuilt": 0,
+      "built_line": "\u2713 17356806 tracked files are up to date",
+      "stdout_tail": "\u2713 17356806 tracked files are up to date\ntime taken: 158.553512 seconds\n",
+      "disk_read_bytes": 8221184000,
+      "disk_write_bytes": 200704,
+      "cpu_iowait_ticks": 30540,
+      "sample": 5
+    }
+  ],
+  "dirty_targets": [
+    "r/0d/AAA.dickelea_ref65",
+    "r/83/AAG.PHS_ref20",
+    "r/07/NMAH.AC.0300.S12_ref94"
+  ]
+}

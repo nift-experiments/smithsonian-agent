@@ -118,3 +118,7 @@ The second campaign re-ran the pipeline on the official released v4.21.0 binary 
 - Serving on 100k projects: zero errors in all workloads; mixed static+search p99 ~18 ms (cached API workload) with ~9.6–10.0k req/s.
 - v4.20 vs v4.21 paired targeted record after warm-up: equal median 0.1406 s wall / 0.1353 s internal; earlier 159 vs 191 ms difference is cache/warm-state/methodology noise.
 - Supplementary host/volume torn down (HTTP 404); estimated total campaign cost US$8.66. Details: `docs/V422-HANDOVER-SUPPLEMENT.md` and `investigation/evidence/opt-supp/`.
+
+## v4.22 optimisation round
+
+Official v4.22.0 full rebuild completed for both migrations (VM fallback): agent 97 min build / 142 min complete pipeline; faithful 91 min build / 127 min complete pipeline; genuine full settled no-ops verified 0 rebuilt (median 149 s agent / 227 s faithful). All 50k renderer/mode matrix outputs matched; 100k edits/add/delete clean. See `docs/V422-ROUND.md`, `investigation/evidence/v422/` and the updated report. Full-corpus add/delete remains uncertified after a >10 min targeted post-mutation build; do not initiate full builds casually.

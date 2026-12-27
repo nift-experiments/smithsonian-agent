@@ -1,0 +1,23 @@
+	Command being timed: "/root/bin/nift-4.22.0 build --all"
+	User time (seconds): 6488.49
+	System time (seconds): 4600.25
+	Percent of CPU this job got: 203%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:30:44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11728880
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 404921
+	Minor (reclaiming a frame) page faults: 11359164
+	Voluntary context switches: 18847175
+	Involuntary context switches: 52428
+	Swaps: 0
+	File system inputs: 235812016
+	File system outputs: 403256088
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

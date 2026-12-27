@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "checks": {
+    "search": {
+      "ok": true,
+      "problems": []
+    },
+    "sitemaps": {
+      "ok": true,
+      "problems": []
+    },
+    "a11y": {
+      "ok": true,
+      "problems": []
+    }
+  }
+}
+verify summary: go_rc=0 support_rc=0

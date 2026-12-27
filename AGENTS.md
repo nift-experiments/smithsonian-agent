@@ -34,3 +34,7 @@ Do not declare completion without clean-checkout verification.
 - Never commit raw snapshots, `generated/`, `public/` output, `.nift/tracked.json`, search databases or evidence binaries larger than compact JSON. Commit scripts, templates, static assets, `.nift/config.json`, docs and compact evidence JSON.
 - Licence: AGPL-3.0-or-later for experiment code; upstream metadata attribution and CC0/rights statements preserved. See `docs/DATA-AND-RIGHTS.md` and `ATTRIBUTION.md`.
 <!-- /project-specific:migration -->
+
+## v4.22 optimisation round
+
+Official v4.22.0 full rebuild completed for both migrations (VM fallback): agent 97 min build / 142 min complete pipeline; faithful 91 min build / 127 min complete pipeline; genuine full settled no-ops verified 0 rebuilt (median 149 s agent / 227 s faithful). All 50k renderer/mode matrix outputs matched; 100k edits/add/delete clean. See `docs/V422-ROUND.md`, `investigation/evidence/v422/` and the updated report. Full-corpus add/delete remains uncertified after a >10 min targeted post-mutation build; do not initiate full builds casually.

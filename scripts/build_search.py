@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a sharded, unit-routable SQLite FTS5 search database."""
 from __future__ import annotations
-import argparse, gzip, json, os, shutil, sqlite3, time
+import argparse, gzip, json, os, shutil, sqlite3, time, zlib
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
@@ -92,21 +92,42 @@ def unit_name(path: Path) -> str:
     return path.stem
 
 
-def build_shard(src_file: str, shard_file: str, unit: str) -> dict:
+def build_unit(src_file: str, shard_dir: str, unit_slug: str, max_records: int = 0, known_count: int | None = None) -> list[dict]:
     t0 = time.perf_counter()
-    out = Path(shard_file)
-    tmp = out.with_suffix(".sqlite.tmp")
-    if tmp.exists():
-        tmp.unlink()
-    conn = sqlite3.connect(tmp)
-    create_schema(conn)
-    ins = "INSERT INTO records(rid," + ",".join(COLUMNS) + ") VALUES (" + ",".join("?" * (len(COLUMNS) + 1)) + ")"
-    fts_ins = "INSERT INTO records_fts(rowid,text) VALUES (?,?)"
-    facets = {k: Counter() for k in FACET_KINDS}
+    src = Path(src_file)
+    if known_count is None:
+        n = 0
+        with open_src(src) as f:
+            for line in f:
+                if line.strip():
+                    n += 1
+        known_count = n
+    k = max(1, (int(known_count) + max(1, max_records) - 1) // max(1, max_records)) if max_records and max_records > 0 else 1
+    conns, tmps, outs, ins_sql, fts_sql = [], [], [], [], []
+    facets = []
+    counts = [0] * k
     units_seen = set()
-    rid = 0
-    rb, fb = [], []
-    with open_src(Path(src_file)) as f:
+    rb = [[] for _ in range(k)]
+    fb = [[] for _ in range(k)]
+    ins_tpl = "INSERT INTO records(rid," + ",".join(COLUMNS) + ") VALUES (" + ",".join("?" * (len(COLUMNS) + 1)) + ")"
+    for i in range(k):
+        name = (unit_slug + ".sqlite") if k == 1 else (f"{unit_slug}-{i:03d}.sqlite")
+        out = Path(shard_dir) / name
+        tmp = out.with_suffix(".sqlite.tmp")
+        if tmp.exists():
+            tmp.unlink()
+        conn = sqlite3.connect(tmp)
+        create_schema(conn)
+        conns.append(conn); tmps.append(tmp); outs.append(out)
+        ins_sql.append(ins_tpl)
+        fts_sql.append("INSERT INTO records_fts(rowid,text) VALUES (?,?)")
+        facets.append({kind: Counter() for kind in FACET_KINDS})
+    def flush(i: int):
+        if rb[i]:
+            conns[i].executemany(ins_sql[i], rb[i])
+            conns[i].executemany(fts_sql[i], fb[i])
+            rb[i].clear(); fb[i].clear()
+    with open_src(src) as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -114,43 +135,44 @@ def build_shard(src_file: str, shard_file: str, unit: str) -> dict:
             vals = row_values(json.loads(line))
             if vals.get("unit"):
                 units_seen.add(vals["unit"])
-            rid += 1
-            rb.append((rid, *[vals[k] for k in COLUMNS]))
-            fb.append((rid, vals["_fts"]))
+            idx = (zlib.crc32(str(vals["id"]).encode("utf-8")) & 0xffffffff) % k if k > 1 else 0
+            counts[idx] += 1
+            rid = counts[idx]
+            rb[idx].append((rid, *[vals[c] for c in COLUMNS]))
+            fb[idx].append((rid, vals["_fts"]))
             for kind in FACET_KINDS:
                 seen = set()
                 for v in vals["_facets"][kind]:
                     v = str(v).strip()
                     if v and v not in seen:
                         seen.add(v)
-                        facets[kind][v] += 1
-            if len(rb) >= 4000:
-                conn.executemany(ins, rb)
-                conn.executemany(fts_ins, fb)
-                rb.clear(); fb.clear()
-    if rb:
-        conn.executemany(ins, rb)
-        conn.executemany(fts_ins, fb)
-    conn.executemany("INSERT INTO facets(kind,value,count) VALUES (?,?,?)",
-                     [(kind, value, cnt) for kind in FACET_KINDS for value, cnt in facets[kind].items()])
-    conn.commit()
-    conn.execute("INSERT INTO records_fts(records_fts) VALUES('optimize')")
-    conn.commit()
-    conn.close()
-    os.replace(tmp, out)
-    unit_code = next(iter(units_seen)) if len(units_seen) == 1 else (sorted(units_seen)[0] if units_seen else unit)
-    return {"unit": unit_code, "source_unit": unit, "file": out.name, "records": rid, "bytes": out.stat().st_size,
-            "seconds": round(time.perf_counter() - t0, 3)}
+                        facets[idx][kind][v] += 1
+            if len(rb[idx]) >= 2000:
+                flush(idx)
+    unit_code = next(iter(units_seen)) if len(units_seen) == 1 else (sorted(units_seen)[0] if units_seen else unit_slug)
+    results = []
+    for i in range(k):
+        flush(i)
+        conns[i].executemany("INSERT INTO facets(kind,value,count) VALUES (?,?,?)",
+                             [(kind, value, cnt) for kind in FACET_KINDS for value, cnt in facets[i][kind].items()])
+        conns[i].commit()
+        conns[i].execute("INSERT INTO records_fts(records_fts) VALUES('optimize')")
+        conns[i].commit()
+        conns[i].close()
+        os.replace(tmps[i], outs[i])
+        results.append({"unit": unit_code, "source_unit": unit_slug, "file": outs[i].name, "records": counts[i],
+                        "bytes": outs[i].stat().st_size, "seconds": round(time.perf_counter() - t0, 3),
+                        "part": i, "parts": k})
+    return results
 
 
-def build(src: Path, out_root: Path, workers: int = 6) -> dict:
+def build(src: Path, out_root: Path, workers: int = 6, max_records: int = 0, counts_file: Path | None = None) -> dict:
     t0 = time.perf_counter()
     cand = list(src.glob("*.jsonl")) + list(src.glob("*.jsonl.gz"))
     by_unit: dict[str, Path] = {}
     for path in sorted(cand):
         key = unit_name(path)
         if key in by_unit:
-            # prefer compressed source, otherwise later deterministic path
             if path.name.endswith(".gz") and not by_unit[key].name.endswith(".gz"):
                 by_unit[key] = path
         else:
@@ -158,6 +180,12 @@ def build(src: Path, out_root: Path, workers: int = 6) -> dict:
     files = sorted(by_unit.values(), key=lambda p: unit_name(p))
     if not files:
         raise SystemExit(f"no search source files under {src}")
+    counts = {}
+    if counts_file and counts_file.exists():
+        try:
+            counts = json.loads(counts_file.read_text())
+        except Exception:
+            counts = {}
     tmp = out_root.with_name(out_root.name + ".tmp")
     if tmp.exists():
         shutil.rmtree(tmp)
@@ -166,14 +194,18 @@ def build(src: Path, out_root: Path, workers: int = 6) -> dict:
     with ProcessPoolExecutor(max_workers=max(1, workers)) as ex:
         for path in files:
             unit = unit_name(path).upper()
-            jobs.append(ex.submit(build_shard, str(path), str(tmp / "shards" / (unit + ".sqlite")), unit))
+            known = counts.get(unit)
+            if known is None:
+                known = counts.get(unit.replace("-", "_"))
+            if known is None:
+                known = counts.get(unit.lower().replace("-", "_"))
+            jobs.append(ex.submit(build_unit, str(path), str(tmp / "shards"), unit, max_records, known))
         shards = []
         for fut in as_completed(jobs):
-            r = fut.result()
-            shards.append(r)
-            print(f"built {r['unit']}: {r['records']} rows in {r['seconds']}s", flush=True)
-    shards.sort(key=lambda x: x["unit"])
-    # global facets table from shard facet tables
+            for r in fut.result():
+                shards.append(r)
+                print(f"built {r['unit']} part {r['part']+1}/{r['parts']}: {r['records']} rows in {r['seconds']}s", flush=True)
+    shards.sort(key=lambda x: (x["unit"], x.get("part", 0)))
     fconn = sqlite3.connect(tmp / "facets.sqlite")
     fconn.executescript("""
     PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA temp_store=MEMORY;
@@ -193,10 +225,15 @@ def build(src: Path, out_root: Path, workers: int = 6) -> dict:
     facet_rows = fconn.execute("SELECT count(*) FROM facets").fetchone()[0]
     fconn.close()
     total_records = sum(s["records"] for s in shards)
+    units = {}
+    for sh in shards:
+        u = units.setdefault(sh["unit"], {"shards": [], "parts": sh.get("parts", 1), "assignment": "crc32(id)%parts"})
+        u["shards"].append(sh["file"])
     manifest = {
-        "schema": "sharded unit FTS5: per-unit records + contentless records_fts + shard facets + central facets.sqlite",
-        "mode": MODE, "source": str(src), "records": total_records, "units": {s["unit"]: {"shards": [s["file"]]} for s in shards},
-        "shards": shards, "shard_count": len(shards), "bytes": sum(s["bytes"] for s in shards) + (tmp / "facets.sqlite").stat().st_size,
+        "schema": "adaptive sharded unit FTS5: per-unit or sub-sharded records + contentless records_fts + shard facets + central facets.sqlite",
+        "mode": MODE, "source": str(src), "records": total_records, "units": units,
+        "max_records": max_records, "shards": shards, "shard_count": len(shards),
+        "bytes": sum(s["bytes"] for s in shards) + (tmp / "facets.sqlite").stat().st_size,
         "facets": facet_rows, "seconds": round(time.perf_counter() - t0, 3),
         "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
@@ -204,11 +241,15 @@ def build(src: Path, out_root: Path, workers: int = 6) -> dict:
     if out_root.exists():
         shutil.rmtree(out_root)
     os.replace(tmp, out_root)
+    by_unit_counts = {}
+    for sh in shards:
+        by_unit_counts[sh["unit"]] = by_unit_counts.get(sh["unit"], 0) + sh["records"]
     report = {"database": str(out_root), "bytes": manifest["bytes"], "records": total_records,
-              "units": len(shards), "shards": len(shards), "seconds": manifest["seconds"],
-              "schema": manifest["schema"], "shard_seconds_max": max(s["seconds"] for s in shards),
+              "units": len(units), "shards": len(shards), "seconds": manifest["seconds"],
+              "max_records": max_records, "schema": manifest["schema"],
+              "shard_seconds_max": max(s["seconds"] for s in shards),
               "shard_records_max": max(s["records"] for s in shards),
-              "files": {s["unit"]: s["records"] for s in shards}}
+              "files": by_unit_counts}
     (ROOT / "generated" / "search-build-report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "files"}, indent=2))
     return report
@@ -219,8 +260,10 @@ def main() -> None:
     ap.add_argument("--source", type=Path, default=SRC)
     ap.add_argument("--output", type=Path, default=DEFAULT_ROOT)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--max-records", type=int, default=0)
+    ap.add_argument("--counts-file", type=Path, default=None)
     a = ap.parse_args()
-    build(a.source, a.output, a.workers)
+    build(a.source, a.output, a.workers, a.max_records, a.counts_file)
 
 
 if __name__ == "__main__":

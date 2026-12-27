@@ -1,0 +1,145 @@
+{
+  "bin": "/root/bin/nift-4.22.0",
+  "cases": {
+    "agent_50000": {
+      "legacy": {
+        "wall_ms": 7080.3,
+        "user_ms": 28381.8,
+        "sys_ms": 6903.8,
+        "rss_kib": 50848,
+        "digest": {
+          "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+          "files": 50088,
+          "bytes": 250784457
+        },
+        "stats_path": null
+      },
+      "vm": {
+        "wall_ms": 3868.8,
+        "user_ms": 11660.6,
+        "sys_ms": 7654.3,
+        "rss_kib": 76004,
+        "digest": {
+          "sha256": "4791e86bfe800186c4d2fbbe7e480ba5a636fb35f6f9b3457967f6dd6a2f316c",
+          "files": 50088,
+          "bytes": 250784457
+        },
+        "stats_path": "/root/vmstats-agent_50000-vm.jsonl"
+      },
+      "admission": {
+        "records": 50088,
+        "vm_pages": 50088,
+        "fallback_pages": 0,
+        "executions": 200352,
+        "reasons": {}
+      },
+      "output_equal": true
+    },
+    "faithful_50000": {
+      "legacy": {
+        "wall_ms": 10798.8,
+        "user_ms": 49517.0,
+        "sys_ms": 9099.3,
+        "rss_kib": 103496,
+        "digest": {
+          "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+          "files": 58912,
+          "bytes": 468619635
+        },
+        "stats_path": null
+      },
+      "vm": {
+        "wall_ms": 5359.9,
+        "user_ms": 17431.7,
+        "sys_ms": 9387.8,
+        "rss_kib": 158972,
+        "digest": {
+          "sha256": "e342656bd41145a39fa6918d66e0fce54d3cab5d2ac2145a6ce79e35555a6062",
+          "files": 58912,
+          "bytes": 468619635
+        },
+        "stats_path": "/root/vmstats-faithful_50000-vm.jsonl"
+      },
+      "admission": {
+        "records": 58912,
+        "vm_pages": 58865,
+        "fallback_pages": 47,
+        "executions": 285494,
+        "reasons": {
+          "fallback: NIFT_VM_TEMPLATES refused: template-for-header-unadmitted": 47
+        }
+      },
+      "output_equal": true
+    },
+    "agent_100000": {
+      "legacy": {
+        "wall_ms": 13925.9,
+        "user_ms": 56621.9,
+        "sys_ms": 15071.2,
+        "rss_kib": 187772,
+        "digest": {
+          "sha256": "a62b8d59084e0274edb9d97be5be38d1cf9353538d3def49dd85b0c1e8f99302",
+          "files": 100414,
+          "bytes": 503220353
+        },
+        "stats_path": null
+      },
+      "vm": {
+        "wall_ms": 8032.6,
+        "user_ms": 23916.4,
+        "sys_ms": 16128.3,
+        "rss_kib": 219676,
+        "digest": {
+          "sha256": "8e0c3e93cce41f74447b14464afb6caa65b00fc7906ae69e3c50f44c8e34ecd5",
+          "files": 100414,
+          "bytes": 503227169
+        },
+        "stats_path": "/root/vmstats-agent_100000-vm.jsonl"
+      },
+      "admission": {
+        "records": 100414,
+        "vm_pages": 100414,
+        "fallback_pages": 0,
+        "executions": 401656,
+        "reasons": {}
+      },
+      "output_equal": false
+    },
+    "faithful_100000": {
+      "legacy": {
+        "wall_ms": 23503.2,
+        "user_ms": 110107.7,
+        "sys_ms": 18677.3,
+        "rss_kib": 275436,
+        "digest": {
+          "sha256": "5a752a197de5158294f903625ad38f2d204d2c219624a1cb2d7d2bb6471a6add",
+          "files": 114343,
+          "bytes": 927516847
+        },
+        "stats_path": null
+      },
+      "vm": {
+        "wall_ms": 13968.0,
+        "user_ms": 44140.9,
+        "sys_ms": 23508.9,
+        "rss_kib": 300600,
+        "digest": {
+          "sha256": "ffca131162b0d870aad2b56ac45918a487d35c37f22d06b509c69ef8489ba890",
+          "files": 114343,
+          "bytes": 927517977
+        },
+        "stats_path": "/root/vmstats-faithful_100000-vm.jsonl"
+      },
+      "admission": {
+        "records": 114343,
+        "vm_pages": 114292,
+        "fallback_pages": 51,
+        "executions": 557524,
+        "reasons": {
+          "fallback: NIFT_VM_TEMPLATES refused: template-for-header-unadmitted": 51
+        }
+      },
+      "output_equal": false
+    }
+  }
+}

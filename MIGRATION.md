@@ -404,3 +404,7 @@ A faithful migration achieves source parity first. Once the constraints are
 understood, a subsequent native-Nift evolution may simplify the architecture -
 but do not strip away a compatibility stage until parity is proven and the
 simplification is explicitly authorized.
+
+## v4.22 optimisation round
+
+Official v4.22.0 full rebuild completed for both migrations (VM fallback): agent 97 min build / 142 min complete pipeline; faithful 91 min build / 127 min complete pipeline; genuine full settled no-ops verified 0 rebuilt (median 149 s agent / 227 s faithful). All 50k renderer/mode matrix outputs matched; 100k edits/add/delete clean. See `docs/V422-ROUND.md`, `investigation/evidence/v422/` and the updated report. Full-corpus add/delete remains uncertified after a >10 min targeted post-mutation build; do not initiate full builds casually.

@@ -60,6 +60,18 @@
       "hours": 2.76,
       "cost_usd": 0.4,
       "status": "deleted; API GET confirmed HTTP 404"
+    },
+    {
+      "name": "v422",
+      "label": "nift-smithsonian-v422-12261843",
+      "id": 114898625,
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "ip": "172.105.176.39",
+      "created": "2026-12-26T18:43:31.800389Z",
+      "hours": 8.19,
+      "cost_usd": 1.18,
+      "status": "deleted; API GET confirmed HTTP 404"
     }
   ],
   "volumes": [
@@ -102,13 +114,21 @@
       "hours": 2.76,
       "cost_usd": 0.39,
       "status": "detached then deleted; API GET confirmed HTTP 404"
+    },
+    {
+      "name": "v422",
+      "id": 20042396,
+      "size_gb": 1024,
+      "hours": 8.19,
+      "cost_usd": 1.15,
+      "status": "detached then deleted; API GET confirmed HTTP 404"
     }
   ],
   "price": {
     "host_hour_usd": 0.144,
     "volume_1024gb_hour_usd": 0.140274
   },
-  "total_instance_hours": 30.48,
-  "estimated_total_cost_usd": 8.66,
+  "total_instance_hours": 38.67,
+  "estimated_total_cost_usd": 10.99,
   "note": "Estimated from Linode list prices for g6-standard-6 ($0.144/h) and 1024 GB block storage ($0.10/GB/month, 730 h/month). Account un-invoiced balance includes unrelated instances; use this campaign estimate for attribution. Second campaign host/volume torn down after evidence collection; optimisation host 6.37 h / volume 6.35 h."
 }
