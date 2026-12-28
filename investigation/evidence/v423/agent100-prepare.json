@@ -1,0 +1,48 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/prepare.py",
+    "--raw",
+    "/data/subsets/raw-100000",
+    "--workers",
+    "6"
+  ],
+  "cwd": "/data/projects/agent100",
+  "env": {},
+  "rc": 0,
+  "wall_s": 13.106,
+  "user_s": 32.46,
+  "sys_s": 16.59,
+  "max_rss_kib": 1730996,
+  "major_faults": 10,
+  "minor_faults": 465874,
+  "fs_inputs": 15296,
+  "fs_outputs": 998152,
+  "voluntary_ctx": 74658,
+  "involuntary_ctx": 28564,
+  "sampled_peak_rss_kib": 1544,
+  "samples": 257,
+  "stdout_tail": "",
+  "stderr_tail": "prepared 101122 records, 0 collection pages in 12.4s\n",
+  "vm_delta": {
+    "pgmajfault": 7,
+    "pgfault": 465968,
+    "pgsteal_kswapd": 58798,
+    "pgsteal_direct": 64,
+    "pgscan_kswapd": 58799,
+    "pgscan_direct": 64,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15023944,
+    "Cached": 1894968,
+    "SwapCached": 656,
+    "Dirty": 155944,
+    "Writeback": 0
+  }
+}

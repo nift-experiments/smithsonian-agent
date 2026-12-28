@@ -1,0 +1,75 @@
+{
+  "project": "/data/projects/faithful",
+  "nift": "/root/bin/nift-v4.23.0",
+  "mode": "targeted",
+  "count": 1,
+  "targets": [
+    "object/aaa/AAA.dickelea_ref65"
+  ],
+  "tag": "EDITBENCH-1-1798419426",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "generated": "2026-12-28T00:57:06Z",
+  "edit_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build",
+      "object/aaa/AAA.dickelea_ref65"
+    ],
+    "rc": 0,
+    "wall_s": 6.05,
+    "max_rss_kib": 3192448,
+    "major_faults": 882,
+    "minor_faults": 112636,
+    "fs_inputs": 146440,
+    "fs_outputs": 64,
+    "user_s": 3.99,
+    "sys_s": 0.7,
+    "built": null,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 6.045234 seconds\n",
+    "stderr_tail": ""
+  },
+  "markers_found": 1,
+  "edit_ok": true,
+  "revert_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build",
+      "object/aaa/AAA.dickelea_ref65"
+    ],
+    "rc": 0,
+    "wall_s": 5.177,
+    "max_rss_kib": 3192704,
+    "major_faults": 0,
+    "minor_faults": 111550,
+    "fs_inputs": 0,
+    "fs_outputs": 72,
+    "user_s": 4.5,
+    "sys_s": 0.64,
+    "built": null,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 5.172486 seconds\n",
+    "stderr_tail": ""
+  },
+  "restored_hashes": 1,
+  "restore_ok": true,
+  "settled_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build",
+      "object/aaa/AAA.dickelea_ref65"
+    ],
+    "rc": 0,
+    "wall_s": 5.42,
+    "max_rss_kib": 3192960,
+    "major_faults": 0,
+    "minor_faults": 111552,
+    "fs_inputs": 8,
+    "fs_outputs": 56,
+    "user_s": 4.73,
+    "sys_s": 0.68,
+    "built": null,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 5.414295 seconds\n",
+    "stderr_tail": ""
+  }
+}

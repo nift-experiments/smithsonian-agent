@@ -1,0 +1,240 @@
+{
+  "project": "/data/projects/faithful",
+  "mode": "faithful",
+  "op": "restore-base",
+  "count": 10,
+  "generated": "2026-12-28T03:08:02Z",
+  "overlay_before": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1805716658,
+    "overlay_bytes": 773,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17497981,
+    "final_count": 17497971,
+    "op_count": 10,
+    "payload_size": 629
+  },
+  "incremental": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/faithful/scripts/incremental.py",
+      "--event",
+      "/data/projects/faithful/generated/bench-events/restorebase-10.json",
+      "--report-out",
+      "/data/projects/faithful/generated/bench-inc-restorebase-10.json"
+    ],
+    "rc": 0,
+    "wall_s": 19.119,
+    "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 47,\n  \"seconds\": 19.057,\n  \"stages\": {\n    \"prepare\": 4.7079,\n    \"tracking_registry\": 0.0475,\n    \"nift_build\": 5.2198,\n    \"search_update\": 0.1676,\n    \"sitemaps\": 8.9068\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 809.496,\n    \"tracking_registry\": 18.125,\n    \"nift_build\": 3139.344,\n    \"search_update\": null,\n    \"sitemaps\": 97.449\n  }\n}\n",
+    "stderr_tail": "",
+    "event_file_bytes": 37149,
+    "report": {
+      "mode": "faithful",
+      "events": 10,
+      "ops": [
+        "add"
+      ],
+      "strategy_requested": "auto",
+      "decision": "targeted",
+      "fallback_reasons": [],
+      "changed_shared": [],
+      "affected_names": [
+        "object/aaa/AAA.dickelea_ref65",
+        "object/aag/AAG.PHS_ref20",
+        "object/acah/NMAH.AC.0300.S12_ref94",
+        "object/acm/acm_2011.0004.0091",
+        "object/acma/ACMA.01-007.16_ref438",
+        "object/cfchfolklife/CFCH.CRPP_ref520",
+        "object/chndm/chndm_1921-6-390-127",
+        "object/eepa/EEPA.2007-003_ref2417",
+        "object/fbr/fbr_item_MODSI6473",
+        "object/fsa/FSA.A2019.01_ref27",
+        "about",
+        "developers",
+        "/",
+        "institutions",
+        "institutions/aaa",
+        "institutions/aag",
+        "institutions/acah",
+        "institutions/acm",
+        "institutions/acma",
+        "institutions/cfchfolklife",
+        "institutions/chndm",
+        "institutions/eepa",
+        "institutions/fbr",
+        "institutions/fsa",
+        "licences",
+        "rights",
+        "search",
+        "collections/aaa/see-more-items-in-eleanor-dickinson-papers-8fa4e19ad3",
+        "collections/aaa/see-more-items-in-eleanor-dickinson-papers-series-1-biographical-mater-212bcb0d8d",
+        "collections/aag/see-more-items-in-pennsylvania-horticultural-society-garden-tour-colle-89658a5a66",
+        "collections/aag/see-more-items-in-pennsylvania-horticultural-society-garden-tour-colle-869458084d",
+        "collections/acah/see-more-items-in-sam-devincent-collection-of-illustrated-american-she-3986aba53f",
+        "collections/acah/see-more-items-in-sam-devincent-collection-of-illustrated-american-she-ec442fe0e8",
+        "collections/acm/see-more-items-in-anacostia-community-museum-collection-677d35f3a5",
+        "collections/acma/see-more-items-in-community-and-creativity-project-records-4deac4e8d0",
+        "collections/acma/see-more-items-in-community-and-creativity-project-records-series-1-pr-d4422fe304",
+        "collections/cfchfolklife/see-more-items-in-curatorial-research-programs-and-projects-117ef1559d",
+        "collections/cfchfolklife/see-more-items-in-curatorial-research-programs-and-projects-cadaval-ol-194ce55967",
+        "collections/chndm/see-more-items-in-cooper-hewitt-smithsonian-design-museum-collection-16cc4e7c71",
+        "collections/chndm/see-more-items-in-drawings-prints-and-graphic-design-department-0c8364fb26",
+        "collections/eepa/see-more-items-in-betty-laduke-collection-67bb968031",
+        "collections/eepa/see-more-items-in-betty-laduke-collection-series-10-negatives-10-2-neg-e64c448068",
+        "collections/fbr/see-more-records-associated-with-this-expedition-albatross-philippine--f287d7df2f",
+        "collections/fbr/see-more-records-associated-with-this-person-united-states-bureau-of-f-bcbf126648",
+        "collections/fbr/see-more-records-from-this-collection-united-states-bureau-of-fisherie-f2d83a708d",
+        "collections/fsa/see-more-items-in-ardeshir-mohasses-drawings-94a4c2c9fa",
+        "collections/fsa/see-more-items-in-ardeshir-mohasses-drawings-series-1-drawings-various-1dbeacca1a"
+      ],
+      "deleted_names": [],
+      "targets": 47,
+      "seconds": 19.057,
+      "stages": {
+        "prepare": 4.7079,
+        "tracking_registry": 0.0475,
+        "nift_build": 5.2198,
+        "search_update": 0.1676,
+        "sitemaps": 8.9068
+      },
+      "stage_rss_mib": {
+        "prepare": 809.496,
+        "tracking_registry": 18.125,
+        "nift_build": 3139.344,
+        "search_update": null,
+        "sitemaps": 97.449
+      },
+      "detail": {
+        "prepare": {
+          "command": [
+            "/data/projects/faithful/.build/prepare-go",
+            "--root",
+            "/data/projects/faithful",
+            "--mode",
+            "faithful",
+            "--changed",
+            "/data/projects/faithful/generated/bench-events/restorebase-10.json"
+          ],
+          "seconds": 4.7079,
+          "max_rss_mib": 809.496,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "command": [
+            "/root/bin/nift-v4.23.0",
+            "track",
+            "--batch",
+            "/data/projects/faithful/generated/tracked-batch.jsonl"
+          ],
+          "seconds": 0.0475,
+          "max_rss_mib": 18.125,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "nift_build": {
+          "command": [
+            "/root/bin/nift-v4.23.0",
+            "build",
+            "object/aaa/AAA.dickelea_ref65",
+            "object/aag/AAG.PHS_ref20",
+            "object/acah/NMAH.AC.0300.S12_ref94",
+            "object/acm/acm_2011.0004.0091",
+            "object/acma/ACMA.01-007.16_ref438",
+            "object/cfchfolklife/CFCH.CRPP_ref520",
+            "object/chndm/chndm_1921-6-390-127",
+            "object/eepa/EEPA.2007-003_ref2417",
+            "object/fbr/fbr_item_MODSI6473",
+            "object/fsa/FSA.A2019.01_ref27",
+            "about",
+            "developers",
+            "/",
+            "institutions",
+            "institutions/aaa",
+            "institutions/aag",
+            "institutions/acah",
+            "institutions/acm",
+            "institutions/acma",
+            "institutions/cfchfolklife",
+            "institutions/chndm",
+            "institutions/eepa",
+            "institutions/fbr",
+            "institutions/fsa",
+            "licences",
+            "rights",
+            "search",
+            "collections/aaa/see-more-items-in-eleanor-dickinson-papers-8fa4e19ad3",
+            "collections/aaa/see-more-items-in-eleanor-dickinson-papers-series-1-biographical-mater-212bcb0d8d",
+            "collections/aag/see-more-items-in-pennsylvania-horticultural-society-garden-tour-colle-89658a5a66",
+            "collections/aag/see-more-items-in-pennsylvania-horticultural-society-garden-tour-colle-869458084d",
+            "collections/acah/see-more-items-in-sam-devincent-collection-of-illustrated-american-she-3986aba53f",
+            "collections/acah/see-more-items-in-sam-devincent-collection-of-illustrated-american-she-ec442fe0e8",
+            "collections/acm/see-more-items-in-anacostia-community-museum-collection-677d35f3a5",
+            "collections/acma/see-more-items-in-community-and-creativity-project-records-4deac4e8d0",
+            "collections/acma/see-more-items-in-community-and-creativity-project-records-series-1-pr-d4422fe304",
+            "collections/cfchfolklife/see-more-items-in-curatorial-research-programs-and-projects-117ef1559d",
+            "collections/cfchfolklife/see-more-items-in-curatorial-research-programs-and-projects-cadaval-ol-194ce55967",
+            "collections/chndm/see-more-items-in-cooper-hewitt-smithsonian-design-museum-collection-16cc4e7c71",
+            "collections/chndm/see-more-items-in-drawings-prints-and-graphic-design-department-0c8364fb26",
+            "collections/eepa/see-more-items-in-betty-laduke-collection-67bb968031",
+            "collections/eepa/see-more-items-in-betty-laduke-collection-series-10-negatives-10-2-neg-e64c448068",
+            "collections/fbr/see-more-records-associated-with-this-expedition-albatross-philippine--f287d7df2f",
+            "collections/fbr/see-more-records-associated-with-this-person-united-states-bureau-of-f-bcbf126648",
+            "collections/fbr/see-more-records-from-this-collection-united-states-bureau-of-fisherie-f2d83a708d",
+            "collections/fsa/see-more-items-in-ardeshir-mohasses-drawings-94a4c2c9fa",
+            "collections/fsa/see-more-items-in-ardeshir-mohasses-drawings-series-1-drawings-various-1dbeacca1a"
+          ],
+          "seconds": 5.2198,
+          "max_rss_mib": 3139.344,
+          "stdout_tail": "\ud83d\udce6 all 47 specified files built successfully\ntime taken: 5.212276 seconds\n",
+          "stderr_tail": "",
+          "mode": "targeted",
+          "targets": 47
+        },
+        "search_update": {
+          "command": [
+            "in-process",
+            "update_search.apply"
+          ],
+          "seconds": 0.1676,
+          "changes": {
+            "add": 10
+          }
+        },
+        "sitemaps": {
+          "command": [
+            "/usr/bin/python3",
+            "/data/projects/faithful/scripts/build_sitemaps.py",
+            "--units",
+            "aaa,aag,acah,acm,acma,cfchfolklife,chndm,eepa,fbr,fsa",
+            "--pages"
+          ],
+          "seconds": 8.9068,
+          "max_rss_mib": 97.449,
+          "stdout_tail": "{\n  \"base\": \"https://smithsonian.lab.nift.dev\",\n  \"mode\": \"incremental\",\n  \"units\": [\n    \"aaa\",\n    \"aag\",\n    \"acah\",\n    \"acm\",\n    \"acma\",\n    \"cfchfolklife\",\n    \"chndm\",\n    \"eepa\",\n    \"fbr\",\n    \"fsa\"\n  ],\n  \"pages\": true,\n  \"urls_written\": 1628542,\n  \"total_urls\": null,\n  \"sitemap_files\": 385,\n  \"index_bytes\": 35627,\n  \"total_bytes\": 86637812,\n  \"seconds\": 8.854\n}\n",
+          "stderr_tail": ""
+        }
+      }
+    }
+  },
+  "verify": {
+    "checked": 10,
+    "bad": [],
+    "bad_count": 0,
+    "marker_found": 0
+  },
+  "hashes_restored": 10,
+  "hash_total": 10,
+  "overlay_after": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1805717634,
+    "overlay_bytes": 1699,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17497981,
+    "final_count": 17497981,
+    "op_count": 20,
+    "payload_size": 1555
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "/data/scripts/snapshot_reconcile_opt.py",
+    "index",
+    "--raw",
+    "/data/snapshot/raw-weekly",
+    "--out",
+    "/data/snapshot/index-weekly.sqlite",
+    "--workers",
+    "6"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {},
+  "rc": 0,
+  "wall_s": 164.472,
+  "user_s": 312.43,
+  "sys_s": 104.76,
+  "max_rss_kib": 110932,
+  "major_faults": 18,
+  "minor_faults": 481854,
+  "fs_inputs": 95555168,
+  "fs_outputs": 5691352,
+  "voluntary_ctx": 416371,
+  "involuntary_ctx": 46153,
+  "sampled_peak_rss_kib": 1480,
+  "samples": 3253,
+  "stdout_tail": "{\n  \"raw\": \"/data/snapshot/raw-weekly\",\n  \"index\": \"/data/snapshot/index-weekly.sqlite\",\n  \"files\": 13568,\n  \"records\": 17356752,\n  \"skipped\": 0,\n  \"bytes\": 2158309376,\n  \"seconds\": 164.335\n}\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 112395,
+    "pgfault": 1590388,
+    "pgsteal_kswapd": 12230226,
+    "pgsteal_direct": 514285,
+    "pgscan_kswapd": 12648434,
+    "pgscan_direct": 543401,
+    "workingset_refault_file": 182901,
+    "workingset_refault_anon": 123503,
+    "workingset_activate_file": 99969,
+    "workingset_activate_anon": 16046
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 11753292,
+    "Cached": 5104836,
+    "SwapCached": 3730924,
+    "Dirty": 0,
+    "Writeback": 0
+  }
+}

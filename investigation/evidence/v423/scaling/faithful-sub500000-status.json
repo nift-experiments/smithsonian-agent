@@ -1,0 +1,46 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.23.0",
+    "status"
+  ],
+  "cwd": "/data/projects/faithful-sub-500000",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 0.457,
+  "user_s": 0.75,
+  "sys_s": 1.44,
+  "max_rss_kib": 80852,
+  "major_faults": 0,
+  "minor_faults": 2739,
+  "fs_inputs": 8,
+  "fs_outputs": 0,
+  "voluntary_ctx": 19,
+  "involuntary_ctx": 19,
+  "sampled_peak_rss_kib": 1536,
+  "samples": 9,
+  "stdout_tail": "Nift status\n\u2713 all 536223 tracked files are up to date\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 2816,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15500100,
+    "Cached": 10027420,
+    "SwapCached": 12,
+    "Dirty": 999880,
+    "Writeback": 0
+  }
+}

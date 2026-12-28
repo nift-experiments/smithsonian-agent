@@ -1,0 +1,53 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/incremental.py",
+    "--event",
+    "generated/empty-events.json",
+    "--skip-search",
+    "--skip-sitemaps",
+    "--report-out",
+    "generated/inc-init-v423.json"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback",
+    "NIFT_BIN": "/root/bin/nift-v4.23.0"
+  },
+  "rc": 0,
+  "wall_s": 261.44,
+  "user_s": 69.58,
+  "sys_s": 602.96,
+  "max_rss_kib": 6150472,
+  "major_faults": 18255,
+  "minor_faults": 1658950,
+  "fs_inputs": 34751184,
+  "fs_outputs": 64,
+  "voluntary_ctx": 506146,
+  "involuntary_ctx": 35075,
+  "sampled_peak_rss_kib": 1540,
+  "samples": 5162,
+  "stdout_tail": "{\n  \"events\": 0,\n  \"decision\": \"full\",\n  \"fallback_reasons\": [\n    \"no_trusted_state\"\n  ],\n  \"changed_shared\": [\n    \".nift/config.json\",\n    \"templates/about.html\",\n    \"templates/collection.html\",\n    \"templates/developers.html\",\n    \"templates/home.html\",\n    \"templates/institution.html\",\n    \"templates/institutions.html\",\n    \"templates/partials/footer.html\",\n    \"templates/partials/head.html\",\n    \"templates/partials/header.html\",\n    \"templates/partials/record_body.html\",\n    \"templates/record_archival.html\",\n    \"templates/record_edanmdm.html\",\n    \"templates/rights.html\",\n    \"templates/search.html\",\n    \"templates/template.html\"\n  ],\n  \"targets\": 0,\n  \"seconds\": 260.147,\n  \"stages\": {\n    \"nift_build\": 259.8555\n  },\n  \"stage_rss_mib\": {\n    \"nift_build\": 6006.32\n  }\n}\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 18875,
+    "pgfault": 1716791,
+    "pgsteal_kswapd": 4538305,
+    "pgsteal_direct": 291189,
+    "pgscan_kswapd": 5220754,
+    "pgscan_direct": 613131,
+    "workingset_refault_file": 1672283,
+    "workingset_refault_anon": 66200,
+    "workingset_activate_file": 213816,
+    "workingset_activate_anon": 58285
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15061060,
+    "Cached": 2741300,
+    "SwapCached": 2324,
+    "Dirty": 8,
+    "Writeback": 4
+  }
+}

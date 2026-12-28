@@ -1,0 +1,44 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/build_search.py"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {},
+  "rc": 0,
+  "wall_s": 694.925,
+  "user_s": 1729.01,
+  "sys_s": 85.5,
+  "max_rss_kib": 757948,
+  "major_faults": 2,
+  "minor_faults": 452005,
+  "fs_inputs": 19264408,
+  "fs_outputs": 64995096,
+  "voluntary_ctx": 119430,
+  "involuntary_ctx": 334167,
+  "sampled_peak_rss_kib": 1484,
+  "samples": 13795,
+  "stdout_tail": "built ACM part 1/1: 248 rows in 0.031s\nbuilt ACMA part 1/1: 17339 rows in 1.604s\nbuilt CHSDM part 1/1: 445 rows in 0.033s\nbuilt AAG part 1/1: 59410 rows in 6.47s\nbuilt FBR part 1/1: 1517 rows in 0.177s\nbuilt EEPA part 1/1: 59777 rows in 5.386s\nbuilt CHNDM part 1/1: 58207 rows in 7.047s\nbuilt HAC part 1/1: 430 rows in 0.064s\nbuilt HMSG part 1/1: 449 rows in 0.044s\nbuilt FSG part 1/1: 4719 rows in 0.602s\nbuilt HSFA part 1/1: 8481 rows in 0.772s\nbuilt NASM part 1/1: 1012 rows in 0.113s\nbuilt FSA part 1/1: 30069 rows in 2.195s\nbuilt NMAA part 1/1: 1 rows in 0.003s\nbuilt CFCHFOLKLIFE part 1/1: 90287 rows in 8.851s\nbuilt NMAFA part 1/1: 113 rows in 0.017s\nbuilt NMAAHC part 1/1: 40118 rows in 4.358s\nbuilt NASMAC part 1/1: 247760 rows in 22.265s\nbuilt NAA part 1/1: 243291 rows in 22.986s\nbuilt NMAIA part 1/1: 33695 rows in 2.583s\nbuilt NMAI part 1/1: 237750 rows in 28.29s\nbuilt AAA part 1/1: 502516 rows in 42.763s\nbuilt NMNHEDUCATION part 1/1: 7076 rows in 0.539s\nbuilt ACAH part 1/1: 667938 rows in 61.86s\nbuilt NMNHANTHRO part 1/1: 529668 rows in 54.365s\nbuilt NMNHBIRDS part 1/1: 635483 rows in 63.357s\nbuilt NMNHFISHES part 1/1: 504364 rows in 49.012s\nbuilt NMNHENTO part 1/1: 877270 rows in 86.94s\nbuilt NMAH part 1/1: 1318800 rows in 139.703s\nbuilt NMNHHERPS part 1/1: 633618 rows in 66.206s\nbuilt NPG part 1/1: 16273 rows in 2.322s\nbuilt NPGCAP part 1/1: 2 rows in 0.004s\nbuilt NPM part 1/1: 11688 rows in 0.966s\nbuilt NPMA part 1/1: 1812 rows in 0.116s\nbuilt NZP part 1/1: 1061 rows in 0.049s\nbuilt OCIO_DPO3D part 1/1: 116 rows in 0.012s\nbuilt OFEO-SG part 1/1: 23680 rows in 2.035s\nbuilt SAAM part 1/1: 14758 rows in 1.476s\nbuilt SAAMPAIK part 1/1: 410 rows in 0.027s\nbuilt SC part 1/1: 141 rows in 0.012s\nbuilt SI part 1/1: 110 rows in 0.01s\nbuilt NMNHMAMMALS part 1/1: 626238 rows in 61.864s\nbuilt NMNHMINSCI part 1/1: 466782 rows in 44.201s\nbuilt SILAF part 1/1: 64559 rows in 4.118s\nbuilt SILNMAHTL part 1/1: 34666 rows in 3.635s\nbuilt SILSRO part 1/1: 605 rows in 0.052s\nbuilt SLA_SRO part 1/1: 103147 rows in 10.637s\nbuilt NMNHPALEO part 1/1: 746688 rows in 72.521s\nbuilt SIA part 1/1: 869068 rows in 71.543s\nbuilt SIL part 1/1: 938754 rows in 105.519s\nbuilt NMNHINV part 1/1: 2036649 rows in 227.965s\nbuilt NMNHBOTANY part 1/1: 4587689 rows in 605.18s\n{\n  \"database\": \"/data/projects/faithful/generated/search-shards\",\n  \"bytes\": 18698067968,\n  \"records\": 17356747,\n  \"units\": 52,\n  \"shards\": 52,\n  \"seconds\": 692.629,\n  \"max_records\": 0,\n  \"schema\": \"adaptive sharded unit FTS5: per-unit or sub-sharded records + contentless records_fts + shard facets + central facets.sqlite\",\n  \"shard_seconds_max\": 605.18,\n  \"shard_records_max\": 4587689\n}\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 171,
+    "pgfault": 497498,
+    "pgsteal_kswapd": 8187896,
+    "pgsteal_direct": 8483,
+    "pgscan_kswapd": 8187954,
+    "pgscan_direct": 8485,
+    "workingset_refault_file": 843898,
+    "workingset_refault_anon": 61,
+    "workingset_activate_file": 843857,
+    "workingset_activate_anon": 60
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15335932,
+    "Cached": 7352732,
+    "SwapCached": 4404,
+    "Dirty": 329364,
+    "Writeback": 8
+  }
+}

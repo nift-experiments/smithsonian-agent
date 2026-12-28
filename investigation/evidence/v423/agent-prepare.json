@@ -1,0 +1,50 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/prepare.py",
+    "--raw",
+    "/data/raw/metadata/edan",
+    "--workers",
+    "6"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 2170.948,
+  "user_s": 5328.63,
+  "sys_s": 1828.1,
+  "max_rss_kib": 4283328,
+  "major_faults": 483,
+  "minor_faults": 14184161,
+  "fs_inputs": 96822000,
+  "fs_outputs": 172167120,
+  "voluntary_ctx": 11844271,
+  "involuntary_ctx": 6486098,
+  "sampled_peak_rss_kib": 1540,
+  "samples": 42504,
+  "stdout_tail": "",
+  "stderr_tail": "prepared 250856 records...\nprepared 500512 records...\nprepared 750119 records...\nprepared 1000109 records...\nprepared 1250352 records...\nprepared 1500028 records...\nprepared 1750000 records...\nprepared 2000158 records...\nprepared 2250790 records...\nprepared 2502772 records...\nprepared 2750722 records...\nprepared 3002728 records...\nprepared 3254974 records...\nprepared 3500654 records...\nprepared 3752063 records...\nprepared 4000301 records...\nprepared 4250675 records...\nprepared 4501654 records...\nprepared 4752380 records...\nprepared 5004466 records...\nprepared 5255713 records...\nprepared 5506913 records...\nprepared 5757246 records...\nprepared 6008381 records...\nprepared 6259615 records...\nprepared 6510511 records...\nprepared 6761573 records...\nprepared 7011218 records...\nprepared 7261909 records...\nprepared 7513136 records...\nprepared 7764274 records...\nprepared 8015205 records...\nprepared 8266343 records...\nprepared 8516783 records...\nprepared 8767488 records...\nprepared 9001414 records...\nprepared 9251974 records...\nprepared 9500616 records...\nprepared 9751536 records...\nprepared 10001858 records...\nprepared 10251286 records...\nprepared 10501658 records...\nprepared 10751917 records...\nprepared 11000641 records...\nprepared 11250870 records...\nprepared 11502791 records...\nprepared 11756730 records...\nprepared 12003002 records...\nprepared 12257803 records...\nprepared 12504628 records...\nprepared 12751783 records...\nprepared 13006649 records...\nprepared 13253267 records...\nprepared 13502356 records...\nprepared 13751155 records...\nprepared 14001184 records...\nprepared 14251762 records...\nprepared 14500310 records...\nprepared 14750214 records...\nprepared 15001526 records...\nprepared 15252455 records...\nprepared 15501953 records...\nprepared 15752929 records...\nprepared 16001185 records...\nprepared 16251737 records...\nprepared 16501356 records...\nprepared 16750197 records...\nprepared 17003535 records...\nprepared 17250099 records...\nprepared 17356747 records, 0 collection pages in 2164.4s\n",
+  "vm_delta": {
+    "pgmajfault": 810,
+    "pgfault": 14326045,
+    "pgsteal_kswapd": 36169283,
+    "pgsteal_direct": 244625,
+    "pgscan_kswapd": 36171067,
+    "pgscan_direct": 245197,
+    "workingset_refault_file": 13711,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 11697,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15488372,
+    "Cached": 4555400,
+    "SwapCached": 80,
+    "Dirty": 774308,
+    "Writeback": 816
+  }
+}

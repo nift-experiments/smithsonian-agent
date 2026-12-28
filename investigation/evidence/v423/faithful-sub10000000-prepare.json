@@ -1,0 +1,50 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "/data/projects/faithful-sub-10000000/scripts/prepare.py",
+    "--raw",
+    "/data/subsets/raw-10000000",
+    "--workers",
+    "6"
+  ],
+  "cwd": "/data/projects/faithful-sub-10000000",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 1369.589,
+  "user_s": 4461.45,
+  "sys_s": 1594.92,
+  "max_rss_kib": 3804024,
+  "major_faults": 529,
+  "minor_faults": 6920101,
+  "fs_inputs": 54954336,
+  "fs_outputs": 110315888,
+  "voluntary_ctx": 9440248,
+  "involuntary_ctx": 4545095,
+  "sampled_peak_rss_kib": 1544,
+  "samples": 26437,
+  "stdout_tail": "",
+  "stderr_tail": "prepared 251556 records...\nprepared 502071 records...\nprepared 750356 records...\nprepared 1000732 records...\nprepared 1251749 records...\nprepared 1503743 records...\nprepared 1751130 records...\nprepared 2000024 records...\nprepared 2250419 records...\nprepared 2502435 records...\nprepared 2751117 records...\nprepared 3008428 records...\nprepared 3259605 records...\nprepared 3510985 records...\nprepared 3762490 records...\nprepared 4012715 records...\nprepared 4263959 records...\nprepared 4515228 records...\nprepared 4765282 records...\nprepared 5016917 records...\nprepared 5267377 records...\nprepared 5501264 records...\nprepared 5751105 records...\nprepared 6000663 records...\nprepared 6252424 records...\nprepared 6505768 records...\nprepared 6752316 records...\nprepared 7007343 records...\nprepared 7254410 records...\nprepared 7500626 records...\nprepared 7751497 records...\nprepared 8001236 records...\nprepared 8250144 records...\nprepared 8501502 records...\nprepared 8752292 records...\nprepared 9002426 records...\nprepared 9250530 records...\nprepared 9500450 records...\nprepared 9752979 records...\nprepared 10000120 records...\nprepared 10011859 records, 121964 collection pages in 1364.5s\n",
+  "vm_delta": {
+    "pgmajfault": 669,
+    "pgfault": 6957568,
+    "pgsteal_kswapd": 19474624,
+    "pgsteal_direct": 276108,
+    "pgscan_kswapd": 19475136,
+    "pgscan_direct": 276110,
+    "workingset_refault_file": 53,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 52,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15203572,
+    "Cached": 5308148,
+    "SwapCached": 12,
+    "Dirty": 313320,
+    "Writeback": 0
+  }
+}

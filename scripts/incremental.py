@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply change events through preparation, Nift build, search and sitemaps."""
 from __future__ import annotations
-import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,8 +166,16 @@ def main() -> None:
         affected = [str(x) for x in prep.get("affected_names", [])]
         deleted = [str(x) for x in prep.get("deleted_names", [])]
         batch_path = ROOT / "generated" / "tracked-batch.jsonl"
+        content_root = ROOT / "content"
+        content_root_existed = content_root.exists()
         if batch_path.exists() and batch_path.stat().st_size > 0:
             stages["tracking_registry"] = run([NIFT, "track", "--batch", str(batch_path)])
+            if not content_root_existed and content_root.exists():
+                # Preserve the optional-content layout of the existing build
+                # state: track --batch materialises empty content files, which
+                # would otherwise make the previously absent content root
+                # appear and invalidate every page's absent-dependency record.
+                shutil.rmtree(content_root, ignore_errors=True)
         post_registry_stamp = tracked_registry_stamp()
     else:
         prep = {}

@@ -1,0 +1,48 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/prepare.py",
+    "--raw",
+    "/data/subsets/raw-100000",
+    "--workers",
+    "6"
+  ],
+  "cwd": "/data/projects/faithful100",
+  "env": {},
+  "rc": 0,
+  "wall_s": 20.384,
+  "user_s": 34.77,
+  "sys_s": 36.5,
+  "max_rss_kib": 1713712,
+  "major_faults": 571,
+  "minor_faults": 482779,
+  "fs_inputs": 666800,
+  "fs_outputs": 1160288,
+  "voluntary_ctx": 114035,
+  "involuntary_ctx": 24814,
+  "sampled_peak_rss_kib": 1552,
+  "samples": 400,
+  "stdout_tail": "",
+  "stderr_tail": "prepared 101122 records, 11063 collection pages in 18.2s\n",
+  "vm_delta": {
+    "pgmajfault": 604,
+    "pgfault": 483432,
+    "pgsteal_kswapd": 533966,
+    "pgsteal_direct": 541,
+    "pgscan_kswapd": 533978,
+    "pgscan_direct": 545,
+    "workingset_refault_file": 416,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 3,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15408236,
+    "Cached": 4556340,
+    "SwapCached": 2760,
+    "Dirty": 176640,
+    "Writeback": 0
+  }
+}

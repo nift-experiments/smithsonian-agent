@@ -1,0 +1,47 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/verify_support.py",
+    "--all",
+    "--out",
+    "generated/verify-support-final.json"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {},
+  "rc": 0,
+  "wall_s": 500.614,
+  "user_s": 232.96,
+  "sys_s": 26.06,
+  "max_rss_kib": 6968404,
+  "major_faults": 7,
+  "minor_faults": 2814255,
+  "fs_inputs": 8051792,
+  "fs_outputs": 8,
+  "voluntary_ctx": 218760,
+  "involuntary_ctx": 814,
+  "sampled_peak_rss_kib": 1548,
+  "samples": 9920,
+  "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": {\n    \"search\": {\n      \"ok\": true,\n      \"problems\": []\n    },\n    \"sitemaps\": {\n      \"ok\": true,\n      \"problems\": []\n    },\n    \"a11y\": {\n      \"ok\": true,\n      \"problems\": []\n    }\n  }\n}\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 10,
+    "pgfault": 2849535,
+    "pgsteal_kswapd": 1832831,
+    "pgsteal_direct": 21928,
+    "pgscan_kswapd": 1833253,
+    "pgscan_direct": 22755,
+    "workingset_refault_file": 157,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 1,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15172432,
+    "Cached": 130700,
+    "SwapCached": 2760,
+    "Dirty": 4,
+    "Writeback": 0
+  }
+}

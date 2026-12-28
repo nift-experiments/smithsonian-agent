@@ -1,0 +1,46 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.23.0",
+    "build"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 331.752,
+  "user_s": 87.11,
+  "sys_s": 294.37,
+  "max_rss_kib": 9048232,
+  "major_faults": 173138,
+  "minor_faults": 3518253,
+  "fs_inputs": 36423360,
+  "fs_outputs": 280,
+  "voluntary_ctx": 784319,
+  "involuntary_ctx": 1214,
+  "sampled_peak_rss_kib": 1492,
+  "samples": 6585,
+  "stdout_tail": "rebuild causes:\n  \u21b3 page build metadata changed \u2192 11 files\naffected files: /, institutions, search, about, rights  +6 more\n\ud83d\udce6 11 files rebuilt successfully\ntime taken: 331.090263 seconds\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 174923,
+    "pgfault": 3718747,
+    "pgsteal_kswapd": 5190827,
+    "pgsteal_direct": 282926,
+    "pgscan_kswapd": 11892988,
+    "pgscan_direct": 1031906,
+    "workingset_refault_file": 1597212,
+    "workingset_refault_anon": 146989,
+    "workingset_activate_file": 559908,
+    "workingset_activate_anon": 90085
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15531008,
+    "Cached": 2968428,
+    "SwapCached": 2824,
+    "Dirty": 204,
+    "Writeback": 4
+  }
+}

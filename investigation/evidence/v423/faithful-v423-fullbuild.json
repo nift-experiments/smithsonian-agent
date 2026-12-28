@@ -1,0 +1,47 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.23.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 4743.417,
+  "user_s": 6440.09,
+  "sys_s": 3838.09,
+  "max_rss_kib": 13613992,
+  "major_faults": 49031,
+  "minor_faults": 8075483,
+  "fs_inputs": 209243440,
+  "fs_outputs": 403256096,
+  "voluntary_ctx": 18107052,
+  "involuntary_ctx": 43708,
+  "sampled_peak_rss_kib": 1544,
+  "samples": 94227,
+  "stdout_tail": "\ud83d\udce6 17497981 files built successfully\ntime taken: 4742.306306 seconds\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 50851,
+    "pgfault": 8387081,
+    "pgsteal_kswapd": 73217185,
+    "pgsteal_direct": 5031372,
+    "pgscan_kswapd": 84756398,
+    "pgscan_direct": 6097609,
+    "workingset_refault_file": 757519,
+    "workingset_refault_anon": 60640,
+    "workingset_activate_file": 237021,
+    "workingset_activate_anon": 28266
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15690200,
+    "Cached": 2959968,
+    "SwapCached": 2316,
+    "Dirty": 8,
+    "Writeback": 0
+  }
+}

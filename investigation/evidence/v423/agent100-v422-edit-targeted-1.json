@@ -1,0 +1,75 @@
+{
+  "project": "/data/projects/agent100-v422",
+  "nift": "/root/bin/nift-v4.22.0",
+  "mode": "targeted",
+  "count": 1,
+  "targets": [
+    "r/48/AAG.BED_ref223"
+  ],
+  "tag": "EDITBENCH-1-1798433716",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "generated": "2026-12-28T04:55:16Z",
+  "edit_build": {
+    "cmd": [
+      "/root/bin/nift-v4.22.0",
+      "build",
+      "r/48/AAG.BED_ref223"
+    ],
+    "rc": 0,
+    "wall_s": 0.017,
+    "max_rss_kib": 10624,
+    "major_faults": 0,
+    "minor_faults": 366,
+    "fs_inputs": 0,
+    "fs_outputs": 40,
+    "user_s": 0.0,
+    "sys_s": 0.0,
+    "built": null,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.009106 seconds\n",
+    "stderr_tail": ""
+  },
+  "markers_found": 1,
+  "edit_ok": true,
+  "revert_build": {
+    "cmd": [
+      "/root/bin/nift-v4.22.0",
+      "build",
+      "r/48/AAG.BED_ref223"
+    ],
+    "rc": 0,
+    "wall_s": 0.016,
+    "max_rss_kib": 10496,
+    "major_faults": 0,
+    "minor_faults": 362,
+    "fs_inputs": 0,
+    "fs_outputs": 40,
+    "user_s": 0.0,
+    "sys_s": 0.0,
+    "built": null,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.009052 seconds\n",
+    "stderr_tail": ""
+  },
+  "restored_hashes": 1,
+  "restore_ok": true,
+  "settled_build": {
+    "cmd": [
+      "/root/bin/nift-v4.22.0",
+      "build",
+      "r/48/AAG.BED_ref223"
+    ],
+    "rc": 0,
+    "wall_s": 0.016,
+    "max_rss_kib": 10624,
+    "major_faults": 0,
+    "minor_faults": 364,
+    "fs_inputs": 0,
+    "fs_outputs": 40,
+    "user_s": 0.0,
+    "sys_s": 0.0,
+    "built": null,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.008663 seconds\n",
+    "stderr_tail": ""
+  }
+}

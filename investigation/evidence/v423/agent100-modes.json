@@ -1,0 +1,2884 @@
+{
+  "mode": "agent",
+  "project": "/data/projects/agent100-legacy",
+  "generated": "2026-12-28T04:55:21Z",
+  "modes": {
+    "modified": {
+      "mode_init_wall_s": 0.598,
+      "mode_init": {
+        "mode": "agent",
+        "events": 0,
+        "ops": [],
+        "strategy_requested": "auto",
+        "decision": "full",
+        "fallback_reasons": [
+          "no_trusted_state"
+        ],
+        "changed_shared": [
+          ".nift/config.json",
+          "templates/about.html",
+          "templates/developers.html",
+          "templates/home.html",
+          "templates/institution.html",
+          "templates/institutions.html",
+          "templates/partials/footer.html",
+          "templates/partials/head.html",
+          "templates/partials/header.html",
+          "templates/record.html",
+          "templates/rights.html",
+          "templates/search.html",
+          "templates/template.html"
+        ],
+        "affected_names": [],
+        "deleted_names": [],
+        "targets": 0,
+        "seconds": 0.501,
+        "stages": {
+          "nift_build": 0.4881
+        },
+        "stage_rss_mib": {
+          "nift_build": 61.336
+        },
+        "detail": {
+          "nift_build": {
+            "command": [
+              "/root/bin/nift-v4.23.0",
+              "build"
+            ],
+            "seconds": 0.4881,
+            "max_rss_mib": 61.336,
+            "stdout_tail": "built r/48/AAG.BED_ref223\n    \u21b3 dependency changed: generated/data/routes/r/48/AAG.BED_ref223.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.477194 seconds\n",
+            "stderr_tail": "",
+            "mode": "full",
+            "targets": 0
+          }
+        }
+      },
+      "bench": {
+        "mode": "agent",
+        "project": "/data/projects/agent100-legacy",
+        "nift": "/root/bin/nift-v4.23.0",
+        "generated": "2026-12-28T04:55:21Z",
+        "scenarios": {
+          "noop": {
+            "samples": [
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 0.224,
+                "stdout_tail": "\u2713 101156 tracked files are up to date\ntime taken: 0.216908 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 29.141,
+                "run": 1
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 0.234,
+                "stdout_tail": "\u2713 101156 tracked files are up to date\ntime taken: 0.225 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 29.086,
+                "run": 2
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 0.268,
+                "stdout_tail": "\u2713 101156 tracked files are up to date\ntime taken: 0.25911 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 28.672,
+                "run": 3
+              }
+            ],
+            "median_s": 0.234
+          },
+          "edits": {
+            "1": {
+              "records": 1,
+              "update": {
+                "mode": "agent",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.167,
+                "stages": {
+                  "prepare": 0.0439,
+                  "nift_build": 0.0506,
+                  "search_update": 0.064
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 28.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/edit-1.json"
+                    ],
+                    "seconds": 0.0439,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717"
+                    ],
+                    "seconds": 0.0506,
+                    "max_rss_mib": 28.375,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.044528 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.064,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.285,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.167,\n  \"stages\": {\n    \"prepare\": 0.0439,\n    \"nift_build\": 0.0506,\n    \"search_update\": 0.064\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 28.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "agent",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.088,
+                "stages": {
+                  "prepare": 0.0069,
+                  "nift_build": 0.0448,
+                  "search_update": 0.0314
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.125,
+                  "nift_build": 28.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/revert-1.json"
+                    ],
+                    "seconds": 0.0069,
+                    "max_rss_mib": 18.125,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717"
+                    ],
+                    "seconds": 0.0448,
+                    "max_rss_mib": 28.375,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.039557 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0314,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.163,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.088,\n  \"stages\": {\n    \"prepare\": 0.0069,\n    \"nift_build\": 0.0448,\n    \"search_update\": 0.0314\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.125,\n    \"nift_build\": 28.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 1,
+              "restored_hashes": 1,
+              "marker_absent_after_revert": 1
+            },
+            "10": {
+              "records": 10,
+              "update": {
+                "mode": "agent",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.142,
+                "stages": {
+                  "prepare": 0.05,
+                  "nift_build": 0.0641,
+                  "search_update": 0.0226
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 28.125,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/edit-10.json"
+                    ],
+                    "seconds": 0.05,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712"
+                    ],
+                    "seconds": 0.0641,
+                    "max_rss_mib": 28.125,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.059133 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0226,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.221,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.142,\n  \"stages\": {\n    \"prepare\": 0.05,\n    \"nift_build\": 0.0641,\n    \"search_update\": 0.0226\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 28.125,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "agent",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.116,
+                "stages": {
+                  "prepare": 0.0205,
+                  "nift_build": 0.0652,
+                  "search_update": 0.024
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 28.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/revert-10.json"
+                    ],
+                    "seconds": 0.0205,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712"
+                    ],
+                    "seconds": 0.0652,
+                    "max_rss_mib": 28.25,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.059776 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.024,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.217,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.116,\n  \"stages\": {\n    \"prepare\": 0.0205,\n    \"nift_build\": 0.0652,\n    \"search_update\": 0.024\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 28.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 10,
+              "restored_hashes": 10,
+              "marker_absent_after_revert": 10
+            },
+            "100": {
+              "records": 100,
+              "update": {
+                "mode": "agent",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712",
+                  "r/c5/nmah_898840",
+                  "r/fd/nmah_993213",
+                  "r/26/nmah_670614",
+                  "r/af/nmah_1290470",
+                  "r/75/nmah_1290739",
+                  "r/07/nmah_1319229",
+                  "r/fe/nmah_1318979",
+                  "r/76/nmah_1377381",
+                  "r/a7/nmah_1424426",
+                  "r/2f/nmah_1182168",
+                  "r/82/nmah_1017856",
+                  "r/12/nmah_1016684",
+                  "r/e3/nmah_601125",
+                  "r/74/nmah_604044",
+                  "r/63/nmah_685594",
+                  "r/90/nmah_1992317",
+                  "r/56/nmah_1211782",
+                  "r/ae/nmah_1255694",
+                  "r/87/nmah_1165026",
+                  "r/d8/nmah_1015214",
+                  "r/12/nmah_301442",
+                  "r/55/nmah_1975436",
+                  "r/35/nmah_798654",
+                  "r/3f/nmah_800223",
+                  "r/6c/nmah_672830",
+                  "r/86/nmah_749349",
+                  "r/d1/nmah_665284",
+                  "r/0c/nmah_544702",
+                  "r/4d/nmah_678369",
+                  "r/a3/nmah_1296933",
+                  "r/cd/nmah_1328043",
+                  "r/2f/nmah_1331487",
+                  "r/0c/nmah_1014639",
+                  "r/0c/nmah_1014334",
+                  "r/0f/nmah_1019365",
+                  "r/a4/nmah_1012552",
+                  "r/69/nmah_1017732",
+                  "r/4e/nmah_602578",
+                  "r/04/nmah_211006",
+                  "r/ef/nmah_995284",
+                  "r/ae/nmah_1024212",
+                  "r/3c/nmah_1024654",
+                  "r/c9/nmah_1026439",
+                  "r/40/nmah_1249613",
+                  "r/7b/nmah_1329356",
+                  "r/76/nmah_1306046",
+                  "r/f7/nmah_1276791",
+                  "r/4d/nmah_655100",
+                  "r/34/nmah_2031435",
+                  "r/b8/nmah_308708",
+                  "r/55/nmah_670295",
+                  "r/eb/nmah_669220",
+                  "r/64/nmah_803245",
+                  "r/c8/nmah_515155",
+                  "r/ed/nmah_656206",
+                  "r/ba/nmah_362939",
+                  "r/b6/nmah_2039712",
+                  "r/00/nmah_796000",
+                  "r/21/nmah_513954",
+                  "r/42/nmah_2029476",
+                  "r/92/nmah_669780",
+                  "r/39/nmah_956405",
+                  "r/ef/nmah_1249883",
+                  "r/b5/nmah_1282295",
+                  "r/c9/nmah_1319421",
+                  "r/5a/nmah_1324507",
+                  "r/ac/nmah_1335631",
+                  "r/19/nmah_1339445",
+                  "r/02/nmah_1411722",
+                  "r/be/nmah_1018556",
+                  "r/da/nmah_601287",
+                  "r/87/nmah_1203939",
+                  "r/16/nmah_1250235",
+                  "r/90/nmah_1271135",
+                  "r/b6/nmah_1289596",
+                  "r/ba/nmah_1274123",
+                  "r/fd/nmah_404005",
+                  "r/19/nmah_313093",
+                  "r/66/nmah_1233346",
+                  "r/06/nmah_1271797",
+                  "r/38/nmah_529952",
+                  "r/11/nmah_1402802",
+                  "r/03/nmah_1320676",
+                  "r/db/nmah_375503",
+                  "r/cd/nmah_984635",
+                  "r/f5/nmah_882674",
+                  "r/a9/nmah_1223218",
+                  "r/93/nmah_1408510",
+                  "r/33/nmah_1140122",
+                  "r/17/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.561,
+                "stages": {
+                  "prepare": 0.3402,
+                  "nift_build": 0.157,
+                  "search_update": 0.053
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.5,
+                  "nift_build": 28.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/edit-100.json"
+                    ],
+                    "seconds": 0.3402,
+                    "max_rss_mib": 19.5,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712",
+                      "r/c5/nmah_898840",
+                      "r/fd/nmah_993213",
+                      "r/26/nmah_670614",
+                      "r/af/nmah_1290470",
+                      "r/75/nmah_1290739",
+                      "r/07/nmah_1319229",
+                      "r/fe/nmah_1318979",
+                      "r/76/nmah_1377381",
+                      "r/a7/nmah_1424426",
+                      "r/2f/nmah_1182168",
+                      "r/82/nmah_1017856",
+                      "r/12/nmah_1016684",
+                      "r/e3/nmah_601125",
+                      "r/74/nmah_604044",
+                      "r/63/nmah_685594",
+                      "r/90/nmah_1992317",
+                      "r/56/nmah_1211782",
+                      "r/ae/nmah_1255694",
+                      "r/87/nmah_1165026",
+                      "r/d8/nmah_1015214",
+                      "r/12/nmah_301442",
+                      "r/55/nmah_1975436",
+                      "r/35/nmah_798654",
+                      "r/3f/nmah_800223",
+                      "r/6c/nmah_672830",
+                      "r/86/nmah_749349",
+                      "r/d1/nmah_665284",
+                      "r/0c/nmah_544702",
+                      "r/4d/nmah_678369",
+                      "r/a3/nmah_1296933",
+                      "r/cd/nmah_1328043",
+                      "r/2f/nmah_1331487",
+                      "r/0c/nmah_1014639",
+                      "r/0c/nmah_1014334",
+                      "r/0f/nmah_1019365",
+                      "r/a4/nmah_1012552",
+                      "r/69/nmah_1017732",
+                      "r/4e/nmah_602578",
+                      "r/04/nmah_211006",
+                      "r/ef/nmah_995284",
+                      "r/ae/nmah_1024212",
+                      "r/3c/nmah_1024654",
+                      "r/c9/nmah_1026439",
+                      "r/40/nmah_1249613",
+                      "r/7b/nmah_1329356",
+                      "r/76/nmah_1306046",
+                      "r/f7/nmah_1276791",
+                      "r/4d/nmah_655100",
+                      "r/34/nmah_2031435",
+                      "r/b8/nmah_308708",
+                      "r/55/nmah_670295",
+                      "r/eb/nmah_669220",
+                      "r/64/nmah_803245",
+                      "r/c8/nmah_515155",
+                      "r/ed/nmah_656206",
+                      "r/ba/nmah_362939",
+                      "r/b6/nmah_2039712",
+                      "r/00/nmah_796000",
+                      "r/21/nmah_513954",
+                      "r/42/nmah_2029476",
+                      "r/92/nmah_669780",
+                      "r/39/nmah_956405",
+                      "r/ef/nmah_1249883",
+                      "r/b5/nmah_1282295",
+                      "r/c9/nmah_1319421",
+                      "r/5a/nmah_1324507",
+                      "r/ac/nmah_1335631",
+                      "r/19/nmah_1339445",
+                      "r/02/nmah_1411722",
+                      "r/be/nmah_1018556",
+                      "r/da/nmah_601287",
+                      "r/87/nmah_1203939",
+                      "r/16/nmah_1250235",
+                      "r/90/nmah_1271135",
+                      "r/b6/nmah_1289596",
+                      "r/ba/nmah_1274123",
+                      "r/fd/nmah_404005",
+                      "r/19/nmah_313093",
+                      "r/66/nmah_1233346",
+                      "r/06/nmah_1271797",
+                      "r/38/nmah_529952",
+                      "r/11/nmah_1402802",
+                      "r/03/nmah_1320676",
+                      "r/db/nmah_375503",
+                      "r/cd/nmah_984635",
+                      "r/f5/nmah_882674",
+                      "r/a9/nmah_1223218",
+                      "r/93/nmah_1408510",
+                      "r/33/nmah_1140122",
+                      "r/17/nmah_1236548"
+                    ],
+                    "seconds": 0.157,
+                    "max_rss_mib": 28.25,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.151737 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.053,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.648,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.561,\n  \"stages\": {\n    \"prepare\": 0.3402,\n    \"nift_build\": 0.157,\n    \"search_update\": 0.053\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.5,\n    \"nift_build\": 28.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "agent",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712",
+                  "r/c5/nmah_898840",
+                  "r/fd/nmah_993213",
+                  "r/26/nmah_670614",
+                  "r/af/nmah_1290470",
+                  "r/75/nmah_1290739",
+                  "r/07/nmah_1319229",
+                  "r/fe/nmah_1318979",
+                  "r/76/nmah_1377381",
+                  "r/a7/nmah_1424426",
+                  "r/2f/nmah_1182168",
+                  "r/82/nmah_1017856",
+                  "r/12/nmah_1016684",
+                  "r/e3/nmah_601125",
+                  "r/74/nmah_604044",
+                  "r/63/nmah_685594",
+                  "r/90/nmah_1992317",
+                  "r/56/nmah_1211782",
+                  "r/ae/nmah_1255694",
+                  "r/87/nmah_1165026",
+                  "r/d8/nmah_1015214",
+                  "r/12/nmah_301442",
+                  "r/55/nmah_1975436",
+                  "r/35/nmah_798654",
+                  "r/3f/nmah_800223",
+                  "r/6c/nmah_672830",
+                  "r/86/nmah_749349",
+                  "r/d1/nmah_665284",
+                  "r/0c/nmah_544702",
+                  "r/4d/nmah_678369",
+                  "r/a3/nmah_1296933",
+                  "r/cd/nmah_1328043",
+                  "r/2f/nmah_1331487",
+                  "r/0c/nmah_1014639",
+                  "r/0c/nmah_1014334",
+                  "r/0f/nmah_1019365",
+                  "r/a4/nmah_1012552",
+                  "r/69/nmah_1017732",
+                  "r/4e/nmah_602578",
+                  "r/04/nmah_211006",
+                  "r/ef/nmah_995284",
+                  "r/ae/nmah_1024212",
+                  "r/3c/nmah_1024654",
+                  "r/c9/nmah_1026439",
+                  "r/40/nmah_1249613",
+                  "r/7b/nmah_1329356",
+                  "r/76/nmah_1306046",
+                  "r/f7/nmah_1276791",
+                  "r/4d/nmah_655100",
+                  "r/34/nmah_2031435",
+                  "r/b8/nmah_308708",
+                  "r/55/nmah_670295",
+                  "r/eb/nmah_669220",
+                  "r/64/nmah_803245",
+                  "r/c8/nmah_515155",
+                  "r/ed/nmah_656206",
+                  "r/ba/nmah_362939",
+                  "r/b6/nmah_2039712",
+                  "r/00/nmah_796000",
+                  "r/21/nmah_513954",
+                  "r/42/nmah_2029476",
+                  "r/92/nmah_669780",
+                  "r/39/nmah_956405",
+                  "r/ef/nmah_1249883",
+                  "r/b5/nmah_1282295",
+                  "r/c9/nmah_1319421",
+                  "r/5a/nmah_1324507",
+                  "r/ac/nmah_1335631",
+                  "r/19/nmah_1339445",
+                  "r/02/nmah_1411722",
+                  "r/be/nmah_1018556",
+                  "r/da/nmah_601287",
+                  "r/87/nmah_1203939",
+                  "r/16/nmah_1250235",
+                  "r/90/nmah_1271135",
+                  "r/b6/nmah_1289596",
+                  "r/ba/nmah_1274123",
+                  "r/fd/nmah_404005",
+                  "r/19/nmah_313093",
+                  "r/66/nmah_1233346",
+                  "r/06/nmah_1271797",
+                  "r/38/nmah_529952",
+                  "r/11/nmah_1402802",
+                  "r/03/nmah_1320676",
+                  "r/db/nmah_375503",
+                  "r/cd/nmah_984635",
+                  "r/f5/nmah_882674",
+                  "r/a9/nmah_1223218",
+                  "r/93/nmah_1408510",
+                  "r/33/nmah_1140122",
+                  "r/17/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.489,
+                "stages": {
+                  "prepare": 0.2473,
+                  "nift_build": 0.1604,
+                  "search_update": 0.0705
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.238,
+                  "nift_build": 28.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/revert-100.json"
+                    ],
+                    "seconds": 0.2473,
+                    "max_rss_mib": 19.238,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712",
+                      "r/c5/nmah_898840",
+                      "r/fd/nmah_993213",
+                      "r/26/nmah_670614",
+                      "r/af/nmah_1290470",
+                      "r/75/nmah_1290739",
+                      "r/07/nmah_1319229",
+                      "r/fe/nmah_1318979",
+                      "r/76/nmah_1377381",
+                      "r/a7/nmah_1424426",
+                      "r/2f/nmah_1182168",
+                      "r/82/nmah_1017856",
+                      "r/12/nmah_1016684",
+                      "r/e3/nmah_601125",
+                      "r/74/nmah_604044",
+                      "r/63/nmah_685594",
+                      "r/90/nmah_1992317",
+                      "r/56/nmah_1211782",
+                      "r/ae/nmah_1255694",
+                      "r/87/nmah_1165026",
+                      "r/d8/nmah_1015214",
+                      "r/12/nmah_301442",
+                      "r/55/nmah_1975436",
+                      "r/35/nmah_798654",
+                      "r/3f/nmah_800223",
+                      "r/6c/nmah_672830",
+                      "r/86/nmah_749349",
+                      "r/d1/nmah_665284",
+                      "r/0c/nmah_544702",
+                      "r/4d/nmah_678369",
+                      "r/a3/nmah_1296933",
+                      "r/cd/nmah_1328043",
+                      "r/2f/nmah_1331487",
+                      "r/0c/nmah_1014639",
+                      "r/0c/nmah_1014334",
+                      "r/0f/nmah_1019365",
+                      "r/a4/nmah_1012552",
+                      "r/69/nmah_1017732",
+                      "r/4e/nmah_602578",
+                      "r/04/nmah_211006",
+                      "r/ef/nmah_995284",
+                      "r/ae/nmah_1024212",
+                      "r/3c/nmah_1024654",
+                      "r/c9/nmah_1026439",
+                      "r/40/nmah_1249613",
+                      "r/7b/nmah_1329356",
+                      "r/76/nmah_1306046",
+                      "r/f7/nmah_1276791",
+                      "r/4d/nmah_655100",
+                      "r/34/nmah_2031435",
+                      "r/b8/nmah_308708",
+                      "r/55/nmah_670295",
+                      "r/eb/nmah_669220",
+                      "r/64/nmah_803245",
+                      "r/c8/nmah_515155",
+                      "r/ed/nmah_656206",
+                      "r/ba/nmah_362939",
+                      "r/b6/nmah_2039712",
+                      "r/00/nmah_796000",
+                      "r/21/nmah_513954",
+                      "r/42/nmah_2029476",
+                      "r/92/nmah_669780",
+                      "r/39/nmah_956405",
+                      "r/ef/nmah_1249883",
+                      "r/b5/nmah_1282295",
+                      "r/c9/nmah_1319421",
+                      "r/5a/nmah_1324507",
+                      "r/ac/nmah_1335631",
+                      "r/19/nmah_1339445",
+                      "r/02/nmah_1411722",
+                      "r/be/nmah_1018556",
+                      "r/da/nmah_601287",
+                      "r/87/nmah_1203939",
+                      "r/16/nmah_1250235",
+                      "r/90/nmah_1271135",
+                      "r/b6/nmah_1289596",
+                      "r/ba/nmah_1274123",
+                      "r/fd/nmah_404005",
+                      "r/19/nmah_313093",
+                      "r/66/nmah_1233346",
+                      "r/06/nmah_1271797",
+                      "r/38/nmah_529952",
+                      "r/11/nmah_1402802",
+                      "r/03/nmah_1320676",
+                      "r/db/nmah_375503",
+                      "r/cd/nmah_984635",
+                      "r/f5/nmah_882674",
+                      "r/a9/nmah_1223218",
+                      "r/93/nmah_1408510",
+                      "r/33/nmah_1140122",
+                      "r/17/nmah_1236548"
+                    ],
+                    "seconds": 0.1604,
+                    "max_rss_mib": 28.375,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.155402 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0705,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.582,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.489,\n  \"stages\": {\n    \"prepare\": 0.2473,\n    \"nift_build\": 0.1604,\n    \"search_update\": 0.0705\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.238,\n    \"nift_build\": 28.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 100,
+              "restored_hashes": 100,
+              "marker_absent_after_revert": 100
+            }
+          }
+        }
+      }
+    },
+    "hash": {
+      "mode_init_wall_s": 53.0,
+      "mode_init": {
+        "mode": "agent",
+        "events": 0,
+        "ops": [],
+        "strategy_requested": "auto",
+        "decision": "full",
+        "fallback_reasons": [
+          "shared_dependency_changed"
+        ],
+        "changed_shared": [
+          ".nift/config.json"
+        ],
+        "affected_names": [],
+        "deleted_names": [],
+        "targets": 0,
+        "seconds": 52.909,
+        "stages": {
+          "nift_build": 52.9041
+        },
+        "stage_rss_mib": {
+          "nift_build": 93.344
+        },
+        "detail": {
+          "nift_build": {
+            "command": [
+              "/root/bin/nift-v4.23.0",
+              "build"
+            ],
+            "seconds": 52.9041,
+            "max_rss_mib": 93.344,
+            "stdout_tail": "rebuild causes:\n  \u21b3 page build metadata is missing \u2192 101156 files\naffected files: r/48/AAG.BED_ref223, r/d3/AAG.FAV_ref2369, r/05/AAG.MON_ref2036, r/95/AAG.FAV_ref576, r/d0/AAG.FLE_ref250  +101151 more\n\ud83d\udce6 101156 files rebuilt successfully\ntime taken: 52.881291 seconds\n",
+            "stderr_tail": "",
+            "mode": "full",
+            "targets": 0
+          }
+        }
+      },
+      "bench": {
+        "mode": "agent",
+        "project": "/data/projects/agent100-legacy",
+        "nift": "/root/bin/nift-v4.23.0",
+        "generated": "2026-12-28T04:56:18Z",
+        "scenarios": {
+          "noop": {
+            "samples": [
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 18.621,
+                "stdout_tail": "\u2713 101156 tracked files are up to date\ntime taken: 18.608575 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 49.387,
+                "run": 1
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 5.763,
+                "stdout_tail": "\u2713 101156 tracked files are up to date\ntime taken: 5.750395 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 51.348,
+                "run": 2
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 5.67,
+                "stdout_tail": "\u2713 101156 tracked files are up to date\ntime taken: 5.654408 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 49.008,
+                "run": 3
+              }
+            ],
+            "median_s": 5.763
+          },
+          "edits": {
+            "1": {
+              "records": 1,
+              "update": {
+                "mode": "agent",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.059,
+                "stages": {
+                  "prepare": 0.0063,
+                  "nift_build": 0.0206,
+                  "search_update": 0.0218
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.125,
+                  "nift_build": 18.125,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/edit-1.json"
+                    ],
+                    "seconds": 0.0063,
+                    "max_rss_mib": 18.125,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717"
+                    ],
+                    "seconds": 0.0206,
+                    "max_rss_mib": 18.125,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.016446 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0218,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.175,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.059,\n  \"stages\": {\n    \"prepare\": 0.0063,\n    \"nift_build\": 0.0206,\n    \"search_update\": 0.0218\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.125,\n    \"nift_build\": 18.125,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "agent",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.044,
+                "stages": {
+                  "prepare": 0.0054,
+                  "nift_build": 0.0136,
+                  "search_update": 0.02
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.125,
+                  "nift_build": 18.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/revert-1.json"
+                    ],
+                    "seconds": 0.0054,
+                    "max_rss_mib": 18.125,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717"
+                    ],
+                    "seconds": 0.0136,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.00918 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.02,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.128,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.044,\n  \"stages\": {\n    \"prepare\": 0.0054,\n    \"nift_build\": 0.0136,\n    \"search_update\": 0.02\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.125,\n    \"nift_build\": 18.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 1,
+              "restored_hashes": 1,
+              "marker_absent_after_revert": 1
+            },
+            "10": {
+              "records": 10,
+              "update": {
+                "mode": "agent",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.087,
+                "stages": {
+                  "prepare": 0.014,
+                  "nift_build": 0.0371,
+                  "search_update": 0.0246
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 18.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/edit-10.json"
+                    ],
+                    "seconds": 0.014,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712"
+                    ],
+                    "seconds": 0.0371,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.031543 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0246,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.197,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.087,\n  \"stages\": {\n    \"prepare\": 0.014,\n    \"nift_build\": 0.0371,\n    \"search_update\": 0.0246\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 18.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "agent",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.113,
+                "stages": {
+                  "prepare": 0.0107,
+                  "nift_build": 0.0583,
+                  "search_update": 0.0378
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 18.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/revert-10.json"
+                    ],
+                    "seconds": 0.0107,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712"
+                    ],
+                    "seconds": 0.0583,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.052935 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0378,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.212,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.113,\n  \"stages\": {\n    \"prepare\": 0.0107,\n    \"nift_build\": 0.0583,\n    \"search_update\": 0.0378\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 18.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 10,
+              "restored_hashes": 10,
+              "marker_absent_after_revert": 10
+            },
+            "100": {
+              "records": 100,
+              "update": {
+                "mode": "agent",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712",
+                  "r/c5/nmah_898840",
+                  "r/fd/nmah_993213",
+                  "r/26/nmah_670614",
+                  "r/af/nmah_1290470",
+                  "r/75/nmah_1290739",
+                  "r/07/nmah_1319229",
+                  "r/fe/nmah_1318979",
+                  "r/76/nmah_1377381",
+                  "r/a7/nmah_1424426",
+                  "r/2f/nmah_1182168",
+                  "r/82/nmah_1017856",
+                  "r/12/nmah_1016684",
+                  "r/e3/nmah_601125",
+                  "r/74/nmah_604044",
+                  "r/63/nmah_685594",
+                  "r/90/nmah_1992317",
+                  "r/56/nmah_1211782",
+                  "r/ae/nmah_1255694",
+                  "r/87/nmah_1165026",
+                  "r/d8/nmah_1015214",
+                  "r/12/nmah_301442",
+                  "r/55/nmah_1975436",
+                  "r/35/nmah_798654",
+                  "r/3f/nmah_800223",
+                  "r/6c/nmah_672830",
+                  "r/86/nmah_749349",
+                  "r/d1/nmah_665284",
+                  "r/0c/nmah_544702",
+                  "r/4d/nmah_678369",
+                  "r/a3/nmah_1296933",
+                  "r/cd/nmah_1328043",
+                  "r/2f/nmah_1331487",
+                  "r/0c/nmah_1014639",
+                  "r/0c/nmah_1014334",
+                  "r/0f/nmah_1019365",
+                  "r/a4/nmah_1012552",
+                  "r/69/nmah_1017732",
+                  "r/4e/nmah_602578",
+                  "r/04/nmah_211006",
+                  "r/ef/nmah_995284",
+                  "r/ae/nmah_1024212",
+                  "r/3c/nmah_1024654",
+                  "r/c9/nmah_1026439",
+                  "r/40/nmah_1249613",
+                  "r/7b/nmah_1329356",
+                  "r/76/nmah_1306046",
+                  "r/f7/nmah_1276791",
+                  "r/4d/nmah_655100",
+                  "r/34/nmah_2031435",
+                  "r/b8/nmah_308708",
+                  "r/55/nmah_670295",
+                  "r/eb/nmah_669220",
+                  "r/64/nmah_803245",
+                  "r/c8/nmah_515155",
+                  "r/ed/nmah_656206",
+                  "r/ba/nmah_362939",
+                  "r/b6/nmah_2039712",
+                  "r/00/nmah_796000",
+                  "r/21/nmah_513954",
+                  "r/42/nmah_2029476",
+                  "r/92/nmah_669780",
+                  "r/39/nmah_956405",
+                  "r/ef/nmah_1249883",
+                  "r/b5/nmah_1282295",
+                  "r/c9/nmah_1319421",
+                  "r/5a/nmah_1324507",
+                  "r/ac/nmah_1335631",
+                  "r/19/nmah_1339445",
+                  "r/02/nmah_1411722",
+                  "r/be/nmah_1018556",
+                  "r/da/nmah_601287",
+                  "r/87/nmah_1203939",
+                  "r/16/nmah_1250235",
+                  "r/90/nmah_1271135",
+                  "r/b6/nmah_1289596",
+                  "r/ba/nmah_1274123",
+                  "r/fd/nmah_404005",
+                  "r/19/nmah_313093",
+                  "r/66/nmah_1233346",
+                  "r/06/nmah_1271797",
+                  "r/38/nmah_529952",
+                  "r/11/nmah_1402802",
+                  "r/03/nmah_1320676",
+                  "r/db/nmah_375503",
+                  "r/cd/nmah_984635",
+                  "r/f5/nmah_882674",
+                  "r/a9/nmah_1223218",
+                  "r/93/nmah_1408510",
+                  "r/33/nmah_1140122",
+                  "r/17/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.428,
+                "stages": {
+                  "prepare": 0.0811,
+                  "nift_build": 0.2524,
+                  "search_update": 0.0859
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.375,
+                  "nift_build": 19.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/edit-100.json"
+                    ],
+                    "seconds": 0.0811,
+                    "max_rss_mib": 19.375,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712",
+                      "r/c5/nmah_898840",
+                      "r/fd/nmah_993213",
+                      "r/26/nmah_670614",
+                      "r/af/nmah_1290470",
+                      "r/75/nmah_1290739",
+                      "r/07/nmah_1319229",
+                      "r/fe/nmah_1318979",
+                      "r/76/nmah_1377381",
+                      "r/a7/nmah_1424426",
+                      "r/2f/nmah_1182168",
+                      "r/82/nmah_1017856",
+                      "r/12/nmah_1016684",
+                      "r/e3/nmah_601125",
+                      "r/74/nmah_604044",
+                      "r/63/nmah_685594",
+                      "r/90/nmah_1992317",
+                      "r/56/nmah_1211782",
+                      "r/ae/nmah_1255694",
+                      "r/87/nmah_1165026",
+                      "r/d8/nmah_1015214",
+                      "r/12/nmah_301442",
+                      "r/55/nmah_1975436",
+                      "r/35/nmah_798654",
+                      "r/3f/nmah_800223",
+                      "r/6c/nmah_672830",
+                      "r/86/nmah_749349",
+                      "r/d1/nmah_665284",
+                      "r/0c/nmah_544702",
+                      "r/4d/nmah_678369",
+                      "r/a3/nmah_1296933",
+                      "r/cd/nmah_1328043",
+                      "r/2f/nmah_1331487",
+                      "r/0c/nmah_1014639",
+                      "r/0c/nmah_1014334",
+                      "r/0f/nmah_1019365",
+                      "r/a4/nmah_1012552",
+                      "r/69/nmah_1017732",
+                      "r/4e/nmah_602578",
+                      "r/04/nmah_211006",
+                      "r/ef/nmah_995284",
+                      "r/ae/nmah_1024212",
+                      "r/3c/nmah_1024654",
+                      "r/c9/nmah_1026439",
+                      "r/40/nmah_1249613",
+                      "r/7b/nmah_1329356",
+                      "r/76/nmah_1306046",
+                      "r/f7/nmah_1276791",
+                      "r/4d/nmah_655100",
+                      "r/34/nmah_2031435",
+                      "r/b8/nmah_308708",
+                      "r/55/nmah_670295",
+                      "r/eb/nmah_669220",
+                      "r/64/nmah_803245",
+                      "r/c8/nmah_515155",
+                      "r/ed/nmah_656206",
+                      "r/ba/nmah_362939",
+                      "r/b6/nmah_2039712",
+                      "r/00/nmah_796000",
+                      "r/21/nmah_513954",
+                      "r/42/nmah_2029476",
+                      "r/92/nmah_669780",
+                      "r/39/nmah_956405",
+                      "r/ef/nmah_1249883",
+                      "r/b5/nmah_1282295",
+                      "r/c9/nmah_1319421",
+                      "r/5a/nmah_1324507",
+                      "r/ac/nmah_1335631",
+                      "r/19/nmah_1339445",
+                      "r/02/nmah_1411722",
+                      "r/be/nmah_1018556",
+                      "r/da/nmah_601287",
+                      "r/87/nmah_1203939",
+                      "r/16/nmah_1250235",
+                      "r/90/nmah_1271135",
+                      "r/b6/nmah_1289596",
+                      "r/ba/nmah_1274123",
+                      "r/fd/nmah_404005",
+                      "r/19/nmah_313093",
+                      "r/66/nmah_1233346",
+                      "r/06/nmah_1271797",
+                      "r/38/nmah_529952",
+                      "r/11/nmah_1402802",
+                      "r/03/nmah_1320676",
+                      "r/db/nmah_375503",
+                      "r/cd/nmah_984635",
+                      "r/f5/nmah_882674",
+                      "r/a9/nmah_1223218",
+                      "r/93/nmah_1408510",
+                      "r/33/nmah_1140122",
+                      "r/17/nmah_1236548"
+                    ],
+                    "seconds": 0.2524,
+                    "max_rss_mib": 19.375,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.247799 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0859,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.512,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.428,\n  \"stages\": {\n    \"prepare\": 0.0811,\n    \"nift_build\": 0.2524,\n    \"search_update\": 0.0859\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.375,\n    \"nift_build\": 19.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "agent",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712",
+                  "r/c5/nmah_898840",
+                  "r/fd/nmah_993213",
+                  "r/26/nmah_670614",
+                  "r/af/nmah_1290470",
+                  "r/75/nmah_1290739",
+                  "r/07/nmah_1319229",
+                  "r/fe/nmah_1318979",
+                  "r/76/nmah_1377381",
+                  "r/a7/nmah_1424426",
+                  "r/2f/nmah_1182168",
+                  "r/82/nmah_1017856",
+                  "r/12/nmah_1016684",
+                  "r/e3/nmah_601125",
+                  "r/74/nmah_604044",
+                  "r/63/nmah_685594",
+                  "r/90/nmah_1992317",
+                  "r/56/nmah_1211782",
+                  "r/ae/nmah_1255694",
+                  "r/87/nmah_1165026",
+                  "r/d8/nmah_1015214",
+                  "r/12/nmah_301442",
+                  "r/55/nmah_1975436",
+                  "r/35/nmah_798654",
+                  "r/3f/nmah_800223",
+                  "r/6c/nmah_672830",
+                  "r/86/nmah_749349",
+                  "r/d1/nmah_665284",
+                  "r/0c/nmah_544702",
+                  "r/4d/nmah_678369",
+                  "r/a3/nmah_1296933",
+                  "r/cd/nmah_1328043",
+                  "r/2f/nmah_1331487",
+                  "r/0c/nmah_1014639",
+                  "r/0c/nmah_1014334",
+                  "r/0f/nmah_1019365",
+                  "r/a4/nmah_1012552",
+                  "r/69/nmah_1017732",
+                  "r/4e/nmah_602578",
+                  "r/04/nmah_211006",
+                  "r/ef/nmah_995284",
+                  "r/ae/nmah_1024212",
+                  "r/3c/nmah_1024654",
+                  "r/c9/nmah_1026439",
+                  "r/40/nmah_1249613",
+                  "r/7b/nmah_1329356",
+                  "r/76/nmah_1306046",
+                  "r/f7/nmah_1276791",
+                  "r/4d/nmah_655100",
+                  "r/34/nmah_2031435",
+                  "r/b8/nmah_308708",
+                  "r/55/nmah_670295",
+                  "r/eb/nmah_669220",
+                  "r/64/nmah_803245",
+                  "r/c8/nmah_515155",
+                  "r/ed/nmah_656206",
+                  "r/ba/nmah_362939",
+                  "r/b6/nmah_2039712",
+                  "r/00/nmah_796000",
+                  "r/21/nmah_513954",
+                  "r/42/nmah_2029476",
+                  "r/92/nmah_669780",
+                  "r/39/nmah_956405",
+                  "r/ef/nmah_1249883",
+                  "r/b5/nmah_1282295",
+                  "r/c9/nmah_1319421",
+                  "r/5a/nmah_1324507",
+                  "r/ac/nmah_1335631",
+                  "r/19/nmah_1339445",
+                  "r/02/nmah_1411722",
+                  "r/be/nmah_1018556",
+                  "r/da/nmah_601287",
+                  "r/87/nmah_1203939",
+                  "r/16/nmah_1250235",
+                  "r/90/nmah_1271135",
+                  "r/b6/nmah_1289596",
+                  "r/ba/nmah_1274123",
+                  "r/fd/nmah_404005",
+                  "r/19/nmah_313093",
+                  "r/66/nmah_1233346",
+                  "r/06/nmah_1271797",
+                  "r/38/nmah_529952",
+                  "r/11/nmah_1402802",
+                  "r/03/nmah_1320676",
+                  "r/db/nmah_375503",
+                  "r/cd/nmah_984635",
+                  "r/f5/nmah_882674",
+                  "r/a9/nmah_1223218",
+                  "r/93/nmah_1408510",
+                  "r/33/nmah_1140122",
+                  "r/17/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.352,
+                "stages": {
+                  "prepare": 0.0837,
+                  "nift_build": 0.2073,
+                  "search_update": 0.0504
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.363,
+                  "nift_build": 19.363,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/revert-100.json"
+                    ],
+                    "seconds": 0.0837,
+                    "max_rss_mib": 19.363,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712",
+                      "r/c5/nmah_898840",
+                      "r/fd/nmah_993213",
+                      "r/26/nmah_670614",
+                      "r/af/nmah_1290470",
+                      "r/75/nmah_1290739",
+                      "r/07/nmah_1319229",
+                      "r/fe/nmah_1318979",
+                      "r/76/nmah_1377381",
+                      "r/a7/nmah_1424426",
+                      "r/2f/nmah_1182168",
+                      "r/82/nmah_1017856",
+                      "r/12/nmah_1016684",
+                      "r/e3/nmah_601125",
+                      "r/74/nmah_604044",
+                      "r/63/nmah_685594",
+                      "r/90/nmah_1992317",
+                      "r/56/nmah_1211782",
+                      "r/ae/nmah_1255694",
+                      "r/87/nmah_1165026",
+                      "r/d8/nmah_1015214",
+                      "r/12/nmah_301442",
+                      "r/55/nmah_1975436",
+                      "r/35/nmah_798654",
+                      "r/3f/nmah_800223",
+                      "r/6c/nmah_672830",
+                      "r/86/nmah_749349",
+                      "r/d1/nmah_665284",
+                      "r/0c/nmah_544702",
+                      "r/4d/nmah_678369",
+                      "r/a3/nmah_1296933",
+                      "r/cd/nmah_1328043",
+                      "r/2f/nmah_1331487",
+                      "r/0c/nmah_1014639",
+                      "r/0c/nmah_1014334",
+                      "r/0f/nmah_1019365",
+                      "r/a4/nmah_1012552",
+                      "r/69/nmah_1017732",
+                      "r/4e/nmah_602578",
+                      "r/04/nmah_211006",
+                      "r/ef/nmah_995284",
+                      "r/ae/nmah_1024212",
+                      "r/3c/nmah_1024654",
+                      "r/c9/nmah_1026439",
+                      "r/40/nmah_1249613",
+                      "r/7b/nmah_1329356",
+                      "r/76/nmah_1306046",
+                      "r/f7/nmah_1276791",
+                      "r/4d/nmah_655100",
+                      "r/34/nmah_2031435",
+                      "r/b8/nmah_308708",
+                      "r/55/nmah_670295",
+                      "r/eb/nmah_669220",
+                      "r/64/nmah_803245",
+                      "r/c8/nmah_515155",
+                      "r/ed/nmah_656206",
+                      "r/ba/nmah_362939",
+                      "r/b6/nmah_2039712",
+                      "r/00/nmah_796000",
+                      "r/21/nmah_513954",
+                      "r/42/nmah_2029476",
+                      "r/92/nmah_669780",
+                      "r/39/nmah_956405",
+                      "r/ef/nmah_1249883",
+                      "r/b5/nmah_1282295",
+                      "r/c9/nmah_1319421",
+                      "r/5a/nmah_1324507",
+                      "r/ac/nmah_1335631",
+                      "r/19/nmah_1339445",
+                      "r/02/nmah_1411722",
+                      "r/be/nmah_1018556",
+                      "r/da/nmah_601287",
+                      "r/87/nmah_1203939",
+                      "r/16/nmah_1250235",
+                      "r/90/nmah_1271135",
+                      "r/b6/nmah_1289596",
+                      "r/ba/nmah_1274123",
+                      "r/fd/nmah_404005",
+                      "r/19/nmah_313093",
+                      "r/66/nmah_1233346",
+                      "r/06/nmah_1271797",
+                      "r/38/nmah_529952",
+                      "r/11/nmah_1402802",
+                      "r/03/nmah_1320676",
+                      "r/db/nmah_375503",
+                      "r/cd/nmah_984635",
+                      "r/f5/nmah_882674",
+                      "r/a9/nmah_1223218",
+                      "r/93/nmah_1408510",
+                      "r/33/nmah_1140122",
+                      "r/17/nmah_1236548"
+                    ],
+                    "seconds": 0.2073,
+                    "max_rss_mib": 19.363,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.202071 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0504,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.446,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.352,\n  \"stages\": {\n    \"prepare\": 0.0837,\n    \"nift_build\": 0.2073,\n    \"search_update\": 0.0504\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.363,\n    \"nift_build\": 19.363,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 100,
+              "restored_hashes": 100,
+              "marker_absent_after_revert": 100
+            }
+          }
+        }
+      }
+    },
+    "hybrid": {
+      "mode_init_wall_s": 38.722,
+      "mode_init": {
+        "mode": "agent",
+        "events": 0,
+        "ops": [],
+        "strategy_requested": "auto",
+        "decision": "full",
+        "fallback_reasons": [
+          "shared_dependency_changed"
+        ],
+        "changed_shared": [
+          ".nift/config.json"
+        ],
+        "affected_names": [],
+        "deleted_names": [],
+        "targets": 0,
+        "seconds": 38.645,
+        "stages": {
+          "nift_build": 38.6344
+        },
+        "stage_rss_mib": {
+          "nift_build": 148.133
+        },
+        "detail": {
+          "nift_build": {
+            "command": [
+              "/root/bin/nift-v4.23.0",
+              "build"
+            ],
+            "seconds": 38.6344,
+            "max_rss_mib": 148.133,
+            "stdout_tail": " dependency changed: generated/data/routes/u/sia.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/sil.json \u2192 1 file\n  \u21b3 dependency changed: templates/about.html \u2192 1 file\n  \u21b3 dependency changed: templates/developers.html \u2192 1 file\n  \u21b3 dependency changed: templates/home.html \u2192 1 file\n  \u21b3 dependency changed: templates/institution.html \u2192 27 files\n  \u21b3 dependency changed: templates/institutions.html \u2192 1 file\n  \u21b3 dependency changed: templates/partials/footer.html \u2192 101156 files\n  \u21b3 dependency changed: templates/partials/head.html \u2192 101156 files\n  \u21b3 dependency changed: templates/partials/header.html \u2192 101156 files\n  \u21b3 dependency changed: templates/record.html \u2192 101122 files\n  \u21b3 dependency changed: templates/rights.html \u2192 2 files\n  \u21b3 dependency changed: templates/search.html \u2192 1 file\naffected files: r/48/AAG.BED_ref223, r/d3/AAG.FAV_ref2369, r/05/AAG.MON_ref2036, r/95/AAG.FAV_ref576, r/d0/AAG.FLE_ref250  +101151 more\n\ud83d\udce6 101156 files rebuilt successfully\ntime taken: 38.519902 seconds\n",
+            "stderr_tail": "",
+            "mode": "full",
+            "targets": 0
+          }
+        }
+      },
+      "bench": {
+        "mode": "agent",
+        "project": "/data/projects/agent100-legacy",
+        "nift": "/root/bin/nift-v4.23.0",
+        "generated": "2026-12-28T04:57:28Z",
+        "scenarios": {
+          "noop": {
+            "samples": [
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 5.075,
+                "stdout_tail": "\u2713 101156 tracked files are up to date\ntime taken: 5.063972 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 31.258,
+                "run": 1
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 1.451,
+                "stdout_tail": "\u2713 101156 tracked files are up to date\ntime taken: 1.441113 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 31.258,
+                "run": 2
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 1.659,
+                "stdout_tail": "\u2713 101156 tracked files are up to date\ntime taken: 1.648473 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 31.012,
+                "run": 3
+              }
+            ],
+            "median_s": 1.659
+          },
+          "edits": {
+            "1": {
+              "records": 1,
+              "update": {
+                "mode": "agent",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.058,
+                "stages": {
+                  "prepare": 0.0063,
+                  "nift_build": 0.0156,
+                  "search_update": 0.0306
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.125,
+                  "nift_build": 18.125,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/edit-1.json"
+                    ],
+                    "seconds": 0.0063,
+                    "max_rss_mib": 18.125,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717"
+                    ],
+                    "seconds": 0.0156,
+                    "max_rss_mib": 18.125,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.010232 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0306,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.144,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.058,\n  \"stages\": {\n    \"prepare\": 0.0063,\n    \"nift_build\": 0.0156,\n    \"search_update\": 0.0306\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.125,\n    \"nift_build\": 18.125,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "agent",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.059,
+                "stages": {
+                  "prepare": 0.006,
+                  "nift_build": 0.0145,
+                  "search_update": 0.0328
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.125,
+                  "nift_build": 18.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/revert-1.json"
+                    ],
+                    "seconds": 0.006,
+                    "max_rss_mib": 18.125,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717"
+                    ],
+                    "seconds": 0.0145,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.009791 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0328,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.155,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.059,\n  \"stages\": {\n    \"prepare\": 0.006,\n    \"nift_build\": 0.0145,\n    \"search_update\": 0.0328\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.125,\n    \"nift_build\": 18.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 1,
+              "restored_hashes": 1,
+              "marker_absent_after_revert": 1
+            },
+            "10": {
+              "records": 10,
+              "update": {
+                "mode": "agent",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.101,
+                "stages": {
+                  "prepare": 0.0158,
+                  "nift_build": 0.0444,
+                  "search_update": 0.0349
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 18.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/edit-10.json"
+                    ],
+                    "seconds": 0.0158,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712"
+                    ],
+                    "seconds": 0.0444,
+                    "max_rss_mib": 18.375,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.038624 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0349,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.186,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.101,\n  \"stages\": {\n    \"prepare\": 0.0158,\n    \"nift_build\": 0.0444,\n    \"search_update\": 0.0349\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 18.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "agent",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.091,
+                "stages": {
+                  "prepare": 0.0123,
+                  "nift_build": 0.0407,
+                  "search_update": 0.031
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 18.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/revert-10.json"
+                    ],
+                    "seconds": 0.0123,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712"
+                    ],
+                    "seconds": 0.0407,
+                    "max_rss_mib": 18.375,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.034814 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.031,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.19,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.091,\n  \"stages\": {\n    \"prepare\": 0.0123,\n    \"nift_build\": 0.0407,\n    \"search_update\": 0.031\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 18.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 10,
+              "restored_hashes": 10,
+              "marker_absent_after_revert": 10
+            },
+            "100": {
+              "records": 100,
+              "update": {
+                "mode": "agent",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712",
+                  "r/c5/nmah_898840",
+                  "r/fd/nmah_993213",
+                  "r/26/nmah_670614",
+                  "r/af/nmah_1290470",
+                  "r/75/nmah_1290739",
+                  "r/07/nmah_1319229",
+                  "r/fe/nmah_1318979",
+                  "r/76/nmah_1377381",
+                  "r/a7/nmah_1424426",
+                  "r/2f/nmah_1182168",
+                  "r/82/nmah_1017856",
+                  "r/12/nmah_1016684",
+                  "r/e3/nmah_601125",
+                  "r/74/nmah_604044",
+                  "r/63/nmah_685594",
+                  "r/90/nmah_1992317",
+                  "r/56/nmah_1211782",
+                  "r/ae/nmah_1255694",
+                  "r/87/nmah_1165026",
+                  "r/d8/nmah_1015214",
+                  "r/12/nmah_301442",
+                  "r/55/nmah_1975436",
+                  "r/35/nmah_798654",
+                  "r/3f/nmah_800223",
+                  "r/6c/nmah_672830",
+                  "r/86/nmah_749349",
+                  "r/d1/nmah_665284",
+                  "r/0c/nmah_544702",
+                  "r/4d/nmah_678369",
+                  "r/a3/nmah_1296933",
+                  "r/cd/nmah_1328043",
+                  "r/2f/nmah_1331487",
+                  "r/0c/nmah_1014639",
+                  "r/0c/nmah_1014334",
+                  "r/0f/nmah_1019365",
+                  "r/a4/nmah_1012552",
+                  "r/69/nmah_1017732",
+                  "r/4e/nmah_602578",
+                  "r/04/nmah_211006",
+                  "r/ef/nmah_995284",
+                  "r/ae/nmah_1024212",
+                  "r/3c/nmah_1024654",
+                  "r/c9/nmah_1026439",
+                  "r/40/nmah_1249613",
+                  "r/7b/nmah_1329356",
+                  "r/76/nmah_1306046",
+                  "r/f7/nmah_1276791",
+                  "r/4d/nmah_655100",
+                  "r/34/nmah_2031435",
+                  "r/b8/nmah_308708",
+                  "r/55/nmah_670295",
+                  "r/eb/nmah_669220",
+                  "r/64/nmah_803245",
+                  "r/c8/nmah_515155",
+                  "r/ed/nmah_656206",
+                  "r/ba/nmah_362939",
+                  "r/b6/nmah_2039712",
+                  "r/00/nmah_796000",
+                  "r/21/nmah_513954",
+                  "r/42/nmah_2029476",
+                  "r/92/nmah_669780",
+                  "r/39/nmah_956405",
+                  "r/ef/nmah_1249883",
+                  "r/b5/nmah_1282295",
+                  "r/c9/nmah_1319421",
+                  "r/5a/nmah_1324507",
+                  "r/ac/nmah_1335631",
+                  "r/19/nmah_1339445",
+                  "r/02/nmah_1411722",
+                  "r/be/nmah_1018556",
+                  "r/da/nmah_601287",
+                  "r/87/nmah_1203939",
+                  "r/16/nmah_1250235",
+                  "r/90/nmah_1271135",
+                  "r/b6/nmah_1289596",
+                  "r/ba/nmah_1274123",
+                  "r/fd/nmah_404005",
+                  "r/19/nmah_313093",
+                  "r/66/nmah_1233346",
+                  "r/06/nmah_1271797",
+                  "r/38/nmah_529952",
+                  "r/11/nmah_1402802",
+                  "r/03/nmah_1320676",
+                  "r/db/nmah_375503",
+                  "r/cd/nmah_984635",
+                  "r/f5/nmah_882674",
+                  "r/a9/nmah_1223218",
+                  "r/93/nmah_1408510",
+                  "r/33/nmah_1140122",
+                  "r/17/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.518,
+                "stages": {
+                  "prepare": 0.1065,
+                  "nift_build": 0.3106,
+                  "search_update": 0.0873
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.375,
+                  "nift_build": 19.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/edit-100.json"
+                    ],
+                    "seconds": 0.1065,
+                    "max_rss_mib": 19.375,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712",
+                      "r/c5/nmah_898840",
+                      "r/fd/nmah_993213",
+                      "r/26/nmah_670614",
+                      "r/af/nmah_1290470",
+                      "r/75/nmah_1290739",
+                      "r/07/nmah_1319229",
+                      "r/fe/nmah_1318979",
+                      "r/76/nmah_1377381",
+                      "r/a7/nmah_1424426",
+                      "r/2f/nmah_1182168",
+                      "r/82/nmah_1017856",
+                      "r/12/nmah_1016684",
+                      "r/e3/nmah_601125",
+                      "r/74/nmah_604044",
+                      "r/63/nmah_685594",
+                      "r/90/nmah_1992317",
+                      "r/56/nmah_1211782",
+                      "r/ae/nmah_1255694",
+                      "r/87/nmah_1165026",
+                      "r/d8/nmah_1015214",
+                      "r/12/nmah_301442",
+                      "r/55/nmah_1975436",
+                      "r/35/nmah_798654",
+                      "r/3f/nmah_800223",
+                      "r/6c/nmah_672830",
+                      "r/86/nmah_749349",
+                      "r/d1/nmah_665284",
+                      "r/0c/nmah_544702",
+                      "r/4d/nmah_678369",
+                      "r/a3/nmah_1296933",
+                      "r/cd/nmah_1328043",
+                      "r/2f/nmah_1331487",
+                      "r/0c/nmah_1014639",
+                      "r/0c/nmah_1014334",
+                      "r/0f/nmah_1019365",
+                      "r/a4/nmah_1012552",
+                      "r/69/nmah_1017732",
+                      "r/4e/nmah_602578",
+                      "r/04/nmah_211006",
+                      "r/ef/nmah_995284",
+                      "r/ae/nmah_1024212",
+                      "r/3c/nmah_1024654",
+                      "r/c9/nmah_1026439",
+                      "r/40/nmah_1249613",
+                      "r/7b/nmah_1329356",
+                      "r/76/nmah_1306046",
+                      "r/f7/nmah_1276791",
+                      "r/4d/nmah_655100",
+                      "r/34/nmah_2031435",
+                      "r/b8/nmah_308708",
+                      "r/55/nmah_670295",
+                      "r/eb/nmah_669220",
+                      "r/64/nmah_803245",
+                      "r/c8/nmah_515155",
+                      "r/ed/nmah_656206",
+                      "r/ba/nmah_362939",
+                      "r/b6/nmah_2039712",
+                      "r/00/nmah_796000",
+                      "r/21/nmah_513954",
+                      "r/42/nmah_2029476",
+                      "r/92/nmah_669780",
+                      "r/39/nmah_956405",
+                      "r/ef/nmah_1249883",
+                      "r/b5/nmah_1282295",
+                      "r/c9/nmah_1319421",
+                      "r/5a/nmah_1324507",
+                      "r/ac/nmah_1335631",
+                      "r/19/nmah_1339445",
+                      "r/02/nmah_1411722",
+                      "r/be/nmah_1018556",
+                      "r/da/nmah_601287",
+                      "r/87/nmah_1203939",
+                      "r/16/nmah_1250235",
+                      "r/90/nmah_1271135",
+                      "r/b6/nmah_1289596",
+                      "r/ba/nmah_1274123",
+                      "r/fd/nmah_404005",
+                      "r/19/nmah_313093",
+                      "r/66/nmah_1233346",
+                      "r/06/nmah_1271797",
+                      "r/38/nmah_529952",
+                      "r/11/nmah_1402802",
+                      "r/03/nmah_1320676",
+                      "r/db/nmah_375503",
+                      "r/cd/nmah_984635",
+                      "r/f5/nmah_882674",
+                      "r/a9/nmah_1223218",
+                      "r/93/nmah_1408510",
+                      "r/33/nmah_1140122",
+                      "r/17/nmah_1236548"
+                    ],
+                    "seconds": 0.3106,
+                    "max_rss_mib": 19.375,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.304667 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0873,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.628,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.518,\n  \"stages\": {\n    \"prepare\": 0.1065,\n    \"nift_build\": 0.3106,\n    \"search_update\": 0.0873\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.375,\n    \"nift_build\": 19.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "agent",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "r/71/nmah_1166717",
+                  "r/fe/nmah_1168743",
+                  "r/5a/nmah_525019",
+                  "r/1f/nmah_545256",
+                  "r/c5/nmah_653573",
+                  "r/62/nmah_517520",
+                  "r/ee/nmah_454409",
+                  "r/e7/nmah_497533",
+                  "r/1d/nmah_673948",
+                  "r/47/nmah_898712",
+                  "r/c5/nmah_898840",
+                  "r/fd/nmah_993213",
+                  "r/26/nmah_670614",
+                  "r/af/nmah_1290470",
+                  "r/75/nmah_1290739",
+                  "r/07/nmah_1319229",
+                  "r/fe/nmah_1318979",
+                  "r/76/nmah_1377381",
+                  "r/a7/nmah_1424426",
+                  "r/2f/nmah_1182168",
+                  "r/82/nmah_1017856",
+                  "r/12/nmah_1016684",
+                  "r/e3/nmah_601125",
+                  "r/74/nmah_604044",
+                  "r/63/nmah_685594",
+                  "r/90/nmah_1992317",
+                  "r/56/nmah_1211782",
+                  "r/ae/nmah_1255694",
+                  "r/87/nmah_1165026",
+                  "r/d8/nmah_1015214",
+                  "r/12/nmah_301442",
+                  "r/55/nmah_1975436",
+                  "r/35/nmah_798654",
+                  "r/3f/nmah_800223",
+                  "r/6c/nmah_672830",
+                  "r/86/nmah_749349",
+                  "r/d1/nmah_665284",
+                  "r/0c/nmah_544702",
+                  "r/4d/nmah_678369",
+                  "r/a3/nmah_1296933",
+                  "r/cd/nmah_1328043",
+                  "r/2f/nmah_1331487",
+                  "r/0c/nmah_1014639",
+                  "r/0c/nmah_1014334",
+                  "r/0f/nmah_1019365",
+                  "r/a4/nmah_1012552",
+                  "r/69/nmah_1017732",
+                  "r/4e/nmah_602578",
+                  "r/04/nmah_211006",
+                  "r/ef/nmah_995284",
+                  "r/ae/nmah_1024212",
+                  "r/3c/nmah_1024654",
+                  "r/c9/nmah_1026439",
+                  "r/40/nmah_1249613",
+                  "r/7b/nmah_1329356",
+                  "r/76/nmah_1306046",
+                  "r/f7/nmah_1276791",
+                  "r/4d/nmah_655100",
+                  "r/34/nmah_2031435",
+                  "r/b8/nmah_308708",
+                  "r/55/nmah_670295",
+                  "r/eb/nmah_669220",
+                  "r/64/nmah_803245",
+                  "r/c8/nmah_515155",
+                  "r/ed/nmah_656206",
+                  "r/ba/nmah_362939",
+                  "r/b6/nmah_2039712",
+                  "r/00/nmah_796000",
+                  "r/21/nmah_513954",
+                  "r/42/nmah_2029476",
+                  "r/92/nmah_669780",
+                  "r/39/nmah_956405",
+                  "r/ef/nmah_1249883",
+                  "r/b5/nmah_1282295",
+                  "r/c9/nmah_1319421",
+                  "r/5a/nmah_1324507",
+                  "r/ac/nmah_1335631",
+                  "r/19/nmah_1339445",
+                  "r/02/nmah_1411722",
+                  "r/be/nmah_1018556",
+                  "r/da/nmah_601287",
+                  "r/87/nmah_1203939",
+                  "r/16/nmah_1250235",
+                  "r/90/nmah_1271135",
+                  "r/b6/nmah_1289596",
+                  "r/ba/nmah_1274123",
+                  "r/fd/nmah_404005",
+                  "r/19/nmah_313093",
+                  "r/66/nmah_1233346",
+                  "r/06/nmah_1271797",
+                  "r/38/nmah_529952",
+                  "r/11/nmah_1402802",
+                  "r/03/nmah_1320676",
+                  "r/db/nmah_375503",
+                  "r/cd/nmah_984635",
+                  "r/f5/nmah_882674",
+                  "r/a9/nmah_1223218",
+                  "r/93/nmah_1408510",
+                  "r/33/nmah_1140122",
+                  "r/17/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.424,
+                "stages": {
+                  "prepare": 0.0988,
+                  "nift_build": 0.2515,
+                  "search_update": 0.0622
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.242,
+                  "nift_build": 19.242,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/agent100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/agent100-legacy",
+                      "--mode",
+                      "agent",
+                      "--changed",
+                      "/data/projects/agent100-legacy/generated/bench-events/revert-100.json"
+                    ],
+                    "seconds": 0.0988,
+                    "max_rss_mib": 19.242,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "r/71/nmah_1166717",
+                      "r/fe/nmah_1168743",
+                      "r/5a/nmah_525019",
+                      "r/1f/nmah_545256",
+                      "r/c5/nmah_653573",
+                      "r/62/nmah_517520",
+                      "r/ee/nmah_454409",
+                      "r/e7/nmah_497533",
+                      "r/1d/nmah_673948",
+                      "r/47/nmah_898712",
+                      "r/c5/nmah_898840",
+                      "r/fd/nmah_993213",
+                      "r/26/nmah_670614",
+                      "r/af/nmah_1290470",
+                      "r/75/nmah_1290739",
+                      "r/07/nmah_1319229",
+                      "r/fe/nmah_1318979",
+                      "r/76/nmah_1377381",
+                      "r/a7/nmah_1424426",
+                      "r/2f/nmah_1182168",
+                      "r/82/nmah_1017856",
+                      "r/12/nmah_1016684",
+                      "r/e3/nmah_601125",
+                      "r/74/nmah_604044",
+                      "r/63/nmah_685594",
+                      "r/90/nmah_1992317",
+                      "r/56/nmah_1211782",
+                      "r/ae/nmah_1255694",
+                      "r/87/nmah_1165026",
+                      "r/d8/nmah_1015214",
+                      "r/12/nmah_301442",
+                      "r/55/nmah_1975436",
+                      "r/35/nmah_798654",
+                      "r/3f/nmah_800223",
+                      "r/6c/nmah_672830",
+                      "r/86/nmah_749349",
+                      "r/d1/nmah_665284",
+                      "r/0c/nmah_544702",
+                      "r/4d/nmah_678369",
+                      "r/a3/nmah_1296933",
+                      "r/cd/nmah_1328043",
+                      "r/2f/nmah_1331487",
+                      "r/0c/nmah_1014639",
+                      "r/0c/nmah_1014334",
+                      "r/0f/nmah_1019365",
+                      "r/a4/nmah_1012552",
+                      "r/69/nmah_1017732",
+                      "r/4e/nmah_602578",
+                      "r/04/nmah_211006",
+                      "r/ef/nmah_995284",
+                      "r/ae/nmah_1024212",
+                      "r/3c/nmah_1024654",
+                      "r/c9/nmah_1026439",
+                      "r/40/nmah_1249613",
+                      "r/7b/nmah_1329356",
+                      "r/76/nmah_1306046",
+                      "r/f7/nmah_1276791",
+                      "r/4d/nmah_655100",
+                      "r/34/nmah_2031435",
+                      "r/b8/nmah_308708",
+                      "r/55/nmah_670295",
+                      "r/eb/nmah_669220",
+                      "r/64/nmah_803245",
+                      "r/c8/nmah_515155",
+                      "r/ed/nmah_656206",
+                      "r/ba/nmah_362939",
+                      "r/b6/nmah_2039712",
+                      "r/00/nmah_796000",
+                      "r/21/nmah_513954",
+                      "r/42/nmah_2029476",
+                      "r/92/nmah_669780",
+                      "r/39/nmah_956405",
+                      "r/ef/nmah_1249883",
+                      "r/b5/nmah_1282295",
+                      "r/c9/nmah_1319421",
+                      "r/5a/nmah_1324507",
+                      "r/ac/nmah_1335631",
+                      "r/19/nmah_1339445",
+                      "r/02/nmah_1411722",
+                      "r/be/nmah_1018556",
+                      "r/da/nmah_601287",
+                      "r/87/nmah_1203939",
+                      "r/16/nmah_1250235",
+                      "r/90/nmah_1271135",
+                      "r/b6/nmah_1289596",
+                      "r/ba/nmah_1274123",
+                      "r/fd/nmah_404005",
+                      "r/19/nmah_313093",
+                      "r/66/nmah_1233346",
+                      "r/06/nmah_1271797",
+                      "r/38/nmah_529952",
+                      "r/11/nmah_1402802",
+                      "r/03/nmah_1320676",
+                      "r/db/nmah_375503",
+                      "r/cd/nmah_984635",
+                      "r/f5/nmah_882674",
+                      "r/a9/nmah_1223218",
+                      "r/93/nmah_1408510",
+                      "r/33/nmah_1140122",
+                      "r/17/nmah_1236548"
+                    ],
+                    "seconds": 0.2515,
+                    "max_rss_mib": 19.242,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.245858 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0622,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.532,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.424,\n  \"stages\": {\n    \"prepare\": 0.0988,\n    \"nift_build\": 0.2515,\n    \"search_update\": 0.0622\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.242,\n    \"nift_build\": 19.242,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 100,
+              "restored_hashes": 100,
+              "marker_absent_after_revert": 100
+            }
+          }
+        }
+      }
+    }
+  }
+}

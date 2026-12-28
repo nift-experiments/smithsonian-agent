@@ -1,0 +1,75 @@
+{
+  "hosts": [
+    {
+      "name": "hostA",
+      "id": 115000212,
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "created": "2026-12-27 18:56 UTC",
+      "hours": 0.88,
+      "cost_usd": 0.13,
+      "status": "deleted; API HTTP 404"
+    },
+    {
+      "name": "hostB",
+      "id": 115004535,
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "created": "2026-12-27 20:01 UTC",
+      "hours": 10.16,
+      "cost_usd": 1.46,
+      "status": "deleted; API HTTP 404"
+    },
+    {
+      "name": "hostC",
+      "id": 115013892,
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "created": "2026-12-27 22:32 UTC",
+      "hours": 7.63,
+      "cost_usd": 1.1,
+      "status": "deleted; API HTTP 404"
+    },
+    {
+      "name": "hostE",
+      "id": 115023517,
+      "plan": "g6-standard-6",
+      "region": "ap-southeast",
+      "created": "2026-12-28 01:05 UTC",
+      "hours": 5.1,
+      "cost_usd": 0.73,
+      "status": "deleted; API HTTP 404"
+    }
+  ],
+  "volumes": [
+    {
+      "name": "faithful data (hostA/hostB)",
+      "id": 20062126,
+      "size_gb": 1024,
+      "created": "2026-12-27 18:56 UTC",
+      "hours": 11.24,
+      "cost_usd": 1.58,
+      "status": "deleted; API HTTP 404"
+    },
+    {
+      "name": "hostC data",
+      "id": 20064817,
+      "size_gb": 1024,
+      "created": "2026-12-27 22:33 UTC",
+      "hours": 7.63,
+      "cost_usd": 1.07,
+      "status": "deleted; API HTTP 404"
+    },
+    {
+      "name": "hostE data",
+      "id": 20066757,
+      "size_gb": 1024,
+      "created": "2026-12-28 01:05 UTC",
+      "hours": 5.1,
+      "cost_usd": 0.72,
+      "status": "deleted; API HTTP 404"
+    }
+  ],
+  "estimated_total_cost_usd": 6.79,
+  "note": "Estimated from recorded state deletion timestamps at g6-standard-6 US$0.144/h and 1 TiB volume US$0.14027/h; all four Linodes and three volumes deleted with API HTTP404 responses; billing-rounded invoice may differ."
+}

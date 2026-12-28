@@ -1,0 +1,47 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.23.0",
+    "build",
+    "r/00/AAA.dickelea_ref65"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 1,
+  "wall_s": 0.051,
+  "user_s": 0.0,
+  "sys_s": 0.0,
+  "max_rss_kib": 6784,
+  "major_faults": 0,
+  "minor_faults": 238,
+  "fs_inputs": 288,
+  "fs_outputs": 0,
+  "voluntary_ctx": 36,
+  "involuntary_ctx": 0,
+  "sampled_peak_rss_kib": 232,
+  "samples": 1,
+  "stdout_tail": "not tracking:\n r/00/AAA.dickelea_ref65\ntime taken: 0.03919 seconds\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 316,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15075528,
+    "Cached": 2908972,
+    "SwapCached": 1340,
+    "Dirty": 112,
+    "Writeback": 8
+  }
+}

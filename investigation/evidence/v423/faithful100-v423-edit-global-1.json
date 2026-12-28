@@ -1,0 +1,72 @@
+{
+  "project": "/data/projects/faithful100-vm",
+  "nift": "/root/bin/nift-v4.23.0",
+  "mode": "global",
+  "count": 1,
+  "targets": [
+    "object/aag/AAG.BED_ref223"
+  ],
+  "tag": "EDITBENCH-1-1798429739",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "generated": "2026-12-28T03:48:59Z",
+  "edit_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build"
+    ],
+    "rc": 0,
+    "wall_s": 0.459,
+    "max_rss_kib": 79888,
+    "major_faults": 0,
+    "minor_faults": 14895,
+    "fs_inputs": 0,
+    "fs_outputs": 64,
+    "user_s": 0.55,
+    "sys_s": 0.97,
+    "built": null,
+    "stdout_tail": "built object/aag/AAG.BED_ref223\n    \u21b3 dependency changed: generated/data/routes/object/aag/AAG.BED_ref223.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.447998 seconds\n",
+    "stderr_tail": ""
+  },
+  "markers_found": 1,
+  "edit_ok": true,
+  "revert_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build"
+    ],
+    "rc": 0,
+    "wall_s": 0.475,
+    "max_rss_kib": 79912,
+    "major_faults": 0,
+    "minor_faults": 14182,
+    "fs_inputs": 0,
+    "fs_outputs": 56,
+    "user_s": 0.58,
+    "sys_s": 1.01,
+    "built": null,
+    "stdout_tail": "built object/aag/AAG.BED_ref223\n    \u21b3 dependency changed: generated/data/routes/object/aag/AAG.BED_ref223.json\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.463357 seconds\n",
+    "stderr_tail": ""
+  },
+  "restored_hashes": 1,
+  "restore_ok": true,
+  "settled_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build"
+    ],
+    "rc": 0,
+    "wall_s": 0.281,
+    "max_rss_kib": 35592,
+    "major_faults": 0,
+    "minor_faults": 1716,
+    "fs_inputs": 0,
+    "fs_outputs": 16,
+    "user_s": 0.36,
+    "sys_s": 0.92,
+    "built": null,
+    "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 0.274811 seconds\n",
+    "stderr_tail": ""
+  }
+}

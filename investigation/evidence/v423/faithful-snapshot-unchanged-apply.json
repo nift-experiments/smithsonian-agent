@@ -1,0 +1,55 @@
+{
+  "events": 0,
+  "ops": {},
+  "tag": "unchanged",
+  "before_hashes": {},
+  "apply": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/faithful/scripts/incremental.py",
+      "--event",
+      "/data/snapshot/events-unchanged.json",
+      "--report-out",
+      "/data/projects/faithful/generated/bench-snapshot-unchanged.json"
+    ],
+    "rc": 0,
+    "wall_s": 270.006,
+    "stderr_tail": "",
+    "stdout_tail": "{\n  \"events\": 0,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 0,\n  \"seconds\": 269.776,\n  \"stages\": {\n    \"nift_build\": 269.7132\n  },\n  \"stage_rss_mib\": {\n    \"nift_build\": 7221.305\n  }\n}\n"
+  },
+  "report": {
+    "mode": "faithful",
+    "events": 0,
+    "ops": [],
+    "strategy_requested": "auto",
+    "decision": "targeted",
+    "fallback_reasons": [],
+    "changed_shared": [],
+    "affected_names": [],
+    "deleted_names": [],
+    "targets": 0,
+    "seconds": 269.776,
+    "stages": {
+      "nift_build": 269.7132
+    },
+    "stage_rss_mib": {
+      "nift_build": 7221.305
+    },
+    "detail": {
+      "nift_build": {
+        "command": [
+          "/root/bin/nift-v4.23.0",
+          "build"
+        ],
+        "seconds": 269.7132,
+        "max_rss_mib": 7221.305,
+        "stdout_tail": "\u2713 17497981 tracked files are up to date\ntime taken: 268.783709 seconds\n",
+        "stderr_tail": "",
+        "mode": "targeted",
+        "targets": 0
+      }
+    }
+  },
+  "problems": [],
+  "problem_count": 0
+}

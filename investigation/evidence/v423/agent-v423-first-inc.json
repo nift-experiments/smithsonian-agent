@@ -1,0 +1,53 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/incremental.py",
+    "--event",
+    "generated/empty-events.json",
+    "--skip-search",
+    "--skip-sitemaps",
+    "--report-out",
+    "generated/inc-init-v423.json"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback",
+    "NIFT_BIN": "/root/bin/nift-v4.23.0"
+  },
+  "rc": 0,
+  "wall_s": 389.685,
+  "user_s": 196.08,
+  "sys_s": 1326.69,
+  "max_rss_kib": 5291312,
+  "major_faults": 10200,
+  "minor_faults": 1409334,
+  "fs_inputs": 33143608,
+  "fs_outputs": 64,
+  "voluntary_ctx": 326629,
+  "involuntary_ctx": 87426,
+  "sampled_peak_rss_kib": 1552,
+  "samples": 7575,
+  "stdout_tail": "{\n  \"events\": 0,\n  \"decision\": \"full\",\n  \"fallback_reasons\": [\n    \"no_trusted_state\"\n  ],\n  \"changed_shared\": [\n    \".nift/config.json\",\n    \"templates/about.html\",\n    \"templates/developers.html\",\n    \"templates/home.html\",\n    \"templates/institution.html\",\n    \"templates/institutions.html\",\n    \"templates/partials/footer.html\",\n    \"templates/partials/head.html\",\n    \"templates/partials/header.html\",\n    \"templates/record.html\",\n    \"templates/rights.html\",\n    \"templates/search.html\",\n    \"templates/template.html\"\n  ],\n  \"targets\": 0,\n  \"seconds\": 389.291,\n  \"stages\": {\n    \"nift_build\": 389.1953\n  },\n  \"stage_rss_mib\": {\n    \"nift_build\": 5167.297\n  }\n}\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 10687,
+    "pgfault": 1445563,
+    "pgsteal_kswapd": 4333875,
+    "pgsteal_direct": 116959,
+    "pgscan_kswapd": 4866585,
+    "pgscan_direct": 442221,
+    "workingset_refault_file": 1766652,
+    "workingset_refault_anon": 59954,
+    "workingset_activate_file": 65142,
+    "workingset_activate_anon": 3075
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15320992,
+    "Cached": 2541268,
+    "SwapCached": 2800,
+    "Dirty": 52,
+    "Writeback": 0
+  }
+}

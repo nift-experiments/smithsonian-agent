@@ -1,0 +1,50 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "/data/projects/faithful-sub-5000000/scripts/prepare.py",
+    "--raw",
+    "/data/subsets/raw-5000000",
+    "--workers",
+    "6"
+  ],
+  "cwd": "/data/projects/faithful-sub-5000000",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 642.159,
+  "user_s": 2100.85,
+  "sys_s": 793.03,
+  "max_rss_kib": 3513664,
+  "major_faults": 545,
+  "minor_faults": 3759656,
+  "fs_inputs": 27373408,
+  "fs_outputs": 55273456,
+  "voluntary_ctx": 4516912,
+  "involuntary_ctx": 2245908,
+  "sampled_peak_rss_kib": 1540,
+  "samples": 12404,
+  "stdout_tail": "",
+  "stderr_tail": "prepared 250700 records...\nprepared 500250 records...\nprepared 752542 records...\nprepared 1000887 records...\nprepared 1250424 records...\nprepared 1502685 records...\nprepared 1753656 records...\nprepared 2004889 records...\nprepared 2256196 records...\nprepared 2507606 records...\nprepared 2752699 records...\nprepared 3002431 records...\nprepared 3256151 records...\nprepared 3503850 records...\nprepared 3752173 records...\nprepared 4001650 records...\nprepared 4250892 records...\nprepared 4501278 records...\nprepared 4753350 records...\nprepared 5000229 records...\nprepared 5002663 records, 97230 collection pages in 637.9s\n",
+  "vm_delta": {
+    "pgmajfault": 732,
+    "pgfault": 3793325,
+    "pgsteal_kswapd": 8144615,
+    "pgsteal_direct": 282640,
+    "pgscan_kswapd": 8145112,
+    "pgscan_direct": 282641,
+    "workingset_refault_file": 26,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 26,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15362560,
+    "Cached": 8052996,
+    "SwapCached": 16,
+    "Dirty": 504320,
+    "Writeback": 0
+  }
+}

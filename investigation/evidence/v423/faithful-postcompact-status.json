@@ -1,0 +1,46 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.23.0",
+    "status"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 340.337,
+  "user_s": 101.34,
+  "sys_s": 389.36,
+  "max_rss_kib": 7843576,
+  "major_faults": 234692,
+  "minor_faults": 4464632,
+  "fs_inputs": 29461992,
+  "fs_outputs": 0,
+  "voluntary_ctx": 1224341,
+  "involuntary_ctx": 26574,
+  "sampled_peak_rss_kib": 1512,
+  "samples": 6738,
+  "stdout_tail": "Nift status\n17497981 of 17497981 tracked files need rebuilding\n\nrebuild causes:\n  \u21b3 page build metadata changed \u2192 13228 files\n  \u21b3 path that was absent now exists: content/ \u2192 17484753 files\n\naffected files: object/aaa/AAA.leigdoug_ref344, object/aaa/AAA.finejud_ref443, object/aaa/AAA.deemgeor_ref1264, object/aaa/AAA.losangei_ref80, object/aaa/AAA.losangei_ref57  +17497976 more\n\nrun nift build to rebuild these files\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 214687,
+    "pgfault": 4761863,
+    "pgsteal_kswapd": 3635773,
+    "pgsteal_direct": 161902,
+    "pgscan_kswapd": 6160081,
+    "pgscan_direct": 711582,
+    "workingset_refault_file": 462917,
+    "workingset_refault_anon": 278811,
+    "workingset_activate_file": 136117,
+    "workingset_activate_anon": 117336
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15501460,
+    "Cached": 2729272,
+    "SwapCached": 2284,
+    "Dirty": 0,
+    "Writeback": 0
+  }
+}

@@ -1,0 +1,2868 @@
+{
+  "mode": "faithful",
+  "project": "/data/projects/faithful100-legacy",
+  "generated": "2026-12-28T03:54:35Z",
+  "modes": {
+    "modified": {
+      "mode_init_wall_s": 0.342,
+      "mode_init": {
+        "mode": "faithful",
+        "events": 0,
+        "ops": [],
+        "strategy_requested": "auto",
+        "decision": "targeted",
+        "fallback_reasons": [],
+        "changed_shared": [],
+        "affected_names": [],
+        "deleted_names": [],
+        "targets": 0,
+        "seconds": 0.266,
+        "stages": {
+          "nift_build": 0.2612
+        },
+        "stage_rss_mib": {
+          "nift_build": 35.16
+        },
+        "detail": {
+          "nift_build": {
+            "command": [
+              "/root/bin/nift-v4.23.0",
+              "build"
+            ],
+            "seconds": 0.2612,
+            "max_rss_mib": 35.16,
+            "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 0.255667 seconds\n",
+            "stderr_tail": "",
+            "mode": "targeted",
+            "targets": 0
+          }
+        }
+      },
+      "bench": {
+        "mode": "faithful",
+        "project": "/data/projects/faithful100-legacy",
+        "nift": "/root/bin/nift-v4.23.0",
+        "generated": "2026-12-28T03:54:36Z",
+        "scenarios": {
+          "noop": {
+            "samples": [
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 0.243,
+                "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 0.235792 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 35.613,
+                "run": 1
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 0.253,
+                "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 0.246011 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 35.238,
+                "run": 2
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 0.318,
+                "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 0.31057 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 34.395,
+                "run": 3
+              }
+            ],
+            "median_s": 0.253
+          },
+          "edits": {
+            "1": {
+              "records": 1,
+              "update": {
+                "mode": "faithful",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.094,
+                "stages": {
+                  "prepare": 0.0112,
+                  "nift_build": 0.0469,
+                  "search_update": 0.029
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.125,
+                  "nift_build": 34.75,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/edit-1.json"
+                    ],
+                    "seconds": 0.0112,
+                    "max_rss_mib": 18.125,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717"
+                    ],
+                    "seconds": 0.0469,
+                    "max_rss_mib": 34.75,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.042623 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.029,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.179,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.094,\n  \"stages\": {\n    \"prepare\": 0.0112,\n    \"nift_build\": 0.0469,\n    \"search_update\": 0.029\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.125,\n    \"nift_build\": 34.75,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "faithful",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.07,
+                "stages": {
+                  "prepare": 0.0055,
+                  "nift_build": 0.0378,
+                  "search_update": 0.0204
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 34.75,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/revert-1.json"
+                    ],
+                    "seconds": 0.0055,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717"
+                    ],
+                    "seconds": 0.0378,
+                    "max_rss_mib": 34.75,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.033753 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0204,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.146,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.07,\n  \"stages\": {\n    \"prepare\": 0.0055,\n    \"nift_build\": 0.0378,\n    \"search_update\": 0.0204\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 34.75,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 1,
+              "restored_hashes": 1,
+              "marker_absent_after_revert": 1
+            },
+            "10": {
+              "records": 10,
+              "update": {
+                "mode": "faithful",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.102,
+                "stages": {
+                  "prepare": 0.0135,
+                  "nift_build": 0.058,
+                  "search_update": 0.0243
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 34.625,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/edit-10.json"
+                    ],
+                    "seconds": 0.0135,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712"
+                    ],
+                    "seconds": 0.058,
+                    "max_rss_mib": 34.625,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.053355 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0243,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.183,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.102,\n  \"stages\": {\n    \"prepare\": 0.0135,\n    \"nift_build\": 0.058,\n    \"search_update\": 0.0243\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 34.625,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "faithful",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.097,
+                "stages": {
+                  "prepare": 0.011,
+                  "nift_build": 0.0573,
+                  "search_update": 0.0228
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.375,
+                  "nift_build": 34.75,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/revert-10.json"
+                    ],
+                    "seconds": 0.011,
+                    "max_rss_mib": 18.375,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712"
+                    ],
+                    "seconds": 0.0573,
+                    "max_rss_mib": 34.75,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.053154 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0228,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.182,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.097,\n  \"stages\": {\n    \"prepare\": 0.011,\n    \"nift_build\": 0.0573,\n    \"search_update\": 0.0228\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.375,\n    \"nift_build\": 34.75,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 10,
+              "restored_hashes": 10,
+              "marker_absent_after_revert": 10
+            },
+            "100": {
+              "records": 100,
+              "update": {
+                "mode": "faithful",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712",
+                  "object/nmah/nmah_898840",
+                  "object/nmah/nmah_993213",
+                  "object/nmah/nmah_670614",
+                  "object/nmah/nmah_1290470",
+                  "object/nmah/nmah_1290739",
+                  "object/nmah/nmah_1319229",
+                  "object/nmah/nmah_1318979",
+                  "object/nmah/nmah_1377381",
+                  "object/nmah/nmah_1424426",
+                  "object/nmah/nmah_1182168",
+                  "object/nmah/nmah_1017856",
+                  "object/nmah/nmah_1016684",
+                  "object/nmah/nmah_601125",
+                  "object/nmah/nmah_604044",
+                  "object/nmah/nmah_685594",
+                  "object/nmah/nmah_1992317",
+                  "object/nmah/nmah_1211782",
+                  "object/nmah/nmah_1255694",
+                  "object/nmah/nmah_1165026",
+                  "object/nmah/nmah_1015214",
+                  "object/nmah/nmah_301442",
+                  "object/nmah/nmah_1975436",
+                  "object/nmah/nmah_798654",
+                  "object/nmah/nmah_800223",
+                  "object/nmah/nmah_672830",
+                  "object/nmah/nmah_749349",
+                  "object/nmah/nmah_665284",
+                  "object/nmah/nmah_544702",
+                  "object/nmah/nmah_678369",
+                  "object/nmah/nmah_1296933",
+                  "object/nmah/nmah_1328043",
+                  "object/nmah/nmah_1331487",
+                  "object/nmah/nmah_1014639",
+                  "object/nmah/nmah_1014334",
+                  "object/nmah/nmah_1019365",
+                  "object/nmah/nmah_1012552",
+                  "object/nmah/nmah_1017732",
+                  "object/nmah/nmah_602578",
+                  "object/nmah/nmah_211006",
+                  "object/nmah/nmah_995284",
+                  "object/nmah/nmah_1024212",
+                  "object/nmah/nmah_1024654",
+                  "object/nmah/nmah_1026439",
+                  "object/nmah/nmah_1249613",
+                  "object/nmah/nmah_1329356",
+                  "object/nmah/nmah_1306046",
+                  "object/nmah/nmah_1276791",
+                  "object/nmah/nmah_655100",
+                  "object/nmah/nmah_2031435",
+                  "object/nmah/nmah_308708",
+                  "object/nmah/nmah_670295",
+                  "object/nmah/nmah_669220",
+                  "object/nmah/nmah_803245",
+                  "object/nmah/nmah_515155",
+                  "object/nmah/nmah_656206",
+                  "object/nmah/nmah_362939",
+                  "object/nmah/nmah_2039712",
+                  "object/nmah/nmah_796000",
+                  "object/nmah/nmah_513954",
+                  "object/nmah/nmah_2029476",
+                  "object/nmah/nmah_669780",
+                  "object/nmah/nmah_956405",
+                  "object/nmah/nmah_1249883",
+                  "object/nmah/nmah_1282295",
+                  "object/nmah/nmah_1319421",
+                  "object/nmah/nmah_1324507",
+                  "object/nmah/nmah_1335631",
+                  "object/nmah/nmah_1339445",
+                  "object/nmah/nmah_1411722",
+                  "object/nmah/nmah_1018556",
+                  "object/nmah/nmah_601287",
+                  "object/nmah/nmah_1203939",
+                  "object/nmah/nmah_1250235",
+                  "object/nmah/nmah_1271135",
+                  "object/nmah/nmah_1289596",
+                  "object/nmah/nmah_1274123",
+                  "object/nmah/nmah_404005",
+                  "object/nmah/nmah_313093",
+                  "object/nmah/nmah_1233346",
+                  "object/nmah/nmah_1271797",
+                  "object/nmah/nmah_529952",
+                  "object/nmah/nmah_1402802",
+                  "object/nmah/nmah_1320676",
+                  "object/nmah/nmah_375503",
+                  "object/nmah/nmah_984635",
+                  "object/nmah/nmah_882674",
+                  "object/nmah/nmah_1223218",
+                  "object/nmah/nmah_1408510",
+                  "object/nmah/nmah_1140122",
+                  "object/nmah/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.323,
+                "stages": {
+                  "prepare": 0.0694,
+                  "nift_build": 0.1946,
+                  "search_update": 0.0483
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.5,
+                  "nift_build": 35.125,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/edit-100.json"
+                    ],
+                    "seconds": 0.0694,
+                    "max_rss_mib": 19.5,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712",
+                      "object/nmah/nmah_898840",
+                      "object/nmah/nmah_993213",
+                      "object/nmah/nmah_670614",
+                      "object/nmah/nmah_1290470",
+                      "object/nmah/nmah_1290739",
+                      "object/nmah/nmah_1319229",
+                      "object/nmah/nmah_1318979",
+                      "object/nmah/nmah_1377381",
+                      "object/nmah/nmah_1424426",
+                      "object/nmah/nmah_1182168",
+                      "object/nmah/nmah_1017856",
+                      "object/nmah/nmah_1016684",
+                      "object/nmah/nmah_601125",
+                      "object/nmah/nmah_604044",
+                      "object/nmah/nmah_685594",
+                      "object/nmah/nmah_1992317",
+                      "object/nmah/nmah_1211782",
+                      "object/nmah/nmah_1255694",
+                      "object/nmah/nmah_1165026",
+                      "object/nmah/nmah_1015214",
+                      "object/nmah/nmah_301442",
+                      "object/nmah/nmah_1975436",
+                      "object/nmah/nmah_798654",
+                      "object/nmah/nmah_800223",
+                      "object/nmah/nmah_672830",
+                      "object/nmah/nmah_749349",
+                      "object/nmah/nmah_665284",
+                      "object/nmah/nmah_544702",
+                      "object/nmah/nmah_678369",
+                      "object/nmah/nmah_1296933",
+                      "object/nmah/nmah_1328043",
+                      "object/nmah/nmah_1331487",
+                      "object/nmah/nmah_1014639",
+                      "object/nmah/nmah_1014334",
+                      "object/nmah/nmah_1019365",
+                      "object/nmah/nmah_1012552",
+                      "object/nmah/nmah_1017732",
+                      "object/nmah/nmah_602578",
+                      "object/nmah/nmah_211006",
+                      "object/nmah/nmah_995284",
+                      "object/nmah/nmah_1024212",
+                      "object/nmah/nmah_1024654",
+                      "object/nmah/nmah_1026439",
+                      "object/nmah/nmah_1249613",
+                      "object/nmah/nmah_1329356",
+                      "object/nmah/nmah_1306046",
+                      "object/nmah/nmah_1276791",
+                      "object/nmah/nmah_655100",
+                      "object/nmah/nmah_2031435",
+                      "object/nmah/nmah_308708",
+                      "object/nmah/nmah_670295",
+                      "object/nmah/nmah_669220",
+                      "object/nmah/nmah_803245",
+                      "object/nmah/nmah_515155",
+                      "object/nmah/nmah_656206",
+                      "object/nmah/nmah_362939",
+                      "object/nmah/nmah_2039712",
+                      "object/nmah/nmah_796000",
+                      "object/nmah/nmah_513954",
+                      "object/nmah/nmah_2029476",
+                      "object/nmah/nmah_669780",
+                      "object/nmah/nmah_956405",
+                      "object/nmah/nmah_1249883",
+                      "object/nmah/nmah_1282295",
+                      "object/nmah/nmah_1319421",
+                      "object/nmah/nmah_1324507",
+                      "object/nmah/nmah_1335631",
+                      "object/nmah/nmah_1339445",
+                      "object/nmah/nmah_1411722",
+                      "object/nmah/nmah_1018556",
+                      "object/nmah/nmah_601287",
+                      "object/nmah/nmah_1203939",
+                      "object/nmah/nmah_1250235",
+                      "object/nmah/nmah_1271135",
+                      "object/nmah/nmah_1289596",
+                      "object/nmah/nmah_1274123",
+                      "object/nmah/nmah_404005",
+                      "object/nmah/nmah_313093",
+                      "object/nmah/nmah_1233346",
+                      "object/nmah/nmah_1271797",
+                      "object/nmah/nmah_529952",
+                      "object/nmah/nmah_1402802",
+                      "object/nmah/nmah_1320676",
+                      "object/nmah/nmah_375503",
+                      "object/nmah/nmah_984635",
+                      "object/nmah/nmah_882674",
+                      "object/nmah/nmah_1223218",
+                      "object/nmah/nmah_1408510",
+                      "object/nmah/nmah_1140122",
+                      "object/nmah/nmah_1236548"
+                    ],
+                    "seconds": 0.1946,
+                    "max_rss_mib": 35.125,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.189579 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0483,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.402,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.323,\n  \"stages\": {\n    \"prepare\": 0.0694,\n    \"nift_build\": 0.1946,\n    \"search_update\": 0.0483\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.5,\n    \"nift_build\": 35.125,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "faithful",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712",
+                  "object/nmah/nmah_898840",
+                  "object/nmah/nmah_993213",
+                  "object/nmah/nmah_670614",
+                  "object/nmah/nmah_1290470",
+                  "object/nmah/nmah_1290739",
+                  "object/nmah/nmah_1319229",
+                  "object/nmah/nmah_1318979",
+                  "object/nmah/nmah_1377381",
+                  "object/nmah/nmah_1424426",
+                  "object/nmah/nmah_1182168",
+                  "object/nmah/nmah_1017856",
+                  "object/nmah/nmah_1016684",
+                  "object/nmah/nmah_601125",
+                  "object/nmah/nmah_604044",
+                  "object/nmah/nmah_685594",
+                  "object/nmah/nmah_1992317",
+                  "object/nmah/nmah_1211782",
+                  "object/nmah/nmah_1255694",
+                  "object/nmah/nmah_1165026",
+                  "object/nmah/nmah_1015214",
+                  "object/nmah/nmah_301442",
+                  "object/nmah/nmah_1975436",
+                  "object/nmah/nmah_798654",
+                  "object/nmah/nmah_800223",
+                  "object/nmah/nmah_672830",
+                  "object/nmah/nmah_749349",
+                  "object/nmah/nmah_665284",
+                  "object/nmah/nmah_544702",
+                  "object/nmah/nmah_678369",
+                  "object/nmah/nmah_1296933",
+                  "object/nmah/nmah_1328043",
+                  "object/nmah/nmah_1331487",
+                  "object/nmah/nmah_1014639",
+                  "object/nmah/nmah_1014334",
+                  "object/nmah/nmah_1019365",
+                  "object/nmah/nmah_1012552",
+                  "object/nmah/nmah_1017732",
+                  "object/nmah/nmah_602578",
+                  "object/nmah/nmah_211006",
+                  "object/nmah/nmah_995284",
+                  "object/nmah/nmah_1024212",
+                  "object/nmah/nmah_1024654",
+                  "object/nmah/nmah_1026439",
+                  "object/nmah/nmah_1249613",
+                  "object/nmah/nmah_1329356",
+                  "object/nmah/nmah_1306046",
+                  "object/nmah/nmah_1276791",
+                  "object/nmah/nmah_655100",
+                  "object/nmah/nmah_2031435",
+                  "object/nmah/nmah_308708",
+                  "object/nmah/nmah_670295",
+                  "object/nmah/nmah_669220",
+                  "object/nmah/nmah_803245",
+                  "object/nmah/nmah_515155",
+                  "object/nmah/nmah_656206",
+                  "object/nmah/nmah_362939",
+                  "object/nmah/nmah_2039712",
+                  "object/nmah/nmah_796000",
+                  "object/nmah/nmah_513954",
+                  "object/nmah/nmah_2029476",
+                  "object/nmah/nmah_669780",
+                  "object/nmah/nmah_956405",
+                  "object/nmah/nmah_1249883",
+                  "object/nmah/nmah_1282295",
+                  "object/nmah/nmah_1319421",
+                  "object/nmah/nmah_1324507",
+                  "object/nmah/nmah_1335631",
+                  "object/nmah/nmah_1339445",
+                  "object/nmah/nmah_1411722",
+                  "object/nmah/nmah_1018556",
+                  "object/nmah/nmah_601287",
+                  "object/nmah/nmah_1203939",
+                  "object/nmah/nmah_1250235",
+                  "object/nmah/nmah_1271135",
+                  "object/nmah/nmah_1289596",
+                  "object/nmah/nmah_1274123",
+                  "object/nmah/nmah_404005",
+                  "object/nmah/nmah_313093",
+                  "object/nmah/nmah_1233346",
+                  "object/nmah/nmah_1271797",
+                  "object/nmah/nmah_529952",
+                  "object/nmah/nmah_1402802",
+                  "object/nmah/nmah_1320676",
+                  "object/nmah/nmah_375503",
+                  "object/nmah/nmah_984635",
+                  "object/nmah/nmah_882674",
+                  "object/nmah/nmah_1223218",
+                  "object/nmah/nmah_1408510",
+                  "object/nmah/nmah_1140122",
+                  "object/nmah/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.316,
+                "stages": {
+                  "prepare": 0.0712,
+                  "nift_build": 0.1873,
+                  "search_update": 0.047
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.367,
+                  "nift_build": 35.5,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/revert-100.json"
+                    ],
+                    "seconds": 0.0712,
+                    "max_rss_mib": 19.367,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712",
+                      "object/nmah/nmah_898840",
+                      "object/nmah/nmah_993213",
+                      "object/nmah/nmah_670614",
+                      "object/nmah/nmah_1290470",
+                      "object/nmah/nmah_1290739",
+                      "object/nmah/nmah_1319229",
+                      "object/nmah/nmah_1318979",
+                      "object/nmah/nmah_1377381",
+                      "object/nmah/nmah_1424426",
+                      "object/nmah/nmah_1182168",
+                      "object/nmah/nmah_1017856",
+                      "object/nmah/nmah_1016684",
+                      "object/nmah/nmah_601125",
+                      "object/nmah/nmah_604044",
+                      "object/nmah/nmah_685594",
+                      "object/nmah/nmah_1992317",
+                      "object/nmah/nmah_1211782",
+                      "object/nmah/nmah_1255694",
+                      "object/nmah/nmah_1165026",
+                      "object/nmah/nmah_1015214",
+                      "object/nmah/nmah_301442",
+                      "object/nmah/nmah_1975436",
+                      "object/nmah/nmah_798654",
+                      "object/nmah/nmah_800223",
+                      "object/nmah/nmah_672830",
+                      "object/nmah/nmah_749349",
+                      "object/nmah/nmah_665284",
+                      "object/nmah/nmah_544702",
+                      "object/nmah/nmah_678369",
+                      "object/nmah/nmah_1296933",
+                      "object/nmah/nmah_1328043",
+                      "object/nmah/nmah_1331487",
+                      "object/nmah/nmah_1014639",
+                      "object/nmah/nmah_1014334",
+                      "object/nmah/nmah_1019365",
+                      "object/nmah/nmah_1012552",
+                      "object/nmah/nmah_1017732",
+                      "object/nmah/nmah_602578",
+                      "object/nmah/nmah_211006",
+                      "object/nmah/nmah_995284",
+                      "object/nmah/nmah_1024212",
+                      "object/nmah/nmah_1024654",
+                      "object/nmah/nmah_1026439",
+                      "object/nmah/nmah_1249613",
+                      "object/nmah/nmah_1329356",
+                      "object/nmah/nmah_1306046",
+                      "object/nmah/nmah_1276791",
+                      "object/nmah/nmah_655100",
+                      "object/nmah/nmah_2031435",
+                      "object/nmah/nmah_308708",
+                      "object/nmah/nmah_670295",
+                      "object/nmah/nmah_669220",
+                      "object/nmah/nmah_803245",
+                      "object/nmah/nmah_515155",
+                      "object/nmah/nmah_656206",
+                      "object/nmah/nmah_362939",
+                      "object/nmah/nmah_2039712",
+                      "object/nmah/nmah_796000",
+                      "object/nmah/nmah_513954",
+                      "object/nmah/nmah_2029476",
+                      "object/nmah/nmah_669780",
+                      "object/nmah/nmah_956405",
+                      "object/nmah/nmah_1249883",
+                      "object/nmah/nmah_1282295",
+                      "object/nmah/nmah_1319421",
+                      "object/nmah/nmah_1324507",
+                      "object/nmah/nmah_1335631",
+                      "object/nmah/nmah_1339445",
+                      "object/nmah/nmah_1411722",
+                      "object/nmah/nmah_1018556",
+                      "object/nmah/nmah_601287",
+                      "object/nmah/nmah_1203939",
+                      "object/nmah/nmah_1250235",
+                      "object/nmah/nmah_1271135",
+                      "object/nmah/nmah_1289596",
+                      "object/nmah/nmah_1274123",
+                      "object/nmah/nmah_404005",
+                      "object/nmah/nmah_313093",
+                      "object/nmah/nmah_1233346",
+                      "object/nmah/nmah_1271797",
+                      "object/nmah/nmah_529952",
+                      "object/nmah/nmah_1402802",
+                      "object/nmah/nmah_1320676",
+                      "object/nmah/nmah_375503",
+                      "object/nmah/nmah_984635",
+                      "object/nmah/nmah_882674",
+                      "object/nmah/nmah_1223218",
+                      "object/nmah/nmah_1408510",
+                      "object/nmah/nmah_1140122",
+                      "object/nmah/nmah_1236548"
+                    ],
+                    "seconds": 0.1873,
+                    "max_rss_mib": 35.5,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.182607 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.047,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.39,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.316,\n  \"stages\": {\n    \"prepare\": 0.0712,\n    \"nift_build\": 0.1873,\n    \"search_update\": 0.047\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.367,\n    \"nift_build\": 35.5,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 100,
+              "restored_hashes": 100,
+              "marker_absent_after_revert": 100
+            }
+          }
+        }
+      }
+    },
+    "hash": {
+      "mode_init_wall_s": 52.764,
+      "mode_init": {
+        "mode": "faithful",
+        "events": 0,
+        "ops": [],
+        "strategy_requested": "auto",
+        "decision": "full",
+        "fallback_reasons": [
+          "shared_dependency_changed"
+        ],
+        "changed_shared": [
+          ".nift/config.json"
+        ],
+        "affected_names": [],
+        "deleted_names": [],
+        "targets": 0,
+        "seconds": 52.69,
+        "stages": {
+          "nift_build": 52.6852
+        },
+        "stage_rss_mib": {
+          "nift_build": 110.773
+        },
+        "detail": {
+          "nift_build": {
+            "command": [
+              "/root/bin/nift-v4.23.0",
+              "build"
+            ],
+            "seconds": 52.6852,
+            "max_rss_mib": 110.773,
+            "stdout_tail": "rebuild causes:\n  \u21b3 page build metadata is missing \u2192 112219 files\naffected files: object/aag/AAG.BED_ref223, object/aag/AAG.FAV_ref2369, object/aag/AAG.MON_ref2036, object/aag/AAG.FAV_ref576, object/aag/AAG.FLE_ref250  +112214 more\n\ud83d\udce6 112219 files rebuilt successfully\ntime taken: 52.666498 seconds\n",
+            "stderr_tail": "",
+            "mode": "full",
+            "targets": 0
+          }
+        }
+      },
+      "bench": {
+        "mode": "faithful",
+        "project": "/data/projects/faithful100-legacy",
+        "nift": "/root/bin/nift-v4.23.0",
+        "generated": "2026-12-28T03:55:31Z",
+        "scenarios": {
+          "noop": {
+            "samples": [
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 8.173,
+                "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 8.151844 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 57.293,
+                "run": 1
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 7.875,
+                "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 7.863063 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 57.523,
+                "run": 2
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 7.627,
+                "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 7.613756 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 57.398,
+                "run": 3
+              }
+            ],
+            "median_s": 7.875
+          },
+          "edits": {
+            "1": {
+              "records": 1,
+              "update": {
+                "mode": "faithful",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.067,
+                "stages": {
+                  "prepare": 0.0069,
+                  "nift_build": 0.0241,
+                  "search_update": 0.0291
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 18.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/edit-1.json"
+                    ],
+                    "seconds": 0.0069,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717"
+                    ],
+                    "seconds": 0.0241,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.019388 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0291,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.152,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.067,\n  \"stages\": {\n    \"prepare\": 0.0069,\n    \"nift_build\": 0.0241,\n    \"search_update\": 0.0291\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 18.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "faithful",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.064,
+                "stages": {
+                  "prepare": 0.0113,
+                  "nift_build": 0.0219,
+                  "search_update": 0.0248
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 18.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/revert-1.json"
+                    ],
+                    "seconds": 0.0113,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717"
+                    ],
+                    "seconds": 0.0219,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.017818 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0248,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.145,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.064,\n  \"stages\": {\n    \"prepare\": 0.0113,\n    \"nift_build\": 0.0219,\n    \"search_update\": 0.0248\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 18.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 1,
+              "restored_hashes": 1,
+              "marker_absent_after_revert": 1
+            },
+            "10": {
+              "records": 10,
+              "update": {
+                "mode": "faithful",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.101,
+                "stages": {
+                  "prepare": 0.0122,
+                  "nift_build": 0.0478,
+                  "search_update": 0.0343
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 18.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/edit-10.json"
+                    ],
+                    "seconds": 0.0122,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712"
+                    ],
+                    "seconds": 0.0478,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.043695 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0343,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.184,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.101,\n  \"stages\": {\n    \"prepare\": 0.0122,\n    \"nift_build\": 0.0478,\n    \"search_update\": 0.0343\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 18.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "faithful",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.109,
+                "stages": {
+                  "prepare": 0.015,
+                  "nift_build": 0.0423,
+                  "search_update": 0.043
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.375,
+                  "nift_build": 18.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/revert-10.json"
+                    ],
+                    "seconds": 0.015,
+                    "max_rss_mib": 18.375,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712"
+                    ],
+                    "seconds": 0.0423,
+                    "max_rss_mib": 18.375,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.037144 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.043,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.206,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.109,\n  \"stages\": {\n    \"prepare\": 0.015,\n    \"nift_build\": 0.0423,\n    \"search_update\": 0.043\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.375,\n    \"nift_build\": 18.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 10,
+              "restored_hashes": 10,
+              "marker_absent_after_revert": 10
+            },
+            "100": {
+              "records": 100,
+              "update": {
+                "mode": "faithful",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712",
+                  "object/nmah/nmah_898840",
+                  "object/nmah/nmah_993213",
+                  "object/nmah/nmah_670614",
+                  "object/nmah/nmah_1290470",
+                  "object/nmah/nmah_1290739",
+                  "object/nmah/nmah_1319229",
+                  "object/nmah/nmah_1318979",
+                  "object/nmah/nmah_1377381",
+                  "object/nmah/nmah_1424426",
+                  "object/nmah/nmah_1182168",
+                  "object/nmah/nmah_1017856",
+                  "object/nmah/nmah_1016684",
+                  "object/nmah/nmah_601125",
+                  "object/nmah/nmah_604044",
+                  "object/nmah/nmah_685594",
+                  "object/nmah/nmah_1992317",
+                  "object/nmah/nmah_1211782",
+                  "object/nmah/nmah_1255694",
+                  "object/nmah/nmah_1165026",
+                  "object/nmah/nmah_1015214",
+                  "object/nmah/nmah_301442",
+                  "object/nmah/nmah_1975436",
+                  "object/nmah/nmah_798654",
+                  "object/nmah/nmah_800223",
+                  "object/nmah/nmah_672830",
+                  "object/nmah/nmah_749349",
+                  "object/nmah/nmah_665284",
+                  "object/nmah/nmah_544702",
+                  "object/nmah/nmah_678369",
+                  "object/nmah/nmah_1296933",
+                  "object/nmah/nmah_1328043",
+                  "object/nmah/nmah_1331487",
+                  "object/nmah/nmah_1014639",
+                  "object/nmah/nmah_1014334",
+                  "object/nmah/nmah_1019365",
+                  "object/nmah/nmah_1012552",
+                  "object/nmah/nmah_1017732",
+                  "object/nmah/nmah_602578",
+                  "object/nmah/nmah_211006",
+                  "object/nmah/nmah_995284",
+                  "object/nmah/nmah_1024212",
+                  "object/nmah/nmah_1024654",
+                  "object/nmah/nmah_1026439",
+                  "object/nmah/nmah_1249613",
+                  "object/nmah/nmah_1329356",
+                  "object/nmah/nmah_1306046",
+                  "object/nmah/nmah_1276791",
+                  "object/nmah/nmah_655100",
+                  "object/nmah/nmah_2031435",
+                  "object/nmah/nmah_308708",
+                  "object/nmah/nmah_670295",
+                  "object/nmah/nmah_669220",
+                  "object/nmah/nmah_803245",
+                  "object/nmah/nmah_515155",
+                  "object/nmah/nmah_656206",
+                  "object/nmah/nmah_362939",
+                  "object/nmah/nmah_2039712",
+                  "object/nmah/nmah_796000",
+                  "object/nmah/nmah_513954",
+                  "object/nmah/nmah_2029476",
+                  "object/nmah/nmah_669780",
+                  "object/nmah/nmah_956405",
+                  "object/nmah/nmah_1249883",
+                  "object/nmah/nmah_1282295",
+                  "object/nmah/nmah_1319421",
+                  "object/nmah/nmah_1324507",
+                  "object/nmah/nmah_1335631",
+                  "object/nmah/nmah_1339445",
+                  "object/nmah/nmah_1411722",
+                  "object/nmah/nmah_1018556",
+                  "object/nmah/nmah_601287",
+                  "object/nmah/nmah_1203939",
+                  "object/nmah/nmah_1250235",
+                  "object/nmah/nmah_1271135",
+                  "object/nmah/nmah_1289596",
+                  "object/nmah/nmah_1274123",
+                  "object/nmah/nmah_404005",
+                  "object/nmah/nmah_313093",
+                  "object/nmah/nmah_1233346",
+                  "object/nmah/nmah_1271797",
+                  "object/nmah/nmah_529952",
+                  "object/nmah/nmah_1402802",
+                  "object/nmah/nmah_1320676",
+                  "object/nmah/nmah_375503",
+                  "object/nmah/nmah_984635",
+                  "object/nmah/nmah_882674",
+                  "object/nmah/nmah_1223218",
+                  "object/nmah/nmah_1408510",
+                  "object/nmah/nmah_1140122",
+                  "object/nmah/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.448,
+                "stages": {
+                  "prepare": 0.0774,
+                  "nift_build": 0.2745,
+                  "search_update": 0.0839
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.5,
+                  "nift_build": 19.5,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/edit-100.json"
+                    ],
+                    "seconds": 0.0774,
+                    "max_rss_mib": 19.5,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712",
+                      "object/nmah/nmah_898840",
+                      "object/nmah/nmah_993213",
+                      "object/nmah/nmah_670614",
+                      "object/nmah/nmah_1290470",
+                      "object/nmah/nmah_1290739",
+                      "object/nmah/nmah_1319229",
+                      "object/nmah/nmah_1318979",
+                      "object/nmah/nmah_1377381",
+                      "object/nmah/nmah_1424426",
+                      "object/nmah/nmah_1182168",
+                      "object/nmah/nmah_1017856",
+                      "object/nmah/nmah_1016684",
+                      "object/nmah/nmah_601125",
+                      "object/nmah/nmah_604044",
+                      "object/nmah/nmah_685594",
+                      "object/nmah/nmah_1992317",
+                      "object/nmah/nmah_1211782",
+                      "object/nmah/nmah_1255694",
+                      "object/nmah/nmah_1165026",
+                      "object/nmah/nmah_1015214",
+                      "object/nmah/nmah_301442",
+                      "object/nmah/nmah_1975436",
+                      "object/nmah/nmah_798654",
+                      "object/nmah/nmah_800223",
+                      "object/nmah/nmah_672830",
+                      "object/nmah/nmah_749349",
+                      "object/nmah/nmah_665284",
+                      "object/nmah/nmah_544702",
+                      "object/nmah/nmah_678369",
+                      "object/nmah/nmah_1296933",
+                      "object/nmah/nmah_1328043",
+                      "object/nmah/nmah_1331487",
+                      "object/nmah/nmah_1014639",
+                      "object/nmah/nmah_1014334",
+                      "object/nmah/nmah_1019365",
+                      "object/nmah/nmah_1012552",
+                      "object/nmah/nmah_1017732",
+                      "object/nmah/nmah_602578",
+                      "object/nmah/nmah_211006",
+                      "object/nmah/nmah_995284",
+                      "object/nmah/nmah_1024212",
+                      "object/nmah/nmah_1024654",
+                      "object/nmah/nmah_1026439",
+                      "object/nmah/nmah_1249613",
+                      "object/nmah/nmah_1329356",
+                      "object/nmah/nmah_1306046",
+                      "object/nmah/nmah_1276791",
+                      "object/nmah/nmah_655100",
+                      "object/nmah/nmah_2031435",
+                      "object/nmah/nmah_308708",
+                      "object/nmah/nmah_670295",
+                      "object/nmah/nmah_669220",
+                      "object/nmah/nmah_803245",
+                      "object/nmah/nmah_515155",
+                      "object/nmah/nmah_656206",
+                      "object/nmah/nmah_362939",
+                      "object/nmah/nmah_2039712",
+                      "object/nmah/nmah_796000",
+                      "object/nmah/nmah_513954",
+                      "object/nmah/nmah_2029476",
+                      "object/nmah/nmah_669780",
+                      "object/nmah/nmah_956405",
+                      "object/nmah/nmah_1249883",
+                      "object/nmah/nmah_1282295",
+                      "object/nmah/nmah_1319421",
+                      "object/nmah/nmah_1324507",
+                      "object/nmah/nmah_1335631",
+                      "object/nmah/nmah_1339445",
+                      "object/nmah/nmah_1411722",
+                      "object/nmah/nmah_1018556",
+                      "object/nmah/nmah_601287",
+                      "object/nmah/nmah_1203939",
+                      "object/nmah/nmah_1250235",
+                      "object/nmah/nmah_1271135",
+                      "object/nmah/nmah_1289596",
+                      "object/nmah/nmah_1274123",
+                      "object/nmah/nmah_404005",
+                      "object/nmah/nmah_313093",
+                      "object/nmah/nmah_1233346",
+                      "object/nmah/nmah_1271797",
+                      "object/nmah/nmah_529952",
+                      "object/nmah/nmah_1402802",
+                      "object/nmah/nmah_1320676",
+                      "object/nmah/nmah_375503",
+                      "object/nmah/nmah_984635",
+                      "object/nmah/nmah_882674",
+                      "object/nmah/nmah_1223218",
+                      "object/nmah/nmah_1408510",
+                      "object/nmah/nmah_1140122",
+                      "object/nmah/nmah_1236548"
+                    ],
+                    "seconds": 0.2745,
+                    "max_rss_mib": 19.5,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.269112 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0839,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.541,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.448,\n  \"stages\": {\n    \"prepare\": 0.0774,\n    \"nift_build\": 0.2745,\n    \"search_update\": 0.0839\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.5,\n    \"nift_build\": 19.5,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "faithful",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712",
+                  "object/nmah/nmah_898840",
+                  "object/nmah/nmah_993213",
+                  "object/nmah/nmah_670614",
+                  "object/nmah/nmah_1290470",
+                  "object/nmah/nmah_1290739",
+                  "object/nmah/nmah_1319229",
+                  "object/nmah/nmah_1318979",
+                  "object/nmah/nmah_1377381",
+                  "object/nmah/nmah_1424426",
+                  "object/nmah/nmah_1182168",
+                  "object/nmah/nmah_1017856",
+                  "object/nmah/nmah_1016684",
+                  "object/nmah/nmah_601125",
+                  "object/nmah/nmah_604044",
+                  "object/nmah/nmah_685594",
+                  "object/nmah/nmah_1992317",
+                  "object/nmah/nmah_1211782",
+                  "object/nmah/nmah_1255694",
+                  "object/nmah/nmah_1165026",
+                  "object/nmah/nmah_1015214",
+                  "object/nmah/nmah_301442",
+                  "object/nmah/nmah_1975436",
+                  "object/nmah/nmah_798654",
+                  "object/nmah/nmah_800223",
+                  "object/nmah/nmah_672830",
+                  "object/nmah/nmah_749349",
+                  "object/nmah/nmah_665284",
+                  "object/nmah/nmah_544702",
+                  "object/nmah/nmah_678369",
+                  "object/nmah/nmah_1296933",
+                  "object/nmah/nmah_1328043",
+                  "object/nmah/nmah_1331487",
+                  "object/nmah/nmah_1014639",
+                  "object/nmah/nmah_1014334",
+                  "object/nmah/nmah_1019365",
+                  "object/nmah/nmah_1012552",
+                  "object/nmah/nmah_1017732",
+                  "object/nmah/nmah_602578",
+                  "object/nmah/nmah_211006",
+                  "object/nmah/nmah_995284",
+                  "object/nmah/nmah_1024212",
+                  "object/nmah/nmah_1024654",
+                  "object/nmah/nmah_1026439",
+                  "object/nmah/nmah_1249613",
+                  "object/nmah/nmah_1329356",
+                  "object/nmah/nmah_1306046",
+                  "object/nmah/nmah_1276791",
+                  "object/nmah/nmah_655100",
+                  "object/nmah/nmah_2031435",
+                  "object/nmah/nmah_308708",
+                  "object/nmah/nmah_670295",
+                  "object/nmah/nmah_669220",
+                  "object/nmah/nmah_803245",
+                  "object/nmah/nmah_515155",
+                  "object/nmah/nmah_656206",
+                  "object/nmah/nmah_362939",
+                  "object/nmah/nmah_2039712",
+                  "object/nmah/nmah_796000",
+                  "object/nmah/nmah_513954",
+                  "object/nmah/nmah_2029476",
+                  "object/nmah/nmah_669780",
+                  "object/nmah/nmah_956405",
+                  "object/nmah/nmah_1249883",
+                  "object/nmah/nmah_1282295",
+                  "object/nmah/nmah_1319421",
+                  "object/nmah/nmah_1324507",
+                  "object/nmah/nmah_1335631",
+                  "object/nmah/nmah_1339445",
+                  "object/nmah/nmah_1411722",
+                  "object/nmah/nmah_1018556",
+                  "object/nmah/nmah_601287",
+                  "object/nmah/nmah_1203939",
+                  "object/nmah/nmah_1250235",
+                  "object/nmah/nmah_1271135",
+                  "object/nmah/nmah_1289596",
+                  "object/nmah/nmah_1274123",
+                  "object/nmah/nmah_404005",
+                  "object/nmah/nmah_313093",
+                  "object/nmah/nmah_1233346",
+                  "object/nmah/nmah_1271797",
+                  "object/nmah/nmah_529952",
+                  "object/nmah/nmah_1402802",
+                  "object/nmah/nmah_1320676",
+                  "object/nmah/nmah_375503",
+                  "object/nmah/nmah_984635",
+                  "object/nmah/nmah_882674",
+                  "object/nmah/nmah_1223218",
+                  "object/nmah/nmah_1408510",
+                  "object/nmah/nmah_1140122",
+                  "object/nmah/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.427,
+                "stages": {
+                  "prepare": 0.0758,
+                  "nift_build": 0.2711,
+                  "search_update": 0.0688
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.375,
+                  "nift_build": 19.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/revert-100.json"
+                    ],
+                    "seconds": 0.0758,
+                    "max_rss_mib": 19.375,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712",
+                      "object/nmah/nmah_898840",
+                      "object/nmah/nmah_993213",
+                      "object/nmah/nmah_670614",
+                      "object/nmah/nmah_1290470",
+                      "object/nmah/nmah_1290739",
+                      "object/nmah/nmah_1319229",
+                      "object/nmah/nmah_1318979",
+                      "object/nmah/nmah_1377381",
+                      "object/nmah/nmah_1424426",
+                      "object/nmah/nmah_1182168",
+                      "object/nmah/nmah_1017856",
+                      "object/nmah/nmah_1016684",
+                      "object/nmah/nmah_601125",
+                      "object/nmah/nmah_604044",
+                      "object/nmah/nmah_685594",
+                      "object/nmah/nmah_1992317",
+                      "object/nmah/nmah_1211782",
+                      "object/nmah/nmah_1255694",
+                      "object/nmah/nmah_1165026",
+                      "object/nmah/nmah_1015214",
+                      "object/nmah/nmah_301442",
+                      "object/nmah/nmah_1975436",
+                      "object/nmah/nmah_798654",
+                      "object/nmah/nmah_800223",
+                      "object/nmah/nmah_672830",
+                      "object/nmah/nmah_749349",
+                      "object/nmah/nmah_665284",
+                      "object/nmah/nmah_544702",
+                      "object/nmah/nmah_678369",
+                      "object/nmah/nmah_1296933",
+                      "object/nmah/nmah_1328043",
+                      "object/nmah/nmah_1331487",
+                      "object/nmah/nmah_1014639",
+                      "object/nmah/nmah_1014334",
+                      "object/nmah/nmah_1019365",
+                      "object/nmah/nmah_1012552",
+                      "object/nmah/nmah_1017732",
+                      "object/nmah/nmah_602578",
+                      "object/nmah/nmah_211006",
+                      "object/nmah/nmah_995284",
+                      "object/nmah/nmah_1024212",
+                      "object/nmah/nmah_1024654",
+                      "object/nmah/nmah_1026439",
+                      "object/nmah/nmah_1249613",
+                      "object/nmah/nmah_1329356",
+                      "object/nmah/nmah_1306046",
+                      "object/nmah/nmah_1276791",
+                      "object/nmah/nmah_655100",
+                      "object/nmah/nmah_2031435",
+                      "object/nmah/nmah_308708",
+                      "object/nmah/nmah_670295",
+                      "object/nmah/nmah_669220",
+                      "object/nmah/nmah_803245",
+                      "object/nmah/nmah_515155",
+                      "object/nmah/nmah_656206",
+                      "object/nmah/nmah_362939",
+                      "object/nmah/nmah_2039712",
+                      "object/nmah/nmah_796000",
+                      "object/nmah/nmah_513954",
+                      "object/nmah/nmah_2029476",
+                      "object/nmah/nmah_669780",
+                      "object/nmah/nmah_956405",
+                      "object/nmah/nmah_1249883",
+                      "object/nmah/nmah_1282295",
+                      "object/nmah/nmah_1319421",
+                      "object/nmah/nmah_1324507",
+                      "object/nmah/nmah_1335631",
+                      "object/nmah/nmah_1339445",
+                      "object/nmah/nmah_1411722",
+                      "object/nmah/nmah_1018556",
+                      "object/nmah/nmah_601287",
+                      "object/nmah/nmah_1203939",
+                      "object/nmah/nmah_1250235",
+                      "object/nmah/nmah_1271135",
+                      "object/nmah/nmah_1289596",
+                      "object/nmah/nmah_1274123",
+                      "object/nmah/nmah_404005",
+                      "object/nmah/nmah_313093",
+                      "object/nmah/nmah_1233346",
+                      "object/nmah/nmah_1271797",
+                      "object/nmah/nmah_529952",
+                      "object/nmah/nmah_1402802",
+                      "object/nmah/nmah_1320676",
+                      "object/nmah/nmah_375503",
+                      "object/nmah/nmah_984635",
+                      "object/nmah/nmah_882674",
+                      "object/nmah/nmah_1223218",
+                      "object/nmah/nmah_1408510",
+                      "object/nmah/nmah_1140122",
+                      "object/nmah/nmah_1236548"
+                    ],
+                    "seconds": 0.2711,
+                    "max_rss_mib": 19.375,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.266236 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0688,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.52,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.427,\n  \"stages\": {\n    \"prepare\": 0.0758,\n    \"nift_build\": 0.2711,\n    \"search_update\": 0.0688\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.375,\n    \"nift_build\": 19.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 100,
+              "restored_hashes": 100,
+              "marker_absent_after_revert": 100
+            }
+          }
+        }
+      }
+    },
+    "hybrid": {
+      "mode_init_wall_s": 55.714,
+      "mode_init": {
+        "mode": "faithful",
+        "events": 0,
+        "ops": [],
+        "strategy_requested": "auto",
+        "decision": "full",
+        "fallback_reasons": [
+          "shared_dependency_changed"
+        ],
+        "changed_shared": [
+          ".nift/config.json"
+        ],
+        "affected_names": [],
+        "deleted_names": [],
+        "targets": 0,
+        "seconds": 55.629,
+        "stages": {
+          "nift_build": 55.6164
+        },
+        "stage_rss_mib": {
+          "nift_build": 179.273
+        },
+        "detail": {
+          "nift_build": {
+            "command": [
+              "/root/bin/nift-v4.23.0",
+              "build"
+            ],
+            "seconds": 55.6164,
+            "max_rss_mib": 179.273,
+            "stdout_tail": "s\n  \u21b3 dependency changed: templates/developers.html \u2192 1 file\n  \u21b3 dependency changed: templates/home.html \u2192 1 file\n  \u21b3 dependency changed: templates/institution.html \u2192 27 files\n  \u21b3 dependency changed: templates/institutions.html \u2192 1 file\n  \u21b3 dependency changed: templates/partials/footer.html \u2192 112219 files\n  \u21b3 dependency changed: templates/partials/head.html \u2192 112219 files\n  \u21b3 dependency changed: templates/partials/header.html \u2192 112219 files\n  \u21b3 dependency changed: templates/partials/record_body.html \u2192 101122 files\n  \u21b3 dependency changed: templates/record_archival.html \u2192 16354 files\n  \u21b3 dependency changed: templates/record_edanmdm.html \u2192 84768 files\n  \u21b3 dependency changed: templates/rights.html \u2192 2 files\n  \u21b3 dependency changed: templates/search.html \u2192 1 file\naffected files: object/aag/AAG.BED_ref223, object/aag/AAG.FAV_ref2369, object/aag/AAG.MON_ref2036, object/aag/AAG.FAV_ref576, object/aag/AAG.FLE_ref250  +112214 more\n\ud83d\udce6 112219 files rebuilt successfully\ntime taken: 55.472555 seconds\n",
+            "stderr_tail": "",
+            "mode": "full",
+            "targets": 0
+          }
+        }
+      },
+      "bench": {
+        "mode": "faithful",
+        "project": "/data/projects/faithful100-legacy",
+        "nift": "/root/bin/nift-v4.23.0",
+        "generated": "2026-12-28T03:56:52Z",
+        "scenarios": {
+          "noop": {
+            "samples": [
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 1.805,
+                "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 1.794672 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 38.125,
+                "run": 1
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 1.658,
+                "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 1.647289 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 38.125,
+                "run": 2
+              },
+              {
+                "command": [
+                  "/root/bin/nift-v4.23.0",
+                  "build"
+                ],
+                "rc": 0,
+                "seconds": 1.647,
+                "stdout_tail": "\u2713 112219 tracked files are up to date\ntime taken: 1.638833 seconds\n",
+                "stderr_tail": "",
+                "max_rss_mib": 38.125,
+                "run": 3
+              }
+            ],
+            "median_s": 1.658
+          },
+          "edits": {
+            "1": {
+              "records": 1,
+              "update": {
+                "mode": "faithful",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.222,
+                "stages": {
+                  "prepare": 0.0063,
+                  "nift_build": 0.0265,
+                  "search_update": 0.1821
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 18.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/edit-1.json"
+                    ],
+                    "seconds": 0.0063,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717"
+                    ],
+                    "seconds": 0.0265,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.021894 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.1821,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.308,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.222,\n  \"stages\": {\n    \"prepare\": 0.0063,\n    \"nift_build\": 0.0265,\n    \"search_update\": 0.1821\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 18.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "faithful",
+                "events": 1,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717"
+                ],
+                "deleted_names": [],
+                "targets": 1,
+                "seconds": 0.08,
+                "stages": {
+                  "prepare": 0.0059,
+                  "nift_build": 0.0234,
+                  "search_update": 0.0443
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.25,
+                  "nift_build": 18.25,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/revert-1.json"
+                    ],
+                    "seconds": 0.0059,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717"
+                    ],
+                    "seconds": 0.0234,
+                    "max_rss_mib": 18.25,
+                    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.018732 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 1
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0443,
+                    "changes": {
+                      "update": 1
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.164,
+                "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.08,\n  \"stages\": {\n    \"prepare\": 0.0059,\n    \"nift_build\": 0.0234,\n    \"search_update\": 0.0443\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.25,\n    \"nift_build\": 18.25,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 1,
+              "restored_hashes": 1,
+              "marker_absent_after_revert": 1
+            },
+            "10": {
+              "records": 10,
+              "update": {
+                "mode": "faithful",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.11,
+                "stages": {
+                  "prepare": 0.0123,
+                  "nift_build": 0.0471,
+                  "search_update": 0.0433
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.375,
+                  "nift_build": 18.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/edit-10.json"
+                    ],
+                    "seconds": 0.0123,
+                    "max_rss_mib": 18.375,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712"
+                    ],
+                    "seconds": 0.0471,
+                    "max_rss_mib": 18.375,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.041977 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0433,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.196,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.11,\n  \"stages\": {\n    \"prepare\": 0.0123,\n    \"nift_build\": 0.0471,\n    \"search_update\": 0.0433\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.375,\n    \"nift_build\": 18.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "faithful",
+                "events": 10,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712"
+                ],
+                "deleted_names": [],
+                "targets": 10,
+                "seconds": 0.125,
+                "stages": {
+                  "prepare": 0.0145,
+                  "nift_build": 0.0519,
+                  "search_update": 0.0508
+                },
+                "stage_rss_mib": {
+                  "prepare": 18.375,
+                  "nift_build": 18.375,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/revert-10.json"
+                    ],
+                    "seconds": 0.0145,
+                    "max_rss_mib": 18.375,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712"
+                    ],
+                    "seconds": 0.0519,
+                    "max_rss_mib": 18.375,
+                    "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.047181 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 10
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0508,
+                    "changes": {
+                      "update": 10
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.211,
+                "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.125,\n  \"stages\": {\n    \"prepare\": 0.0145,\n    \"nift_build\": 0.0519,\n    \"search_update\": 0.0508\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.375,\n    \"nift_build\": 18.375,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 10,
+              "restored_hashes": 10,
+              "marker_absent_after_revert": 10
+            },
+            "100": {
+              "records": 100,
+              "update": {
+                "mode": "faithful",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712",
+                  "object/nmah/nmah_898840",
+                  "object/nmah/nmah_993213",
+                  "object/nmah/nmah_670614",
+                  "object/nmah/nmah_1290470",
+                  "object/nmah/nmah_1290739",
+                  "object/nmah/nmah_1319229",
+                  "object/nmah/nmah_1318979",
+                  "object/nmah/nmah_1377381",
+                  "object/nmah/nmah_1424426",
+                  "object/nmah/nmah_1182168",
+                  "object/nmah/nmah_1017856",
+                  "object/nmah/nmah_1016684",
+                  "object/nmah/nmah_601125",
+                  "object/nmah/nmah_604044",
+                  "object/nmah/nmah_685594",
+                  "object/nmah/nmah_1992317",
+                  "object/nmah/nmah_1211782",
+                  "object/nmah/nmah_1255694",
+                  "object/nmah/nmah_1165026",
+                  "object/nmah/nmah_1015214",
+                  "object/nmah/nmah_301442",
+                  "object/nmah/nmah_1975436",
+                  "object/nmah/nmah_798654",
+                  "object/nmah/nmah_800223",
+                  "object/nmah/nmah_672830",
+                  "object/nmah/nmah_749349",
+                  "object/nmah/nmah_665284",
+                  "object/nmah/nmah_544702",
+                  "object/nmah/nmah_678369",
+                  "object/nmah/nmah_1296933",
+                  "object/nmah/nmah_1328043",
+                  "object/nmah/nmah_1331487",
+                  "object/nmah/nmah_1014639",
+                  "object/nmah/nmah_1014334",
+                  "object/nmah/nmah_1019365",
+                  "object/nmah/nmah_1012552",
+                  "object/nmah/nmah_1017732",
+                  "object/nmah/nmah_602578",
+                  "object/nmah/nmah_211006",
+                  "object/nmah/nmah_995284",
+                  "object/nmah/nmah_1024212",
+                  "object/nmah/nmah_1024654",
+                  "object/nmah/nmah_1026439",
+                  "object/nmah/nmah_1249613",
+                  "object/nmah/nmah_1329356",
+                  "object/nmah/nmah_1306046",
+                  "object/nmah/nmah_1276791",
+                  "object/nmah/nmah_655100",
+                  "object/nmah/nmah_2031435",
+                  "object/nmah/nmah_308708",
+                  "object/nmah/nmah_670295",
+                  "object/nmah/nmah_669220",
+                  "object/nmah/nmah_803245",
+                  "object/nmah/nmah_515155",
+                  "object/nmah/nmah_656206",
+                  "object/nmah/nmah_362939",
+                  "object/nmah/nmah_2039712",
+                  "object/nmah/nmah_796000",
+                  "object/nmah/nmah_513954",
+                  "object/nmah/nmah_2029476",
+                  "object/nmah/nmah_669780",
+                  "object/nmah/nmah_956405",
+                  "object/nmah/nmah_1249883",
+                  "object/nmah/nmah_1282295",
+                  "object/nmah/nmah_1319421",
+                  "object/nmah/nmah_1324507",
+                  "object/nmah/nmah_1335631",
+                  "object/nmah/nmah_1339445",
+                  "object/nmah/nmah_1411722",
+                  "object/nmah/nmah_1018556",
+                  "object/nmah/nmah_601287",
+                  "object/nmah/nmah_1203939",
+                  "object/nmah/nmah_1250235",
+                  "object/nmah/nmah_1271135",
+                  "object/nmah/nmah_1289596",
+                  "object/nmah/nmah_1274123",
+                  "object/nmah/nmah_404005",
+                  "object/nmah/nmah_313093",
+                  "object/nmah/nmah_1233346",
+                  "object/nmah/nmah_1271797",
+                  "object/nmah/nmah_529952",
+                  "object/nmah/nmah_1402802",
+                  "object/nmah/nmah_1320676",
+                  "object/nmah/nmah_375503",
+                  "object/nmah/nmah_984635",
+                  "object/nmah/nmah_882674",
+                  "object/nmah/nmah_1223218",
+                  "object/nmah/nmah_1408510",
+                  "object/nmah/nmah_1140122",
+                  "object/nmah/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.42,
+                "stages": {
+                  "prepare": 0.0783,
+                  "nift_build": 0.2629,
+                  "search_update": 0.0678
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.5,
+                  "nift_build": 19.5,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/edit-100.json"
+                    ],
+                    "seconds": 0.0783,
+                    "max_rss_mib": 19.5,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712",
+                      "object/nmah/nmah_898840",
+                      "object/nmah/nmah_993213",
+                      "object/nmah/nmah_670614",
+                      "object/nmah/nmah_1290470",
+                      "object/nmah/nmah_1290739",
+                      "object/nmah/nmah_1319229",
+                      "object/nmah/nmah_1318979",
+                      "object/nmah/nmah_1377381",
+                      "object/nmah/nmah_1424426",
+                      "object/nmah/nmah_1182168",
+                      "object/nmah/nmah_1017856",
+                      "object/nmah/nmah_1016684",
+                      "object/nmah/nmah_601125",
+                      "object/nmah/nmah_604044",
+                      "object/nmah/nmah_685594",
+                      "object/nmah/nmah_1992317",
+                      "object/nmah/nmah_1211782",
+                      "object/nmah/nmah_1255694",
+                      "object/nmah/nmah_1165026",
+                      "object/nmah/nmah_1015214",
+                      "object/nmah/nmah_301442",
+                      "object/nmah/nmah_1975436",
+                      "object/nmah/nmah_798654",
+                      "object/nmah/nmah_800223",
+                      "object/nmah/nmah_672830",
+                      "object/nmah/nmah_749349",
+                      "object/nmah/nmah_665284",
+                      "object/nmah/nmah_544702",
+                      "object/nmah/nmah_678369",
+                      "object/nmah/nmah_1296933",
+                      "object/nmah/nmah_1328043",
+                      "object/nmah/nmah_1331487",
+                      "object/nmah/nmah_1014639",
+                      "object/nmah/nmah_1014334",
+                      "object/nmah/nmah_1019365",
+                      "object/nmah/nmah_1012552",
+                      "object/nmah/nmah_1017732",
+                      "object/nmah/nmah_602578",
+                      "object/nmah/nmah_211006",
+                      "object/nmah/nmah_995284",
+                      "object/nmah/nmah_1024212",
+                      "object/nmah/nmah_1024654",
+                      "object/nmah/nmah_1026439",
+                      "object/nmah/nmah_1249613",
+                      "object/nmah/nmah_1329356",
+                      "object/nmah/nmah_1306046",
+                      "object/nmah/nmah_1276791",
+                      "object/nmah/nmah_655100",
+                      "object/nmah/nmah_2031435",
+                      "object/nmah/nmah_308708",
+                      "object/nmah/nmah_670295",
+                      "object/nmah/nmah_669220",
+                      "object/nmah/nmah_803245",
+                      "object/nmah/nmah_515155",
+                      "object/nmah/nmah_656206",
+                      "object/nmah/nmah_362939",
+                      "object/nmah/nmah_2039712",
+                      "object/nmah/nmah_796000",
+                      "object/nmah/nmah_513954",
+                      "object/nmah/nmah_2029476",
+                      "object/nmah/nmah_669780",
+                      "object/nmah/nmah_956405",
+                      "object/nmah/nmah_1249883",
+                      "object/nmah/nmah_1282295",
+                      "object/nmah/nmah_1319421",
+                      "object/nmah/nmah_1324507",
+                      "object/nmah/nmah_1335631",
+                      "object/nmah/nmah_1339445",
+                      "object/nmah/nmah_1411722",
+                      "object/nmah/nmah_1018556",
+                      "object/nmah/nmah_601287",
+                      "object/nmah/nmah_1203939",
+                      "object/nmah/nmah_1250235",
+                      "object/nmah/nmah_1271135",
+                      "object/nmah/nmah_1289596",
+                      "object/nmah/nmah_1274123",
+                      "object/nmah/nmah_404005",
+                      "object/nmah/nmah_313093",
+                      "object/nmah/nmah_1233346",
+                      "object/nmah/nmah_1271797",
+                      "object/nmah/nmah_529952",
+                      "object/nmah/nmah_1402802",
+                      "object/nmah/nmah_1320676",
+                      "object/nmah/nmah_375503",
+                      "object/nmah/nmah_984635",
+                      "object/nmah/nmah_882674",
+                      "object/nmah/nmah_1223218",
+                      "object/nmah/nmah_1408510",
+                      "object/nmah/nmah_1140122",
+                      "object/nmah/nmah_1236548"
+                    ],
+                    "seconds": 0.2629,
+                    "max_rss_mib": 19.5,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.25813 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0678,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.505,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.42,\n  \"stages\": {\n    \"prepare\": 0.0783,\n    \"nift_build\": 0.2629,\n    \"search_update\": 0.0678\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.5,\n    \"nift_build\": 19.5,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "revert": {
+                "mode": "faithful",
+                "events": 100,
+                "ops": [
+                  "update"
+                ],
+                "strategy_requested": "auto",
+                "decision": "targeted",
+                "fallback_reasons": [],
+                "changed_shared": [],
+                "affected_names": [
+                  "object/nmah/nmah_1166717",
+                  "object/nmah/nmah_1168743",
+                  "object/nmah/nmah_525019",
+                  "object/nmah/nmah_545256",
+                  "object/nmah/nmah_653573",
+                  "object/nmah/nmah_517520",
+                  "object/nmah/nmah_454409",
+                  "object/nmah/nmah_497533",
+                  "object/nmah/nmah_673948",
+                  "object/nmah/nmah_898712",
+                  "object/nmah/nmah_898840",
+                  "object/nmah/nmah_993213",
+                  "object/nmah/nmah_670614",
+                  "object/nmah/nmah_1290470",
+                  "object/nmah/nmah_1290739",
+                  "object/nmah/nmah_1319229",
+                  "object/nmah/nmah_1318979",
+                  "object/nmah/nmah_1377381",
+                  "object/nmah/nmah_1424426",
+                  "object/nmah/nmah_1182168",
+                  "object/nmah/nmah_1017856",
+                  "object/nmah/nmah_1016684",
+                  "object/nmah/nmah_601125",
+                  "object/nmah/nmah_604044",
+                  "object/nmah/nmah_685594",
+                  "object/nmah/nmah_1992317",
+                  "object/nmah/nmah_1211782",
+                  "object/nmah/nmah_1255694",
+                  "object/nmah/nmah_1165026",
+                  "object/nmah/nmah_1015214",
+                  "object/nmah/nmah_301442",
+                  "object/nmah/nmah_1975436",
+                  "object/nmah/nmah_798654",
+                  "object/nmah/nmah_800223",
+                  "object/nmah/nmah_672830",
+                  "object/nmah/nmah_749349",
+                  "object/nmah/nmah_665284",
+                  "object/nmah/nmah_544702",
+                  "object/nmah/nmah_678369",
+                  "object/nmah/nmah_1296933",
+                  "object/nmah/nmah_1328043",
+                  "object/nmah/nmah_1331487",
+                  "object/nmah/nmah_1014639",
+                  "object/nmah/nmah_1014334",
+                  "object/nmah/nmah_1019365",
+                  "object/nmah/nmah_1012552",
+                  "object/nmah/nmah_1017732",
+                  "object/nmah/nmah_602578",
+                  "object/nmah/nmah_211006",
+                  "object/nmah/nmah_995284",
+                  "object/nmah/nmah_1024212",
+                  "object/nmah/nmah_1024654",
+                  "object/nmah/nmah_1026439",
+                  "object/nmah/nmah_1249613",
+                  "object/nmah/nmah_1329356",
+                  "object/nmah/nmah_1306046",
+                  "object/nmah/nmah_1276791",
+                  "object/nmah/nmah_655100",
+                  "object/nmah/nmah_2031435",
+                  "object/nmah/nmah_308708",
+                  "object/nmah/nmah_670295",
+                  "object/nmah/nmah_669220",
+                  "object/nmah/nmah_803245",
+                  "object/nmah/nmah_515155",
+                  "object/nmah/nmah_656206",
+                  "object/nmah/nmah_362939",
+                  "object/nmah/nmah_2039712",
+                  "object/nmah/nmah_796000",
+                  "object/nmah/nmah_513954",
+                  "object/nmah/nmah_2029476",
+                  "object/nmah/nmah_669780",
+                  "object/nmah/nmah_956405",
+                  "object/nmah/nmah_1249883",
+                  "object/nmah/nmah_1282295",
+                  "object/nmah/nmah_1319421",
+                  "object/nmah/nmah_1324507",
+                  "object/nmah/nmah_1335631",
+                  "object/nmah/nmah_1339445",
+                  "object/nmah/nmah_1411722",
+                  "object/nmah/nmah_1018556",
+                  "object/nmah/nmah_601287",
+                  "object/nmah/nmah_1203939",
+                  "object/nmah/nmah_1250235",
+                  "object/nmah/nmah_1271135",
+                  "object/nmah/nmah_1289596",
+                  "object/nmah/nmah_1274123",
+                  "object/nmah/nmah_404005",
+                  "object/nmah/nmah_313093",
+                  "object/nmah/nmah_1233346",
+                  "object/nmah/nmah_1271797",
+                  "object/nmah/nmah_529952",
+                  "object/nmah/nmah_1402802",
+                  "object/nmah/nmah_1320676",
+                  "object/nmah/nmah_375503",
+                  "object/nmah/nmah_984635",
+                  "object/nmah/nmah_882674",
+                  "object/nmah/nmah_1223218",
+                  "object/nmah/nmah_1408510",
+                  "object/nmah/nmah_1140122",
+                  "object/nmah/nmah_1236548"
+                ],
+                "deleted_names": [],
+                "targets": 100,
+                "seconds": 0.423,
+                "stages": {
+                  "prepare": 0.0681,
+                  "nift_build": 0.2453,
+                  "search_update": 0.0982
+                },
+                "stage_rss_mib": {
+                  "prepare": 19.242,
+                  "nift_build": 19.242,
+                  "search_update": null
+                },
+                "detail": {
+                  "prepare": {
+                    "command": [
+                      "/data/projects/faithful100-legacy/.build/prepare-go",
+                      "--root",
+                      "/data/projects/faithful100-legacy",
+                      "--mode",
+                      "faithful",
+                      "--changed",
+                      "/data/projects/faithful100-legacy/generated/bench-events/revert-100.json"
+                    ],
+                    "seconds": 0.0681,
+                    "max_rss_mib": 19.242,
+                    "stdout_tail": "",
+                    "stderr_tail": ""
+                  },
+                  "nift_build": {
+                    "command": [
+                      "/root/bin/nift-v4.23.0",
+                      "build",
+                      "object/nmah/nmah_1166717",
+                      "object/nmah/nmah_1168743",
+                      "object/nmah/nmah_525019",
+                      "object/nmah/nmah_545256",
+                      "object/nmah/nmah_653573",
+                      "object/nmah/nmah_517520",
+                      "object/nmah/nmah_454409",
+                      "object/nmah/nmah_497533",
+                      "object/nmah/nmah_673948",
+                      "object/nmah/nmah_898712",
+                      "object/nmah/nmah_898840",
+                      "object/nmah/nmah_993213",
+                      "object/nmah/nmah_670614",
+                      "object/nmah/nmah_1290470",
+                      "object/nmah/nmah_1290739",
+                      "object/nmah/nmah_1319229",
+                      "object/nmah/nmah_1318979",
+                      "object/nmah/nmah_1377381",
+                      "object/nmah/nmah_1424426",
+                      "object/nmah/nmah_1182168",
+                      "object/nmah/nmah_1017856",
+                      "object/nmah/nmah_1016684",
+                      "object/nmah/nmah_601125",
+                      "object/nmah/nmah_604044",
+                      "object/nmah/nmah_685594",
+                      "object/nmah/nmah_1992317",
+                      "object/nmah/nmah_1211782",
+                      "object/nmah/nmah_1255694",
+                      "object/nmah/nmah_1165026",
+                      "object/nmah/nmah_1015214",
+                      "object/nmah/nmah_301442",
+                      "object/nmah/nmah_1975436",
+                      "object/nmah/nmah_798654",
+                      "object/nmah/nmah_800223",
+                      "object/nmah/nmah_672830",
+                      "object/nmah/nmah_749349",
+                      "object/nmah/nmah_665284",
+                      "object/nmah/nmah_544702",
+                      "object/nmah/nmah_678369",
+                      "object/nmah/nmah_1296933",
+                      "object/nmah/nmah_1328043",
+                      "object/nmah/nmah_1331487",
+                      "object/nmah/nmah_1014639",
+                      "object/nmah/nmah_1014334",
+                      "object/nmah/nmah_1019365",
+                      "object/nmah/nmah_1012552",
+                      "object/nmah/nmah_1017732",
+                      "object/nmah/nmah_602578",
+                      "object/nmah/nmah_211006",
+                      "object/nmah/nmah_995284",
+                      "object/nmah/nmah_1024212",
+                      "object/nmah/nmah_1024654",
+                      "object/nmah/nmah_1026439",
+                      "object/nmah/nmah_1249613",
+                      "object/nmah/nmah_1329356",
+                      "object/nmah/nmah_1306046",
+                      "object/nmah/nmah_1276791",
+                      "object/nmah/nmah_655100",
+                      "object/nmah/nmah_2031435",
+                      "object/nmah/nmah_308708",
+                      "object/nmah/nmah_670295",
+                      "object/nmah/nmah_669220",
+                      "object/nmah/nmah_803245",
+                      "object/nmah/nmah_515155",
+                      "object/nmah/nmah_656206",
+                      "object/nmah/nmah_362939",
+                      "object/nmah/nmah_2039712",
+                      "object/nmah/nmah_796000",
+                      "object/nmah/nmah_513954",
+                      "object/nmah/nmah_2029476",
+                      "object/nmah/nmah_669780",
+                      "object/nmah/nmah_956405",
+                      "object/nmah/nmah_1249883",
+                      "object/nmah/nmah_1282295",
+                      "object/nmah/nmah_1319421",
+                      "object/nmah/nmah_1324507",
+                      "object/nmah/nmah_1335631",
+                      "object/nmah/nmah_1339445",
+                      "object/nmah/nmah_1411722",
+                      "object/nmah/nmah_1018556",
+                      "object/nmah/nmah_601287",
+                      "object/nmah/nmah_1203939",
+                      "object/nmah/nmah_1250235",
+                      "object/nmah/nmah_1271135",
+                      "object/nmah/nmah_1289596",
+                      "object/nmah/nmah_1274123",
+                      "object/nmah/nmah_404005",
+                      "object/nmah/nmah_313093",
+                      "object/nmah/nmah_1233346",
+                      "object/nmah/nmah_1271797",
+                      "object/nmah/nmah_529952",
+                      "object/nmah/nmah_1402802",
+                      "object/nmah/nmah_1320676",
+                      "object/nmah/nmah_375503",
+                      "object/nmah/nmah_984635",
+                      "object/nmah/nmah_882674",
+                      "object/nmah/nmah_1223218",
+                      "object/nmah/nmah_1408510",
+                      "object/nmah/nmah_1140122",
+                      "object/nmah/nmah_1236548"
+                    ],
+                    "seconds": 0.2453,
+                    "max_rss_mib": 19.242,
+                    "stdout_tail": "\ud83d\udce6 all 100 specified files built successfully\ntime taken: 0.240272 seconds\n",
+                    "stderr_tail": "",
+                    "mode": "targeted",
+                    "targets": 100
+                  },
+                  "search_update": {
+                    "command": [
+                      "in-process",
+                      "update_search.apply"
+                    ],
+                    "seconds": 0.0982,
+                    "changes": {
+                      "update": 100
+                    }
+                  }
+                },
+                "pipeline_wall_s": 0.506,
+                "stdout_tail": "{\n  \"events\": 100,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 100,\n  \"seconds\": 0.423,\n  \"stages\": {\n    \"prepare\": 0.0681,\n    \"nift_build\": 0.2453,\n    \"search_update\": 0.0982\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 19.242,\n    \"nift_build\": 19.242,\n    \"search_update\": null\n  }\n}\n"
+              },
+              "markers_found": 100,
+              "restored_hashes": 100,
+              "marker_absent_after_revert": 100
+            }
+          }
+        }
+      }
+    }
+  }
+}

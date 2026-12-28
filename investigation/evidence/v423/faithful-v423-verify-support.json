@@ -1,0 +1,86 @@
+{
+  "mode": "faithful",
+  "checks": {
+    "search": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "architecture": "sharded",
+        "database": "/data/projects/faithful/generated/search-shards",
+        "exists": true,
+        "shards": 52,
+        "shard_records_max": 4587689,
+        "database_bytes": 18698067968,
+        "records": 17356747,
+        "fts_count": 17356747,
+        "duplicate_ids": 0,
+        "expected_records": 17356747,
+        "facet_sums": {
+          "coll": 35109356,
+          "ot": 15133018,
+          "place": 48874970,
+          "topic": 22379083,
+          "type": 17356747,
+          "unit": 17356747
+        },
+        "shard_facet_sums": {
+          "coll": 35109356,
+          "ot": 15133018,
+          "place": 48874970,
+          "topic": 22379083,
+          "type": 17356747,
+          "unit": 17356747
+        },
+        "sample_fts_queries": 20,
+        "sample_fts_hits": 20,
+        "columns": [
+          "rid",
+          "id",
+          "url",
+          "unit",
+          "type",
+          "title",
+          "ds",
+          "ot",
+          "sets",
+          "places",
+          "dates",
+          "names",
+          "sci",
+          "topics"
+        ]
+      },
+      "seconds": 357.402
+    },
+    "sitemaps": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "base": "https://smithsonian.lab.nift.dev",
+        "sitemap_files": 385,
+        "urls": 17497981,
+        "unique_urls": 17497981,
+        "duplicate_urls": 0,
+        "route_urls": 17497981,
+        "route_records": 17356747,
+        "route_pages": 141234,
+        "route_duplicate_urls": 0,
+        "bad_xml": 0,
+        "missing_urls": 0,
+        "extra_urls": 0,
+        "sample_url_file_checks": 40,
+        "sample_url_missing_files": 0
+      },
+      "seconds": 185.309
+    },
+    "a11y": {
+      "ok": true,
+      "problems": [],
+      "info": {
+        "pages_checked": 66
+      },
+      "seconds": 0.145
+    }
+  },
+  "ok": true
+}

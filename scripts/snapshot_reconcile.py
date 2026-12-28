@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Build raw-snapshot indexes and reconcile adds/updates/deletes into incremental events."""
 from __future__ import annotations
-import argparse, hashlib, json, os, sqlite3, time
+import argparse, hashlib, json, os, re, sqlite3, time
+from collections import deque
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+
+RID_PAT = re.compile(rb'"record_ID"\s*:\s*"([^"\\]*)"|"record_id"\s*:\s*"([^"\\]*)"')
 
 
 def rid_of(r: dict) -> str:
@@ -26,11 +29,24 @@ def rec_hash(r: dict) -> str:
     return hashlib.blake2b(b, digest_size=16).hexdigest()
 
 
+def line_rid(line: bytes) -> str:
+    m = RID_PAT.search(line)
+    if m:
+        val = m.group(1) if m.group(1) is not None else m.group(2)
+        return val.decode("utf-8", "replace")
+    try:
+        r = json.loads(line.decode("utf-8"))
+    except Exception:
+        return ""
+    return rid_of(r)
+
+
 def index_file(args):
     path_s, rel = args
     path = Path(path_s)
     rows = []
     skipped = 0
+    unit = rel.split("/", 1)[0].upper() if "/" in rel else ""
     with path.open("rb") as f:
         while True:
             off = f.tell()
@@ -40,17 +56,14 @@ def index_file(args):
             line = line.strip()
             if not line:
                 continue
-            try:
-                r = json.loads(line.decode("utf-8"))
-            except Exception:
-                skipped += 1
-                continue
-            rid = rid_of(r)
+            rid = line_rid(line)
             if not rid:
                 skipped += 1
                 continue
-            unit = rel.split("/", 1)[0].upper() if "/" in rel else ""
-            rows.append((rid, unit, rec_hash(r), rel, off))
+            # Conservative raw-line hash: unchanged bytes hash identically;
+            # reformatted but equivalent records are reported as updates.
+            h = hashlib.blake2b(line, digest_size=16).hexdigest()
+            rows.append((rid, unit, h, rel, off))
     return rows, skipped
 
 
@@ -75,16 +88,29 @@ def build_index(raw_root: Path, out: Path, workers: int = 6) -> dict:
     CREATE TABLE records(rid TEXT PRIMARY KEY, unit TEXT NOT NULL, hash TEXT NOT NULL, file TEXT NOT NULL, offset INTEGER NOT NULL);
     """)
     skipped = 0
+    batch = []
     with ProcessPoolExecutor(max_workers=max(1, workers)) as ex:
-        futs = [ex.submit(index_file, x) for x in files]
-        batch = []
-        for fut in futs:
+        it = iter(files)
+        pending = deque()
+        def submit_next():
+            try:
+                x = next(it)
+            except StopIteration:
+                return False
+            pending.append(ex.submit(index_file, x))
+            return True
+        for _ in range(max(1, workers * 3)):
+            if not submit_next():
+                break
+        while pending:
+            fut = pending.popleft()
             rows, sk = fut.result()
             skipped += sk
             batch.extend(rows)
             if len(batch) >= 20000:
                 conn.executemany("INSERT INTO records(rid,unit,hash,file,offset) VALUES (?,?,?,?,?) ON CONFLICT(rid) DO NOTHING", batch)
                 batch.clear()
+            submit_next()
         if batch:
             conn.executemany("INSERT INTO records(rid,unit,hash,file,offset) VALUES (?,?,?,?,?) ON CONFLICT(rid) DO NOTHING", batch)
     conn.commit()
@@ -105,42 +131,107 @@ def load_event_record(raw_root: Path, rel: str, offset: int) -> dict:
 def diff_index(old_db: Path, new_db: Path, new_raw: Path, events_out: Path) -> dict:
     t0 = time.perf_counter()
     oc = sqlite3.connect(f"file:{old_db}?mode=ro", uri=True)
-    old_count = oc.execute("SELECT count(*) FROM records").fetchone()[0]
-    oc.execute("ATTACH DATABASE ? AS newdb", (str(new_db),))
-    new_count = oc.execute("SELECT count(*) FROM newdb.records").fetchone()[0]
+    nc = sqlite3.connect(f"file:{new_db}?mode=ro", uri=True)
+    oq = oc.execute("SELECT rid,unit,hash,file,offset FROM records ORDER BY rid")
+    nq = nc.execute("SELECT rid,unit,hash,file,offset FROM records ORDER BY rid")
     events_out.parent.mkdir(parents=True, exist_ok=True)
     tmp = events_out.with_suffix(events_out.suffix + ".tmp")
     counts = {"add": 0, "update": 0, "delete": 0}
     total = 0
+    old_count = 0
+    new_count = 0
+    def nxt(q):
+        r = q.fetchone()
+        return r
+    def batches(q):
+        while True:
+            rows = q.fetchmany(20000)
+            if not rows:
+                return
+            for r in rows:
+                yield r
+    oi = batches(oq)
+    ni = batches(nq)
+    try:
+        o = next(oi)
+    except StopIteration:
+        o = None
+    try:
+        nb = next(ni)
+    except StopIteration:
+        nb = None
     with tmp.open("w", encoding="utf-8") as f:
         f.write("[")
         first = True
-        cur = oc.execute("SELECT n.rid, n.unit, n.hash, n.file, n.offset, CASE WHEN o.rid IS NULL THEN 1 ELSE 0 END FROM newdb.records n LEFT JOIN main.records o ON o.rid = n.rid WHERE o.rid IS NULL OR o.hash != n.hash ORDER BY n.rid")
-        for rid, unit, h, rel, off, is_add in cur:
-            rec = load_event_record(new_raw, rel, off)
-            op = "add" if is_add else "update"
-            ev = {"op": op, "id": rid, "unit": unit, "record": rec}
+        def emit(ev):
+            nonlocal first, total
             if not first:
                 f.write(",")
             first = False
             f.write(json.dumps(ev, separators=(",", ":"), ensure_ascii=False))
-            counts[op] += 1
             total += 1
-        cur = oc.execute("SELECT o.rid, o.unit FROM main.records o LEFT JOIN newdb.records n ON n.rid = o.rid WHERE n.rid IS NULL ORDER BY o.rid")
-        for rid, unit in cur:
-            ev = {"op": "delete", "id": rid, "unit": unit}
-            if not first:
-                f.write(",")
-            first = False
-            f.write(json.dumps(ev, separators=(",", ":"), ensure_ascii=False))
-            counts["delete"] += 1
-            total += 1
+        while o is not None or nb is not None:
+            if o is None:
+                rid, unit, h, rel, off = nb
+                rec = load_event_record(new_raw, rel, off)
+                emit({"op": "add", "id": rid, "unit": unit, "record": rec})
+                counts["add"] += 1
+                new_count += 1
+                try:
+                    nb = next(ni)
+                except StopIteration:
+                    nb = None
+            elif nb is None:
+                rid, unit, h, rel, off = o
+                emit({"op": "delete", "id": rid, "unit": unit})
+                counts["delete"] += 1
+                old_count += 1
+                try:
+                    o = next(oi)
+                except StopIteration:
+                    o = None
+            else:
+                orid, ounit, oh, orel, ooff = o
+                nrid, nunit, nh, nrel, noff = nb
+                if orid < nrid:
+                    emit({"op": "delete", "id": orid, "unit": ounit})
+                    counts["delete"] += 1
+                    old_count += 1
+                    try:
+                        o = next(oi)
+                    except StopIteration:
+                        o = None
+                elif orid > nrid:
+                    rec = load_event_record(new_raw, nrel, noff)
+                    emit({"op": "add", "id": nrid, "unit": nunit, "record": rec})
+                    counts["add"] += 1
+                    new_count += 1
+                    try:
+                        nb = next(ni)
+                    except StopIteration:
+                        nb = None
+                else:
+                    old_count += 1
+                    new_count += 1
+                    if oh != nh:
+                        rec = load_event_record(new_raw, nrel, noff)
+                        emit({"op": "update", "id": nrid, "unit": nunit, "record": rec})
+                        counts["update"] += 1
+                    try:
+                        o = next(oi)
+                    except StopIteration:
+                        o = None
+                    try:
+                        nb = next(ni)
+                    except StopIteration:
+                        nb = None
         f.write("]\n")
     os.replace(tmp, events_out)
-    oc.close()
+    oc.close(); nc.close()
     return {"old_index": str(old_db), "new_index": str(new_db), "old_records": old_count, "new_records": new_count,
             "events": total, "counts": counts, "event_file": str(events_out),
             "event_bytes": events_out.stat().st_size, "seconds": round(time.perf_counter() - t0, 3)}
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)

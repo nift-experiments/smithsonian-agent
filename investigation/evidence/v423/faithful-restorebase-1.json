@@ -1,0 +1,168 @@
+{
+  "project": "/data/projects/faithful",
+  "mode": "faithful",
+  "op": "restore-base",
+  "count": 1,
+  "generated": "2026-12-28T03:07:28Z",
+  "overlay_before": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1805716562,
+    "overlay_bytes": 205,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17497981,
+    "final_count": 17497980,
+    "op_count": 1,
+    "payload_size": 61
+  },
+  "incremental": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/faithful/scripts/incremental.py",
+      "--event",
+      "/data/projects/faithful/generated/bench-events/restorebase-1.json",
+      "--report-out",
+      "/data/projects/faithful/generated/bench-inc-restorebase-1.json"
+    ],
+    "rc": 0,
+    "wall_s": 13.612,
+    "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 11,\n  \"seconds\": 13.552,\n  \"stages\": {\n    \"prepare\": 4.8063,\n    \"tracking_registry\": 0.0341,\n    \"nift_build\": 4.9784,\n    \"search_update\": 0.0446,\n    \"sitemaps\": 3.6836\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 809.25,\n    \"tracking_registry\": 18.125,\n    \"nift_build\": 3139.887,\n    \"search_update\": null,\n    \"sitemaps\": 73.582\n  }\n}\n",
+    "stderr_tail": "",
+    "event_file_bytes": 3749,
+    "report": {
+      "mode": "faithful",
+      "events": 1,
+      "ops": [
+        "add"
+      ],
+      "strategy_requested": "auto",
+      "decision": "targeted",
+      "fallback_reasons": [],
+      "changed_shared": [],
+      "affected_names": [
+        "object/aaa/AAA.dickelea_ref65",
+        "about",
+        "developers",
+        "/",
+        "institutions",
+        "institutions/aaa",
+        "licences",
+        "rights",
+        "search",
+        "collections/aaa/see-more-items-in-eleanor-dickinson-papers-8fa4e19ad3",
+        "collections/aaa/see-more-items-in-eleanor-dickinson-papers-series-1-biographical-mater-212bcb0d8d"
+      ],
+      "deleted_names": [],
+      "targets": 11,
+      "seconds": 13.552,
+      "stages": {
+        "prepare": 4.8063,
+        "tracking_registry": 0.0341,
+        "nift_build": 4.9784,
+        "search_update": 0.0446,
+        "sitemaps": 3.6836
+      },
+      "stage_rss_mib": {
+        "prepare": 809.25,
+        "tracking_registry": 18.125,
+        "nift_build": 3139.887,
+        "search_update": null,
+        "sitemaps": 73.582
+      },
+      "detail": {
+        "prepare": {
+          "command": [
+            "/data/projects/faithful/.build/prepare-go",
+            "--root",
+            "/data/projects/faithful",
+            "--mode",
+            "faithful",
+            "--changed",
+            "/data/projects/faithful/generated/bench-events/restorebase-1.json"
+          ],
+          "seconds": 4.8063,
+          "max_rss_mib": 809.25,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "command": [
+            "/root/bin/nift-v4.23.0",
+            "track",
+            "--batch",
+            "/data/projects/faithful/generated/tracked-batch.jsonl"
+          ],
+          "seconds": 0.0341,
+          "max_rss_mib": 18.125,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "nift_build": {
+          "command": [
+            "/root/bin/nift-v4.23.0",
+            "build",
+            "object/aaa/AAA.dickelea_ref65",
+            "about",
+            "developers",
+            "/",
+            "institutions",
+            "institutions/aaa",
+            "licences",
+            "rights",
+            "search",
+            "collections/aaa/see-more-items-in-eleanor-dickinson-papers-8fa4e19ad3",
+            "collections/aaa/see-more-items-in-eleanor-dickinson-papers-series-1-biographical-mater-212bcb0d8d"
+          ],
+          "seconds": 4.9784,
+          "max_rss_mib": 3139.887,
+          "stdout_tail": "\ud83d\udce6 all 11 specified files built successfully\ntime taken: 4.971516 seconds\n",
+          "stderr_tail": "",
+          "mode": "targeted",
+          "targets": 11
+        },
+        "search_update": {
+          "command": [
+            "in-process",
+            "update_search.apply"
+          ],
+          "seconds": 0.0446,
+          "changes": {
+            "add": 1
+          }
+        },
+        "sitemaps": {
+          "command": [
+            "/usr/bin/python3",
+            "/data/projects/faithful/scripts/build_sitemaps.py",
+            "--units",
+            "aaa",
+            "--pages"
+          ],
+          "seconds": 3.6836,
+          "max_rss_mib": 73.582,
+          "stdout_tail": "{\n  \"base\": \"https://smithsonian.lab.nift.dev\",\n  \"mode\": \"incremental\",\n  \"units\": [\n    \"aaa\"\n  ],\n  \"pages\": true,\n  \"urls_written\": 643750,\n  \"total_urls\": null,\n  \"sitemap_files\": 385,\n  \"index_bytes\": 35627,\n  \"total_bytes\": 86637825,\n  \"seconds\": 3.63\n}\n",
+          "stderr_tail": ""
+        }
+      }
+    }
+  },
+  "verify": {
+    "checked": 1,
+    "bad": [],
+    "bad_count": 0,
+    "marker_found": 0
+  },
+  "hashes_restored": 1,
+  "hash_total": 1,
+  "overlay_after": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1805716658,
+    "overlay_bytes": 296,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17497981,
+    "final_count": 17497981,
+    "op_count": 2,
+    "payload_size": 152
+  }
+}

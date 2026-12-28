@@ -1,0 +1,44 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/build_sitemaps.py"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {},
+  "rc": 0,
+  "wall_s": 155.493,
+  "user_s": 143.04,
+  "sys_s": 10.83,
+  "max_rss_kib": 577068,
+  "major_faults": 0,
+  "minor_faults": 463708,
+  "fs_inputs": 4996128,
+  "fs_outputs": 246256,
+  "voluntary_ctx": 767,
+  "involuntary_ctx": 518,
+  "sampled_peak_rss_kib": 1556,
+  "samples": 3053,
+  "stdout_tail": "{\n  \"base\": \"https://smithsonian-agent.lab.nift.dev\",\n  \"mode\": \"full\",\n  \"units\": [],\n  \"pages\": false,\n  \"urls_written\": 17356806,\n  \"total_urls\": 17356806,\n  \"sitemap_files\": 383,\n  \"index_bytes\": 37749,\n  \"total_bytes\": 125103282,\n  \"seconds\": 155.306\n}\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 487157,
+    "pgsteal_kswapd": 563146,
+    "pgsteal_direct": 192,
+    "pgscan_kswapd": 563147,
+    "pgscan_direct": 192,
+    "workingset_refault_file": 26,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 24,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15433940,
+    "Cached": 12331872,
+    "SwapCached": 920,
+    "Dirty": 16,
+    "Writeback": 52
+  }
+}

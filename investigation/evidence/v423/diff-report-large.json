@@ -1,0 +1,15 @@
+{
+  "old_index": "/data/snapshot/base-opt.sqlite",
+  "new_index": "/data/snapshot/index-large.sqlite",
+  "old_records": 17356747,
+  "new_records": 17356747,
+  "events": 1100,
+  "counts": {
+    "add": 50,
+    "update": 1000,
+    "delete": 50
+  },
+  "event_file": "/data/snapshot/events-large.json",
+  "event_bytes": 2167982,
+  "seconds": 400.944
+}

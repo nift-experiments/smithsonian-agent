@@ -1,6 +1,6 @@
 # Smithsonian Open Access — agent-optimised migration experiment
 
-Unofficial Nift Labs migration of public Smithsonian Open Access collection metadata into a static catalogue built with **Nift v4.21.0**. Not affiliated with or endorsed by the Smithsonian Institution.
+Unofficial Nift Labs migration of public Smithsonian Open Access collection metadata into a static catalogue evaluated with **official Nift v4.23.0**. Not affiliated with or endorsed by the Smithsonian Institution.
 
 ## Scope
 
@@ -122,3 +122,14 @@ The second campaign re-ran the pipeline on the official released v4.21.0 binary 
 ## v4.22 optimisation round
 
 Official v4.22.0 full rebuild completed for both migrations (VM fallback): agent 97 min build / 142 min complete pipeline; faithful 91 min build / 127 min complete pipeline; genuine full settled no-ops verified 0 rebuilt (median 149 s agent / 227 s faithful). All 50k renderer/mode matrix outputs matched; 100k edits/add/delete clean. See `docs/V422-ROUND.md`, `investigation/evidence/v422/` and the updated report. Full-corpus add/delete remains uncertified after a >10 min targeted post-mutation build; do not initiate full builds casually.
+
+## v4.23 engineering round
+
+Official Nift v4.23.0 binary (SHA-256 `0cc22a835dc22474f8b38bbfccf24e72a770856741715495fc9756d45088d2a9`) evaluated on the unchanged pinned 17,356,747-record Smithsonian snapshot on Sydney `g6-standard-6` (6 shared vCPU, 16 GiB RAM, 1 TiB ext4, 134M inodes). See `docs/V423-ROUND.md`, `investigation/evidence/v423/` and the updated lab report.
+
+- Faithful full build (VM fallback): 4,743.4 s (79.1 min), 13,294 MiB peak RSS; search 662.4 s; sitemaps 101.9 s; full verification PASS (1,294.6 s). Agent full build: 8,180.5 s under shared-host contention, 12,355 MiB peak RSS; search 990.4 s; sitemaps 155.5 s; full verification PASS (1,790.7 s).
+- Global validation improved about 2× over v4.22 historical baselines: faithful settled warm no-op median 129.1 s (109.5–140.2 s, n=3), status median 114.1 s; agent no-op median 157.7 s, status median 159.5 s; resident memory ~1.4–1.8 GiB. Final completion status is ~6–9 µs per page at 17.36M, versus ~1–2 µs at 0.5–5M; the 10M subset jumps to ~7.7 µs/page on the same 16 GiB host, consistent with metadata working-set cache pressure. 32/64 GiB hosts and larger/dedicated/newer CPU plans were blocked by Linode account plan limits and remain untested.
+- Migration-side publication fixes: faithful now uses `nift track --batch` net-delta overlay and batched route rewrites; both migrations skip tracked-registry scans for base/collection routing, commit `optional-content: true` and preserve/create the content-root layout, and the snapshot index/diff tool is 2.6× faster / 50× lower RSS (394.9 s / 5.47 GiB -> 150.2 s / 109 MiB full index).
+- Full-corpus batch additions/deletions are now CERTIFIED for both migrations at 1/10/100/1,000/10,000 records with all stage timings, route/search/sitemap checks and restoration to 17,356,747 records. Overlay growth and explicit compaction (~50 s / ~7.1 GiB) were measured; compaction is scheduled maintenance rather than per-update.
+- Core regression recorded for follow-up: v4.23 targeted record builds on the full compact-cache project take ~5.1 s / 3.2 GiB versus v4.22 ~0.034 s / 10.8 MiB; 100k v4.22 vs v4.23 targeted edit 0.020 s vs 0.064 s. Nift core was not modified.
+- VM templating produced byte-identical inputs/outputs and was 1.7–2.0× faster than legacy on 100k subsets; `modified` remains the default incremental mode with `hybrid` recommended for portable/agent caches. Thread scaling on 6 vCPU saturated at ~6 threads.

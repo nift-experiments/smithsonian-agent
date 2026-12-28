@@ -2168,9 +2168,64 @@ func appendTrackedLine(path string, line []byte) error {
 	return err
 }
 
-func rewriteUnitRoutes(path, deleteID string) error {
+func routeLineID(line []byte) string {
+	i := bytes.Index(line, []byte("\"id\":"))
+	if i < 0 {
+		return ""
+	}
+	j := i + 5
+	for j < len(line) && (line[j] == ' ' || line[j] == '\t') {
+		j++
+	}
+	if j >= len(line) || line[j] != '"' {
+		return ""
+	}
+	start := j + 1
+	j++
+	for j < len(line) {
+		if line[j] == '\\' {
+			j += 2
+			continue
+		}
+		if line[j] == '"' {
+			if bytes.IndexByte(line[start:j], '\\') >= 0 {
+				if uq, err := strconv.Unquote(string(line[start-1 : j+1])); err == nil {
+					return uq
+				}
+			}
+			return string(line[start:j])
+		}
+		j++
+	}
+	return ""
+}
+
+func readRouteIDs(path string) map[string]bool {
+	out := map[string]bool{}
+	f, err := os.Open(path)
+	if err != nil {
+		return out
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 64*1024), 4*1024*1024)
+	for sc.Scan() {
+		if id := routeLineID(sc.Bytes()); id != "" {
+			out[id] = true
+		}
+	}
+	return out
+}
+
+func rewriteUnitRoutes(path string, deleteIDs map[string]bool) error {
+	if len(deleteIDs) == 0 {
+		return nil
+	}
 	in, err := os.Open(path)
 	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
 		return err
 	}
 	tmp := path + ".tmp"
@@ -2182,13 +2237,12 @@ func rewriteUnitRoutes(path, deleteID string) error {
 	w := bufio.NewWriterSize(out, 1<<20)
 	sc := bufio.NewScanner(in)
 	sc.Buffer(make([]byte, 64*1024), 4*1024*1024)
-	needle := []byte("\"id\":" + strconv.Quote(deleteID))
 	for sc.Scan() {
 		line := sc.Bytes()
 		if len(line) == 0 {
 			continue
 		}
-		if deleteID != "" && bytes.Contains(line, needle) {
+		if id := routeLineID(line); id != "" && deleteIDs[id] {
 			continue
 		}
 		w.Write(line)
@@ -2211,6 +2265,21 @@ func rewriteUnitRoutes(path, deleteID string) error {
 		return err
 	}
 	return os.Rename(tmp, path)
+}
+
+func appendRouteLines(path string, lines []byte) error {
+	if len(lines) == 0 {
+		return nil
+	}
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	if _, err := f.Write(lines); err != nil {
+		return err
+	}
+	return nil
 }
 
 func appendUnitRoute(root, unit string, line []byte) error {
@@ -2296,21 +2365,26 @@ func runIncremental(root, mode string, changed []string) error {
 	}
 	unitNames := unitNameMap(root)
 	batchPath := filepath.Join(root, "generated", "tracked-batch.jsonl")
-	batchLines := []string{}
+	type batchSpec struct{ op, name, title, tpl string }
+	batchOrder := []string{}
+	batchByName := map[string]batchSpec{}
 	batchAdded := map[string]bool{}
 	_ = os.Remove(batchPath)
 	appendBatch := func(op, name, title, tpl string) {
-		m := map[string]any{"op": op, "name": name}
-		if op != "remove" {
-			m["title"] = title
-			m["template"] = tpl
+		if _, ok := batchByName[name]; !ok {
+			batchOrder = append(batchOrder, name)
 		}
-		b, _ := json.Marshal(m)
-		batchLines = append(batchLines, string(b))
+		batchByName[name] = batchSpec{op: op, name: name, title: title, tpl: tpl}
 		if op != "remove" {
 			batchAdded[name] = true
+		} else {
+			delete(batchAdded, name)
 		}
 	}
+	deletedRouteIDs := map[string]map[string]bool{}
+	deletedPageRoutes := map[string]bool{}
+	addedRouteLines := map[string][]byte{}
+	addedPageLines := map[string][]byte{}
 	changesFile := filepath.Join(root, changesPath)
 	cf, err := os.Create(changesFile + ".tmp")
 	if err != nil {
@@ -2381,9 +2455,12 @@ func runIncremental(root, mode string, changed []string) error {
 			_ = os.Remove(cp)
 			_ = os.Remove(filepath.Join(root, "public", name+".html"))
 			appendBatch("remove", name, "", "")
-			delete(batchAdded, name)
 			if unit != "" {
-				_ = rewriteUnitRoutes(filepath.Join(root, routesDir, slugify(unit)+".jsonl"), name)
+				slug := slugify(unit)
+				if deletedRouteIDs[slug] == nil {
+					deletedRouteIDs[slug] = map[string]bool{}
+				}
+				deletedRouteIDs[slug][name] = true
 			}
 			line, _ := json.Marshal(changeLine{Op: "delete", ID: rid, Unit: unit, Old: oldSearch})
 			cw.Write(line)
@@ -2409,9 +2486,9 @@ func runIncremental(root, mode string, changed []string) error {
 			}
 			if op == "add" {
 				appendBatch("ensure", rec.Name, "", rec.Template)
-				rline, _ := json.Marshal(map[string]any{"id": rec.Name, "url": rec.URL, "unit": rec.Unit, "family": "record", "title": rec.Title})
-				if err := appendUnitRoute(root, rec.Unit, rline); err != nil {
-					return err
+				if !deletedRouteIDs[slugify(rec.Unit)][rec.Name] {
+					rline, _ := json.Marshal(map[string]any{"id": rec.Name, "url": rec.URL, "unit": rec.Unit, "family": "record", "title": rec.Title})
+					addedRouteLines[slugify(rec.Unit)] = append(addedRouteLines[slugify(rec.Unit)], append(rline, '\n')...)
 				}
 			}
 			affected = append(affected, rec.Name)
@@ -2463,11 +2540,32 @@ func runIncremental(root, mode string, changed []string) error {
 	if err := os.Rename(changesFile+".tmp", changesFile); err != nil {
 		return err
 	}
-	if len(batchLines) > 0 {
-		if err := os.WriteFile(batchPath+".tmp", []byte(strings.Join(batchLines, "\n")+"\n"), 0644); err != nil {
+	if len(batchOrder) > 0 {
+		lines := make([]string, 0, len(batchOrder))
+		for _, name := range batchOrder {
+			sp := batchByName[name]
+			m := map[string]any{"op": sp.op, "name": sp.name}
+			if sp.op != "remove" {
+				m["title"] = sp.title
+				m["template"] = sp.tpl
+			}
+			b, _ := json.Marshal(m)
+			lines = append(lines, string(b))
+		}
+		if err := os.WriteFile(batchPath+".tmp", []byte(strings.Join(lines, "\n")+"\n"), 0644); err != nil {
 			return err
 		}
 		if err := os.Rename(batchPath+".tmp", batchPath); err != nil {
+			return err
+		}
+	}
+	for slug, set := range deletedRouteIDs {
+		if err := rewriteUnitRoutes(filepath.Join(root, routesDir, slug+".jsonl"), set); err != nil {
+			return err
+		}
+	}
+	for slug, lines := range addedRouteLines {
+		if err := appendRouteLines(filepath.Join(root, routesDir, slug+".jsonl"), lines); err != nil {
 			return err
 		}
 	}
@@ -2512,7 +2610,8 @@ func runIncremental(root, mode string, changed []string) error {
 		}
 		_ = writeJSON(filepath.Join(root, "generated", "unit-names.json"), namesOut)
 		base := basePageContexts(mode, st, namesOut)
-		pagesTracked := filepath.Join(root, ".nift", "tracked.json")
+		pagesRoutePath := filepath.Join(root, routesDir, "pages.jsonl")
+		routedPages := readRouteIDs(pagesRoutePath)
 		cbNames := make([]string, 0, len(changedBase))
 		for name := range changedBase {
 			cbNames = append(cbNames, name)
@@ -2537,7 +2636,8 @@ func runIncremental(root, mode string, changed []string) error {
 				ctx["url"] = "/" + name
 			}
 			normalizePageCtx(ctx)
-			if err := writeJSON(contextPath(root, name), ctx); err != nil {
+			ctxPath := contextPath(root, name)
+			if err := writeJSON(ctxPath, ctx); err != nil {
 				return err
 			}
 			tname := name
@@ -2546,7 +2646,7 @@ func runIncremental(root, mode string, changed []string) error {
 				tname = "/"
 				routeID = "/"
 			}
-			if !batchAdded[tname] && !trackedContains(pagesTracked, tname) {
+			if !batchAdded[tname] && !routedPages[tname] {
 				tpl, url := "templates/home.html", "/"
 				switch {
 				case name == ip:
@@ -2555,8 +2655,9 @@ func runIncremental(root, mode string, changed []string) error {
 					tpl, url = "templates/institution.html", "/"+name
 				}
 				appendBatch("ensure", tname, "", tpl)
+				routedPages[tname] = true
 				rline, _ := json.Marshal(map[string]any{"id": routeID, "url": url, "unit": "PAGES", "family": "page", "title": ""})
-				_ = appendPagesRoute(root, rline)
+				addedPageLines[routeID] = append(addedPageLines[routeID], append(rline, '\n')...)
 			}
 			affected = append(affected, tname)
 		}
@@ -2586,25 +2687,47 @@ func runIncremental(root, mode string, changed []string) error {
 					usName := unitNameFor(k.unit, namesOut, us)
 					ctx := map[string]any{"mode": mode, "unit": k.unit, "unit_name": usName, "unit_slug": slugify(k.unit), "name": k.name, "count": count, "slug": slug, "search": "/search?coll=" + k.name, "heading": k.name, "url": "/" + page}
 					normalizePageCtx(ctx)
-					if err := writeJSON(contextPath(root, page), ctx); err != nil {
+					ctxPath := contextPath(root, page)
+					if err := writeJSON(ctxPath, ctx); err != nil {
 						return err
 					}
-					if !batchAdded[page] && !trackedContains(pagesTracked, page) {
+					if !batchAdded[page] && !routedPages[page] {
 						appendBatch("ensure", page, "", "templates/collection.html")
+						routedPages[page] = true
 						rline, _ := json.Marshal(map[string]any{"id": page, "url": "/" + page, "unit": "PAGES", "family": "page", "title": ""})
-						_ = appendPagesRoute(root, rline)
+						addedPageLines[page] = append(addedPageLines[page], append(rline, '\n')...)
 					}
 					affected = append(affected, page)
 				} else {
-					_ = os.Remove(contextPath(root, page))
+					ctxPath := contextPath(root, page)
+					_ = os.Remove(ctxPath)
 					_ = os.Remove(filepath.Join(root, "public", page+".html"))
-					if trackedContains(pagesTracked, page) || batchAdded[page] {
+					if routedPages[page] || batchAdded[page] {
 						appendBatch("remove", page, "", "")
-						delete(batchAdded, page)
-						_ = rewriteUnitRoutes(filepath.Join(root, routesDir, "pages.jsonl"), page)
+						routedPages[page] = false
+						deletedPageRoutes[page] = true
 					}
 				}
 			}
+		}
+	}
+	if len(deletedPageRoutes) > 0 {
+		if err := rewriteUnitRoutes(filepath.Join(root, routesDir, "pages.jsonl"), deletedPageRoutes); err != nil {
+			return err
+		}
+	}
+	if len(addedPageLines) > 0 {
+		buf := []byte{}
+		keys := make([]string, 0, len(addedPageLines))
+		for k := range addedPageLines {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		for _, k := range keys {
+			buf = append(buf, addedPageLines[k]...)
+		}
+		if err := appendRouteLines(filepath.Join(root, routesDir, "pages.jsonl"), buf); err != nil {
+			return err
 		}
 	}
 	rep := map[string]any{

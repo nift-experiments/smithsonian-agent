@@ -1,0 +1,47 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.23.0",
+    "build",
+    "--repair"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 1,
+  "wall_s": 14.38,
+  "user_s": 6.05,
+  "sys_s": 8.08,
+  "max_rss_kib": 4982656,
+  "major_faults": 62,
+  "minor_faults": 1247029,
+  "fs_inputs": 2479912,
+  "fs_outputs": 0,
+  "voluntary_ctx": 1027,
+  "involuntary_ctx": 1239,
+  "sampled_peak_rss_kib": 1540,
+  "samples": 284,
+  "stdout_tail": "time taken: 13.452681 seconds\n",
+  "stderr_tail": "error: another build appears to be running; refusing to mutate build state\n",
+  "vm_delta": {
+    "pgmajfault": 196,
+    "pgfault": 1247901,
+    "pgsteal_kswapd": 923992,
+    "pgsteal_direct": 148055,
+    "pgscan_kswapd": 1627540,
+    "pgscan_direct": 588529,
+    "workingset_refault_file": 20177,
+    "workingset_refault_anon": 67,
+    "workingset_activate_file": 4536,
+    "workingset_activate_anon": 67
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 9083332,
+    "Cached": 164116,
+    "SwapCached": 15364,
+    "Dirty": 7680,
+    "Writeback": 0
+  }
+}

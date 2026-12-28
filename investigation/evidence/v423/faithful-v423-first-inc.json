@@ -1,0 +1,52 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/incremental.py",
+    "--event",
+    "generated/empty-events.json",
+    "--skip-search",
+    "--skip-sitemaps",
+    "--report-out",
+    "generated/inc-init-v423.json"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 1,
+  "wall_s": 0.303,
+  "user_s": 0.17,
+  "sys_s": 0.04,
+  "max_rss_kib": 30928,
+  "major_faults": 18,
+  "minor_faults": 4478,
+  "fs_inputs": 14368,
+  "fs_outputs": 8,
+  "voluntary_ctx": 186,
+  "involuntary_ctx": 1,
+  "sampled_peak_rss_kib": 1492,
+  "samples": 6,
+  "stdout_tail": "",
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/data/projects/faithful/scripts/incremental.py\", line 260, in <module>\n    main()\n  File \"/data/projects/faithful/scripts/incremental.py\", line 211, in main\n    stages[\"nift_build\"] = run([NIFT, \"build\"])\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"/data/projects/faithful/scripts/incremental.py\", line 28, in run\n    p = subprocess.Popen(cmd, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'nift'\n",
+  "vm_delta": {
+    "pgmajfault": 18,
+    "pgfault": 4575,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 6,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15434240,
+    "Cached": 811520,
+    "SwapCached": 840,
+    "Dirty": 324,
+    "Writeback": 0
+  }
+}

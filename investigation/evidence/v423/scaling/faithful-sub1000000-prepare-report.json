@@ -1,0 +1,1 @@
+{"collection_pages":51188,"collections_indexed":51174,"engine":"go","limit":0,"mode":"faithful","raw":"/data/subsets/raw-1000000","records":999955,"routes":1051200,"seconds":103.103,"skipped_duplicates":338,"skipped_invalid":0,"types":{"ead_collection":1535,"ead_component":166573,"edanmdm":831847},"units":50,"version":"v4.21.0","workers":6}

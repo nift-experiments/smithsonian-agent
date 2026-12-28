@@ -1,0 +1,46 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.22.0",
+    "status"
+  ],
+  "cwd": "/data/projects/agent100-v422",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 0.46,
+  "user_s": 0.68,
+  "sys_s": 1.38,
+  "max_rss_kib": 55904,
+  "major_faults": 0,
+  "minor_faults": 8920,
+  "fs_inputs": 0,
+  "fs_outputs": 0,
+  "voluntary_ctx": 48,
+  "involuntary_ctx": 24,
+  "sampled_peak_rss_kib": 1544,
+  "samples": 9,
+  "stdout_tail": "Nift status\n\u2713 all 101156 tracked files are up to date\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 8999,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15108332,
+    "Cached": 3028280,
+    "SwapCached": 656,
+    "Dirty": 317156,
+    "Writeback": 0
+  }
+}

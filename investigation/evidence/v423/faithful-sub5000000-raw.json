@@ -1,0 +1,9 @@
+{
+  "raw": "/data/raw/metadata/edan",
+  "dest": "/data/subsets/raw-5000000",
+  "requested_records": 5000000,
+  "selected_files": 4045,
+  "estimated_records": 5004011,
+  "selected_bytes": 13925161937,
+  "total_files": 13568
+}

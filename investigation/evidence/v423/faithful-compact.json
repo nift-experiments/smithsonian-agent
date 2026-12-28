@@ -1,0 +1,177 @@
+{
+  "project": "/data/projects/faithful",
+  "mode": "faithful",
+  "op": "compact",
+  "count": 0,
+  "generated": "2026-12-28T03:23:16Z",
+  "overlay_before": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1806786062,
+    "overlay_bytes": 1539735,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17497981,
+    "final_count": 17497981,
+    "op_count": 19594,
+    "payload_size": 1539591
+  },
+  "compact_add": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/scripts/measure_run.py",
+      "--cwd",
+      "/data/projects/faithful",
+      "--out",
+      "/data/projects/faithful/generated/compact-1798428196-add.json",
+      "--env",
+      "NIFT_TRACKING_OVERLAY_MAX_OPS=0",
+      "--env",
+      "NIFT_TRACKING_OVERLAY_MAX_BYTES=0",
+      "--",
+      "/root/bin/nift-v4.23.0",
+      "track",
+      "--batch",
+      "/data/projects/faithful/generated/compact-1798428196-add.jsonl"
+    ],
+    "rc": 0,
+    "wall_s": 49.761,
+    "stdout_tail": "{\"label\": \"\", \"rc\": 0, \"wall_s\": 49.694, \"user_s\": 32.93, \"sys_s\": 15.94, \"max_rss_kib\": 7266080, \"major_faults\": 5, \"minor_faults\": 2908323, \"fs_inputs\": 2154296, \"fs_outputs\": 5957072}\n",
+    "stderr_tail": "",
+    "measure": {
+      "label": "",
+      "cmd": [
+        "/root/bin/nift-v4.23.0",
+        "track",
+        "--batch",
+        "/data/projects/faithful/generated/compact-1798428196-add.jsonl"
+      ],
+      "cwd": "/data/projects/faithful",
+      "env": {
+        "NIFT_TRACKING_OVERLAY_MAX_OPS": "0",
+        "NIFT_TRACKING_OVERLAY_MAX_BYTES": "0"
+      },
+      "rc": 0,
+      "wall_s": 49.694,
+      "user_s": 32.93,
+      "sys_s": 15.94,
+      "max_rss_kib": 7266080,
+      "major_faults": 5,
+      "minor_faults": 2908323,
+      "fs_inputs": 2154296,
+      "fs_outputs": 5957072,
+      "voluntary_ctx": 17815,
+      "involuntary_ctx": 172,
+      "sampled_peak_rss_kib": 1516,
+      "samples": 984,
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "vm_delta": {
+        "pgmajfault": 6,
+        "pgfault": 2908413,
+        "pgsteal_kswapd": 1972620,
+        "pgsteal_direct": 9556,
+        "pgscan_kswapd": 1973472,
+        "pgscan_direct": 9563,
+        "workingset_refault_file": 245,
+        "workingset_refault_anon": 2,
+        "workingset_activate_file": 0,
+        "workingset_activate_anon": 2
+      },
+      "meminfo_final": {
+        "MemTotal": 16376308,
+        "MemAvailable": 15299196,
+        "Cached": 3262780,
+        "SwapCached": 556,
+        "Dirty": 287808,
+        "Writeback": 0
+      }
+    }
+  },
+  "overlay_after_add": {
+    "overlay_exists": false,
+    "tracked_json_bytes": 1786417515
+  },
+  "compact_remove": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/scripts/measure_run.py",
+      "--cwd",
+      "/data/projects/faithful",
+      "--out",
+      "/data/projects/faithful/generated/compact-1798428196-remove.json",
+      "--env",
+      "NIFT_TRACKING_OVERLAY_MAX_OPS=0",
+      "--env",
+      "NIFT_TRACKING_OVERLAY_MAX_BYTES=0",
+      "--",
+      "/root/bin/nift-v4.23.0",
+      "track",
+      "--batch",
+      "/data/projects/faithful/generated/compact-1798428196-remove.jsonl"
+    ],
+    "rc": 0,
+    "wall_s": 0.146,
+    "stdout_tail": "{\"label\": \"\", \"rc\": 0, \"wall_s\": 0.051, \"user_s\": 0.0, \"sys_s\": 0.01, \"max_rss_kib\": 10388, \"major_faults\": 4, \"minor_faults\": 2370, \"fs_inputs\": 696, \"fs_outputs\": 24}\n",
+    "stderr_tail": "",
+    "measure": {
+      "label": "",
+      "cmd": [
+        "/root/bin/nift-v4.23.0",
+        "track",
+        "--batch",
+        "/data/projects/faithful/generated/compact-1798428196-remove.jsonl"
+      ],
+      "cwd": "/data/projects/faithful",
+      "env": {
+        "NIFT_TRACKING_OVERLAY_MAX_OPS": "0",
+        "NIFT_TRACKING_OVERLAY_MAX_BYTES": "0"
+      },
+      "rc": 0,
+      "wall_s": 0.051,
+      "user_s": 0.0,
+      "sys_s": 0.01,
+      "max_rss_kib": 10388,
+      "major_faults": 4,
+      "minor_faults": 2370,
+      "fs_inputs": 696,
+      "fs_outputs": 24,
+      "voluntary_ctx": 14,
+      "involuntary_ctx": 1,
+      "sampled_peak_rss_kib": 4,
+      "samples": 1,
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "vm_delta": {
+        "pgmajfault": 5,
+        "pgfault": 2454,
+        "pgsteal_kswapd": 0,
+        "pgsteal_direct": 0,
+        "pgscan_kswapd": 0,
+        "pgscan_direct": 0,
+        "workingset_refault_file": 0,
+        "workingset_refault_anon": 0,
+        "workingset_activate_file": 0,
+        "workingset_activate_anon": 0
+      },
+      "meminfo_final": {
+        "MemTotal": 16376308,
+        "MemAvailable": 15291180,
+        "Cached": 3265944,
+        "SwapCached": 556,
+        "Dirty": 288004,
+        "Writeback": 8
+      }
+    }
+  },
+  "overlay_after_remove": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1786417515,
+    "overlay_bytes": 208,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17497982,
+    "final_count": 17497981,
+    "op_count": 1,
+    "payload_size": 64
+  }
+}

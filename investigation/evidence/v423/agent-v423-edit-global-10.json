@@ -1,0 +1,81 @@
+{
+  "project": "/data/projects/agent",
+  "nift": "/root/bin/nift-v4.23.0",
+  "mode": "global",
+  "count": 10,
+  "targets": [
+    "r/0d/AAA.dickelea_ref65",
+    "r/83/AAG.PHS_ref20",
+    "r/07/NMAH.AC.0300.S12_ref94",
+    "r/07/acm_2011.0004.0091",
+    "r/9e/ACMA.01-007.16_ref438",
+    "r/89/CFCH.CRPP_ref520",
+    "r/68/chndm_1921-6-390-127",
+    "r/67/CHSDM.0017_ref214",
+    "r/e5/EEPA.2007-003_ref2417",
+    "r/7a/fbr_item_MODSI6473"
+  ],
+  "tag": "EDITBENCH-10-1798427328",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "generated": "2026-12-28T03:08:48Z",
+  "edit_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build"
+    ],
+    "rc": 0,
+    "wall_s": 150.638,
+    "max_rss_kib": 6775972,
+    "major_faults": 10586,
+    "minor_faults": 1808950,
+    "fs_inputs": 15395888,
+    "fs_outputs": 256,
+    "user_s": 81.92,
+    "sys_s": 440.57,
+    "built": null,
+    "stdout_tail": "built r/0d/AAA.dickelea_ref65\n    \u21b3 dependency changed: generated/data/routes/r/0d/AAA.dickelea_ref65.json\nbuilt r/83/AAG.PHS_ref20\n    \u21b3 dependency changed: generated/data/routes/r/83/AAG.PHS_ref20.json\nbuilt r/07/NMAH.AC.0300.S12_ref94\n    \u21b3 dependency changed: generated/data/routes/r/07/NMAH.AC.0300.S12_ref94.json\nbuilt r/07/acm_2011.0004.0091\n    \u21b3 dependency changed: generated/data/routes/r/07/acm_2011.0004.0091.json\nbuilt r/9e/ACMA.01-007.16_ref438\n    \u21b3 dependency changed: generated/data/routes/r/9e/ACMA.01-007.16_ref438.json\nbuilt r/89/CFCH.CRPP_ref520\n    \u21b3 dependency changed: generated/data/routes/r/89/CFCH.CRPP_ref520.json\nbuilt r/68/chndm_1921-6-390-127\n    \u21b3 dependency changed: generated/data/routes/r/68/chndm_1921-6-390-127.json\nbuilt r/67/CHSDM.0017_ref214\n    \u21b3 dependency changed: generated/data/routes/r/67/CHSDM.0017_ref214.json\nbuilt r/e5/EEPA.2007-003_ref2417\n    \u21b3 dependency changed: generated/data/routes/r/e5/EEPA.2007-003_ref2417.json\nbuilt r/7a/fbr_item_MODSI6473\n    \u21b3 dependency changed: generated/data/routes/r/7a/fbr_item_MODSI6473.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 150.068967 seconds\n",
+    "stderr_tail": ""
+  },
+  "markers_found": 10,
+  "edit_ok": true,
+  "revert_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build"
+    ],
+    "rc": 0,
+    "wall_s": 192.293,
+    "max_rss_kib": 6730800,
+    "major_faults": 64154,
+    "minor_faults": 2126675,
+    "fs_inputs": 19190016,
+    "fs_outputs": 264,
+    "user_s": 92.8,
+    "sys_s": 497.68,
+    "built": null,
+    "stdout_tail": "built r/0d/AAA.dickelea_ref65\n    \u21b3 dependency changed: generated/data/routes/r/0d/AAA.dickelea_ref65.json\nbuilt r/83/AAG.PHS_ref20\n    \u21b3 dependency changed: generated/data/routes/r/83/AAG.PHS_ref20.json\nbuilt r/07/NMAH.AC.0300.S12_ref94\n    \u21b3 dependency changed: generated/data/routes/r/07/NMAH.AC.0300.S12_ref94.json\nbuilt r/07/acm_2011.0004.0091\n    \u21b3 dependency changed: generated/data/routes/r/07/acm_2011.0004.0091.json\nbuilt r/9e/ACMA.01-007.16_ref438\n    \u21b3 dependency changed: generated/data/routes/r/9e/ACMA.01-007.16_ref438.json\nbuilt r/89/CFCH.CRPP_ref520\n    \u21b3 dependency changed: generated/data/routes/r/89/CFCH.CRPP_ref520.json\nbuilt r/68/chndm_1921-6-390-127\n    \u21b3 dependency changed: generated/data/routes/r/68/chndm_1921-6-390-127.json\nbuilt r/67/CHSDM.0017_ref214\n    \u21b3 dependency changed: generated/data/routes/r/67/CHSDM.0017_ref214.json\nbuilt r/e5/EEPA.2007-003_ref2417\n    \u21b3 dependency changed: generated/data/routes/r/e5/EEPA.2007-003_ref2417.json\nbuilt r/7a/fbr_item_MODSI6473\n    \u21b3 dependency changed: generated/data/routes/r/7a/fbr_item_MODSI6473.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 191.558995 seconds\n",
+    "stderr_tail": ""
+  },
+  "restored_hashes": 10,
+  "restore_ok": true,
+  "settled_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build"
+    ],
+    "rc": 0,
+    "wall_s": 112.346,
+    "max_rss_kib": 1830752,
+    "major_faults": 2428,
+    "minor_faults": 59395,
+    "fs_inputs": 12817904,
+    "fs_outputs": 16,
+    "user_s": 55.06,
+    "sys_s": 469.41,
+    "built": null,
+    "stdout_tail": "\u2713 17356806 tracked files are up to date\ntime taken: 112.308001 seconds\n",
+    "stderr_tail": ""
+  }
+}

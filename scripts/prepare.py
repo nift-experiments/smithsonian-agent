@@ -38,4 +38,5 @@ if __name__ == "__main__":
     skip_path = ROOT / "generated" / "duplicate-skip.json"
     if not skip_path.exists() and os.environ.get("SMITHSONIAN_AUTO_DUPLICATES", "1") != "0" and Path(raw_used).is_dir():
         subprocess.run([sys.executable, str(ROOT / "scripts" / "find_duplicates.py"), "--raw", raw_used, "--out", str(skip_path)], check=True)
+    (ROOT / "content").mkdir(exist_ok=True)
     os.execv(str(BIN), [str(BIN), "--root", str(ROOT), "--mode", MODE, *args])

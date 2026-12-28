@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DB_ROOT = ROOT / "generated" / "search-shards"
 CHANGES = ROOT / "generated" / "changes.jsonl"
 SEP = "\x1f"
-FACET_KINDS = ["unit", "type", "ot"]
-INS_COLS = ["id", "url", "unit", "type", "title", "sub", "ot", "sets", "places", "topics"]
-TEXT_CAP = 1000
+FACET_KINDS = ["unit", "type", "ot", "coll", "place", "topic"]
+INS_COLS = ["id", "url", "unit", "type", "title", "ds", "ot", "sets", "places", "dates", "names", "sci", "topics"]
+TEXT_CAP = 900
 
 
 def pack(v) -> str:
@@ -29,17 +29,27 @@ def pack(v) -> str:
 def values(row: dict) -> dict:
     if not row:
         return {}
-    ot = row.get("ot") if isinstance(row.get("ot"), list) else []
-    sets = row.get("sets") if isinstance(row.get("sets"), list) else []
-    places = row.get("places") if isinstance(row.get("places"), list) else []
-    topics = row.get("topics") if isinstance(row.get("topics"), list) else []
-    fts_text = (str(row.get("t") or "") + " " + str(row.get("sub") or "") + " " + " ".join(ot) + " " + " ".join(sets) + " " + str(row.get("text") or ""))[:TEXT_CAP]
+    ot_vals = row.get("otu") if isinstance(row.get("otu"), list) else None
+    set_vals = row.get("setu") if isinstance(row.get("setu"), list) else None
+    place_vals = row.get("placeu") if isinstance(row.get("placeu"), list) else None
+    topic_vals = row.get("topicu") if isinstance(row.get("topicu"), list) else None
+    if ot_vals is None: ot_vals = row.get("ot") or []
+    if set_vals is None: set_vals = row.get("sets") or []
+    if place_vals is None: place_vals = row.get("places") or []
+    if topic_vals is None: topic_vals = row.get("topics") or []
+    key_bits = [str(row.get("t") or ""), str(row.get("names") or ""), str(row.get("places") or ""),
+                str(row.get("dates") or ""), str(row.get("sci") or ""), " ".join(topic_vals if isinstance(topic_vals, list) else []),
+                str(row.get("ds") or ""), " ".join(ot_vals if isinstance(ot_vals, list) else []),
+                " ".join(set_vals if isinstance(set_vals, list) else [])]
+    fts_text = (" ".join(key_bits) + " " + str(row.get("text") or ""))[:TEXT_CAP]
     return {
         "id": str(row.get("id") or ""), "url": str(row.get("url") or ""), "unit": str(row.get("u") or ""),
-        "type": str(row.get("ty") or ""), "title": str(row.get("t") or ""), "sub": str(row.get("sub") or ""),
-        "ot": pack(ot), "sets": pack(sets), "places": pack(places), "topics": pack(topics),
-        "_fts": fts_text,
-        "_facets": {"unit": [str(row.get("u") or "")], "type": [str(row.get("ty") or "")], "ot": list(ot)},
+        "type": str(row.get("ty") or ""), "title": str(row.get("t") or ""), "ds": str(row.get("ds") or ""),
+        "ot": pack(ot_vals), "sets": pack(set_vals), "places": pack(place_vals),
+        "dates": str(row.get("dates") or ""), "names": str(row.get("names") or ""), "sci": str(row.get("sci") or ""),
+        "topics": pack(topic_vals), "_fts": fts_text,
+        "_facets": {"unit": [str(row.get("u") or "")], "type": [str(row.get("ty") or "")], "ot": list(ot_vals),
+                    "coll": list(set_vals), "place": list(place_vals), "topic": list(topic_vals)},
     }
 
 
@@ -55,14 +65,18 @@ def stored_values(conn: sqlite3.Connection, ident: str) -> dict:
     if not row:
         return {}
     d = dict(zip(INS_COLS, row))
-    if "sub" in INS_COLS:
-        ot = unpack_packed(d.get("ot")); sets = unpack_packed(d.get("sets")); places = unpack_packed(d.get("places")); topics = unpack_packed(d.get("topics"))
-        return {"id": d["id"], "url": d["url"], "u": d["unit"], "ty": d["type"], "t": d["title"], "sub": d["sub"],
-                "ot": ot, "sets": sets, "places": places, "topics": topics, "text": ""}
     ot = unpack_packed(d.get("ot")); sets = unpack_packed(d.get("sets")); places = unpack_packed(d.get("places")); topics = unpack_packed(d.get("topics"))
-    return {"id": d["id"], "url": d["url"], "u": d["unit"], "ty": d["type"], "t": d["title"], "ds": d.get("ds", ""),
-            "ot": ot, "sets": sets, "places": places, "dates": d.get("dates", ""), "names": d.get("names", ""),
-            "sci": d.get("sci", ""), "topics": topics, "text": ""}
+    if "sub" in INS_COLS:
+        out = {"id": d["id"], "url": d["url"], "u": d["unit"], "ty": d["type"], "t": d["title"], "sub": d["sub"],
+               "ot": ot, "sets": sets, "places": places, "topics": topics, "text": ""}
+    else:
+        out = {"id": d["id"], "url": d["url"], "u": d["unit"], "ty": d["type"], "t": d["title"], "ds": d.get("ds", ""),
+               "ot": ot, "sets": sets, "places": places, "dates": d.get("dates", ""), "names": d.get("names", ""),
+               "sci": d.get("sci", ""), "topics": topics, "text": ""}
+    out["_facets"] = {"unit": [str(out.get("u") or "")], "type": [str(out.get("ty") or "")],
+                      "ot": list(out.get("ot") or []), "coll": list(out.get("sets") or []),
+                      "place": list(out.get("places") or []), "topic": list(out.get("topics") or [])}
+    return out
 
 
 def shard_map(root: Path) -> dict[str, list[Path]]:
@@ -97,25 +111,36 @@ def apply_change(conn: sqlite3.Connection, next_rid: list[int], ch: dict, deltas
     op = ch.get("op")
     old = values(ch.get("old"))
     new = values(ch.get("new"))
-    if not old and ch.get("id") and op in ("delete", "update"):
-        old = stored_values(conn, str(ch.get("id")))
-    rid = None
-    if old:
+    old_id = str((old or {}).get("id") or ch.get("id") or "")
+    new_id = str((new or {}).get("id") or old_id)
+    stored_old = stored_values(conn, old_id) if old_id else {}
+    stored_new = stored_old if new_id == old_id else (stored_values(conn, new_id) if new_id else {})
+
+    def adjust(rec: dict, sign: int) -> None:
+        if not rec:
+            return
         for kind in FACET_KINDS:
-            for value in set(str(x).strip() for x in old["_facets"][kind] if str(x).strip()):
-                deltas[kind][value] -= 1
-        row = conn.execute("SELECT rid FROM records WHERE id=?", (old["id"],)).fetchone()
+            for value in set(str(x).strip() for x in rec["_facets"][kind] if str(x).strip()):
+                deltas[kind][value] += sign
+
+    # Adjust facets from the rows actually present in this shard, not from the
+    # event payload: a delete/update whose old row is absent must not undercount.
+    adjust(stored_old, -1)
+    if new_id != old_id:
+        adjust(stored_new, -1)
+
+    rid = None
+    if stored_old:
+        row = conn.execute("SELECT rid FROM records WHERE id=?", (stored_old["id"],)).fetchone()
         if row:
             rid = row[0]
             conn.execute("DELETE FROM records_fts WHERE rowid=?", (rid,))
-            if not new or new.get("id") != old.get("id"):
+            if not new or new.get("id") != stored_old["id"]:
                 conn.execute("DELETE FROM records WHERE rid=?", (rid,))
                 if new:
                     rid = None
     if new:
-        for kind in FACET_KINDS:
-            for value in set(str(x).strip() for x in new["_facets"][kind] if str(x).strip()):
-                deltas[kind][value] += 1
+        adjust(new, 1)
         rowvals = [new[k] for k in INS_COLS]
         existing = conn.execute("SELECT rid FROM records WHERE id=?", (new["id"],)).fetchone()
         if existing:
@@ -130,7 +155,6 @@ def apply_change(conn: sqlite3.Connection, next_rid: list[int], ch: dict, deltas
             conn.execute("INSERT INTO records(rid," + ",".join(INS_COLS) + ") VALUES (" + ",".join("?" * (len(INS_COLS) + 1)) + ")", (rid, *rowvals))
         conn.execute("INSERT INTO records_fts(rowid,text) VALUES (?,?)", (rid, new["_fts"]))
     return op or "unknown"
-
 
 def apply(changes_path: Path, db_path: Path, report_path: Path | None = None) -> dict:
     t0 = time.perf_counter()

@@ -53,7 +53,7 @@ def page_html_path(project: Path, name: str) -> Path:
 
 def pick_raw_records(raw_root: str, count: int) -> list[dict]:
     out = []
-    files = sorted(Path(raw_root).glob("*/00.txt"))
+    files = sorted(p for p in Path(raw_root).glob("*/*.txt") if p.name != "index.txt")
     # prefer NMAH-like large collection-object shard for straightforward edanmdm records
     preferred = [p for p in files if p.parent.name.lower() in ("nmah", "saam", "npg", "nmaahc", "sil")]
     for p in preferred + files:

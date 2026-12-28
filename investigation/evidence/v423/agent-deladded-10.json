@@ -1,0 +1,189 @@
+{
+  "project": "/data/projects/agent",
+  "mode": "agent",
+  "op": "delete-added",
+  "count": 10,
+  "generated": "2026-12-28T03:22:33Z",
+  "overlay_before": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1458554329,
+    "overlay_bytes": 1024,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17356806,
+    "final_count": 17356816,
+    "op_count": 10,
+    "payload_size": 880
+  },
+  "incremental": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/agent/scripts/incremental.py",
+      "--event",
+      "/data/projects/agent/generated/bench-events/deladded-10.json",
+      "--report-out",
+      "/data/projects/agent/generated/bench-inc-deladded-10.json"
+    ],
+    "rc": 0,
+    "wall_s": 26.156,
+    "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 17,\n  \"seconds\": 26.071,\n  \"stages\": {\n    \"prepare\": 8.2441,\n    \"tracking_registry\": 0.1201,\n    \"nift_build\": 6.0203,\n    \"search_update\": 0.2618,\n    \"sitemaps\": 11.416\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 809.375,\n    \"tracking_registry\": 18.25,\n    \"nift_build\": 2733.781,\n    \"search_update\": null,\n    \"sitemaps\": 97.961\n  }\n}\n",
+    "stderr_tail": "",
+    "event_file_bytes": 685,
+    "report": {
+      "mode": "agent",
+      "events": 10,
+      "ops": [
+        "delete"
+      ],
+      "strategy_requested": "auto",
+      "decision": "targeted",
+      "fallback_reasons": [],
+      "changed_shared": [],
+      "affected_names": [
+        "about",
+        "developers",
+        "/",
+        "licences",
+        "rights",
+        "search",
+        "u",
+        "u/aaa",
+        "u/aag",
+        "u/acah",
+        "u/acm",
+        "u/acma",
+        "u/cfchfolklife",
+        "u/chndm",
+        "u/eepa",
+        "u/fbr",
+        "u/fsa"
+      ],
+      "deleted_names": [
+        "r/6f/benchadd.agent.10.1798428121.0",
+        "r/dc/benchadd.agent.10.1798428121.1",
+        "r/95/benchadd.agent.10.1798428121.2",
+        "r/02/benchadd.agent.10.1798428121.3",
+        "r/23/benchadd.agent.10.1798428121.4",
+        "r/90/benchadd.agent.10.1798428121.5",
+        "r/49/benchadd.agent.10.1798428121.6",
+        "r/b6/benchadd.agent.10.1798428121.7",
+        "r/07/benchadd.agent.10.1798428121.8",
+        "r/74/benchadd.agent.10.1798428121.9"
+      ],
+      "targets": 17,
+      "seconds": 26.071,
+      "stages": {
+        "prepare": 8.2441,
+        "tracking_registry": 0.1201,
+        "nift_build": 6.0203,
+        "search_update": 0.2618,
+        "sitemaps": 11.416
+      },
+      "stage_rss_mib": {
+        "prepare": 809.375,
+        "tracking_registry": 18.25,
+        "nift_build": 2733.781,
+        "search_update": null,
+        "sitemaps": 97.961
+      },
+      "detail": {
+        "prepare": {
+          "command": [
+            "/data/projects/agent/.build/prepare-go",
+            "--root",
+            "/data/projects/agent",
+            "--mode",
+            "agent",
+            "--changed",
+            "/data/projects/agent/generated/bench-events/deladded-10.json"
+          ],
+          "seconds": 8.2441,
+          "max_rss_mib": 809.375,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "command": [
+            "/root/bin/nift-v4.23.0",
+            "track",
+            "--batch",
+            "/data/projects/agent/generated/tracked-batch.jsonl"
+          ],
+          "seconds": 0.1201,
+          "max_rss_mib": 18.25,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "nift_build": {
+          "command": [
+            "/root/bin/nift-v4.23.0",
+            "build",
+            "about",
+            "developers",
+            "/",
+            "licences",
+            "rights",
+            "search",
+            "u",
+            "u/aaa",
+            "u/aag",
+            "u/acah",
+            "u/acm",
+            "u/acma",
+            "u/cfchfolklife",
+            "u/chndm",
+            "u/eepa",
+            "u/fbr",
+            "u/fsa"
+          ],
+          "seconds": 6.0203,
+          "max_rss_mib": 2733.781,
+          "stdout_tail": "\ud83d\udce6 all 17 specified files built successfully\ntime taken: 5.999773 seconds\n",
+          "stderr_tail": "",
+          "mode": "targeted",
+          "targets": 17
+        },
+        "search_update": {
+          "command": [
+            "in-process",
+            "update_search.apply"
+          ],
+          "seconds": 0.2618,
+          "changes": {
+            "delete": 10
+          }
+        },
+        "sitemaps": {
+          "command": [
+            "/usr/bin/python3",
+            "/data/projects/agent/scripts/build_sitemaps.py",
+            "--units",
+            "aaa,aag,acah,acm,acma,cfchfolklife,chndm,eepa,fbr,fsa",
+            "--pages"
+          ],
+          "seconds": 11.416,
+          "max_rss_mib": 97.961,
+          "stdout_tail": "{\n  \"base\": \"https://smithsonian-agent.lab.nift.dev\",\n  \"mode\": \"incremental\",\n  \"units\": [\n    \"aaa\",\n    \"aag\",\n    \"acah\",\n    \"acm\",\n    \"acma\",\n    \"cfchfolklife\",\n    \"chndm\",\n    \"eepa\",\n    \"fbr\",\n    \"fsa\"\n  ],\n  \"pages\": true,\n  \"urls_written\": 1487367,\n  \"total_urls\": null,\n  \"sitemap_files\": 383,\n  \"index_bytes\": 37749,\n  \"total_bytes\": 125103282,\n  \"seconds\": 11.355\n}\n",
+          "stderr_tail": ""
+        }
+      }
+    }
+  },
+  "verify": {
+    "checked": 10,
+    "bad": [],
+    "bad_count": 0,
+    "marker_found": 0
+  },
+  "overlay_after": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1458554329,
+    "overlay_bytes": 144,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17356806,
+    "final_count": 17356806,
+    "op_count": 0,
+    "payload_size": 0
+  }
+}

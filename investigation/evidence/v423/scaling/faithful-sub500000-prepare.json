@@ -1,0 +1,50 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "/data/projects/faithful-sub-500000/scripts/prepare.py",
+    "--raw",
+    "/data/subsets/raw-500000",
+    "--workers",
+    "6"
+  ],
+  "cwd": "/data/projects/faithful-sub-500000",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 44.139,
+  "user_s": 147.06,
+  "sys_s": 56.7,
+  "max_rss_kib": 2967632,
+  "major_faults": 673,
+  "minor_faults": 888893,
+  "fs_inputs": 2851600,
+  "fs_outputs": 5783400,
+  "voluntary_ctx": 292834,
+  "involuntary_ctx": 191696,
+  "sampled_peak_rss_kib": 1540,
+  "samples": 868,
+  "stdout_tail": "",
+  "stderr_tail": "prepared 252852 records...\nprepared 500084 records...\nprepared 502625 records, 33542 collection pages in 42.6s\n",
+  "vm_delta": {
+    "pgmajfault": 805,
+    "pgfault": 904634,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15713780,
+    "Cached": 4400516,
+    "SwapCached": 12,
+    "Dirty": 551768,
+    "Writeback": 0
+  }
+}

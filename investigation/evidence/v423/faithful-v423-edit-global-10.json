@@ -1,0 +1,81 @@
+{
+  "project": "/data/projects/faithful",
+  "nift": "/root/bin/nift-v4.23.0",
+  "mode": "global",
+  "count": 10,
+  "targets": [
+    "object/aaa/AAA.dickelea_ref65",
+    "object/aag/AAG.PHS_ref20",
+    "object/acah/NMAH.AC.0300.S12_ref94",
+    "object/acm/acm_2011.0004.0091",
+    "object/acma/ACMA.01-007.16_ref438",
+    "object/cfchfolklife/CFCH.CRPP_ref520",
+    "object/chndm/chndm_1921-6-390-127",
+    "object/chsdm/CHSDM.0017_ref214",
+    "object/eepa/EEPA.2007-003_ref2417",
+    "object/fbr/fbr_item_MODSI6473"
+  ],
+  "tag": "EDITBENCH-10-1798419443",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "generated": "2026-12-28T00:57:23Z",
+  "edit_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build"
+    ],
+    "rc": 0,
+    "wall_s": 180.042,
+    "max_rss_kib": 7640220,
+    "major_faults": 25877,
+    "minor_faults": 2225521,
+    "fs_inputs": 19111904,
+    "fs_outputs": 336,
+    "user_s": 49.51,
+    "sys_s": 294.98,
+    "built": null,
+    "stdout_tail": "built object/aaa/AAA.dickelea_ref65\n    \u21b3 dependency changed: generated/data/routes/object/aaa/AAA.dickelea_ref65.json\nbuilt object/aag/AAG.PHS_ref20\n    \u21b3 dependency changed: generated/data/routes/object/aag/AAG.PHS_ref20.json\nbuilt object/acah/NMAH.AC.0300.S12_ref94\n    \u21b3 dependency changed: generated/data/routes/object/acah/NMAH.AC.0300.S12_ref94.json\nbuilt object/acm/acm_2011.0004.0091\n    \u21b3 dependency changed: generated/data/routes/object/acm/acm_2011.0004.0091.json\nbuilt object/acma/ACMA.01-007.16_ref438\n    \u21b3 dependency changed: generated/data/routes/object/acma/ACMA.01-007.16_ref438.json\nbuilt object/cfchfolklife/CFCH.CRPP_ref520\n    \u21b3 dependency changed: generated/data/routes/object/cfchfolklife/CFCH.CRPP_ref520.json\nbuilt object/chndm/chndm_1921-6-390-127\n    \u21b3 dependency changed: generated/data/routes/object/chndm/chndm_1921-6-390-127.json\nbuilt object/chsdm/CHSDM.0017_ref214\n    \u21b3 dependency changed: generated/data/routes/object/chsdm/CHSDM.0017_ref214.json\nbuilt object/eepa/EEPA.2007-003_ref2417\n    \u21b3 dependency changed: generated/data/routes/object/eepa/EEPA.2007-003_ref2417.json\nbuilt object/fbr/fbr_item_MODSI6473\n    \u21b3 dependency changed: generated/data/routes/object/fbr/fbr_item_MODSI6473.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 179.487613 seconds\n",
+    "stderr_tail": ""
+  },
+  "markers_found": 10,
+  "edit_ok": true,
+  "revert_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build"
+    ],
+    "rc": 0,
+    "wall_s": 210.736,
+    "max_rss_kib": 7485688,
+    "major_faults": 44457,
+    "minor_faults": 2270464,
+    "fs_inputs": 21427120,
+    "fs_outputs": 336,
+    "user_s": 49.79,
+    "sys_s": 282.49,
+    "built": null,
+    "stdout_tail": "built object/aaa/AAA.dickelea_ref65\n    \u21b3 dependency changed: generated/data/routes/object/aaa/AAA.dickelea_ref65.json\nbuilt object/aag/AAG.PHS_ref20\n    \u21b3 dependency changed: generated/data/routes/object/aag/AAG.PHS_ref20.json\nbuilt object/acah/NMAH.AC.0300.S12_ref94\n    \u21b3 dependency changed: generated/data/routes/object/acah/NMAH.AC.0300.S12_ref94.json\nbuilt object/acm/acm_2011.0004.0091\n    \u21b3 dependency changed: generated/data/routes/object/acm/acm_2011.0004.0091.json\nbuilt object/acma/ACMA.01-007.16_ref438\n    \u21b3 dependency changed: generated/data/routes/object/acma/ACMA.01-007.16_ref438.json\nbuilt object/cfchfolklife/CFCH.CRPP_ref520\n    \u21b3 dependency changed: generated/data/routes/object/cfchfolklife/CFCH.CRPP_ref520.json\nbuilt object/chndm/chndm_1921-6-390-127\n    \u21b3 dependency changed: generated/data/routes/object/chndm/chndm_1921-6-390-127.json\nbuilt object/chsdm/CHSDM.0017_ref214\n    \u21b3 dependency changed: generated/data/routes/object/chsdm/CHSDM.0017_ref214.json\nbuilt object/eepa/EEPA.2007-003_ref2417\n    \u21b3 dependency changed: generated/data/routes/object/eepa/EEPA.2007-003_ref2417.json\nbuilt object/fbr/fbr_item_MODSI6473\n    \u21b3 dependency changed: generated/data/routes/object/fbr/fbr_item_MODSI6473.json\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 210.220175 seconds\n",
+    "stderr_tail": ""
+  },
+  "restored_hashes": 10,
+  "restore_ok": true,
+  "settled_build": {
+    "cmd": [
+      "/root/bin/nift-v4.23.0",
+      "build"
+    ],
+    "rc": 0,
+    "wall_s": 142.403,
+    "max_rss_kib": 2281800,
+    "major_faults": 618,
+    "minor_faults": 64011,
+    "fs_inputs": 13540232,
+    "fs_outputs": 16,
+    "user_s": 25.27,
+    "sys_s": 268.92,
+    "built": null,
+    "stdout_tail": "\u2713 17497981 tracked files are up to date\ntime taken: 142.39428 seconds\n",
+    "stderr_tail": ""
+  }
+}

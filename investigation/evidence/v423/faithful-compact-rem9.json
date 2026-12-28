@@ -1,0 +1,49 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.23.0",
+    "track",
+    "--batch",
+    "generated/compact-rem9.jsonl"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_TRACKING_OVERLAY_MAX_OPS": "8",
+    "NIFT_TRACKING_OVERLAY_MAX_BYTES": "4096"
+  },
+  "rc": 0,
+  "wall_s": 42.123,
+  "user_s": 29.62,
+  "sys_s": 13.84,
+  "max_rss_kib": 7255924,
+  "major_faults": 2,
+  "minor_faults": 2393096,
+  "fs_inputs": 936,
+  "fs_outputs": 5957072,
+  "voluntary_ctx": 4163,
+  "involuntary_ctx": 178,
+  "sampled_peak_rss_kib": 1512,
+  "samples": 836,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 8,
+    "pgfault": 2394057,
+    "pgsteal_kswapd": 22845,
+    "pgsteal_direct": 59660,
+    "pgscan_kswapd": 23340,
+    "pgscan_direct": 59734,
+    "workingset_refault_file": 1,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 1,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15172072,
+    "Cached": 3024240,
+    "SwapCached": 580,
+    "Dirty": 345564,
+    "Writeback": 4
+  }
+}

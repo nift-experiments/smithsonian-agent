@@ -1,0 +1,49 @@
+{
+  "label": "",
+  "cmd": [
+    "python3",
+    "scripts/verify.py",
+    "--raw",
+    "/data/raw/metadata/edan",
+    "--sample",
+    "240",
+    "--fast-files"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {},
+  "rc": 0,
+  "wall_s": 1790.725,
+  "user_s": 1233.35,
+  "sys_s": 307.3,
+  "max_rss_kib": 6969136,
+  "major_faults": 517,
+  "minor_faults": 5303482,
+  "fs_inputs": 112021120,
+  "fs_outputs": 21976,
+  "voluntary_ctx": 3102223,
+  "involuntary_ctx": 178788,
+  "sampled_peak_rss_kib": 1560,
+  "samples": 35159,
+  "stdout_tail": "{\n  \"ok\": true,\n  \"checks\": {\n    \"search\": {\n      \"ok\": true,\n      \"problems\": []\n    },\n    \"sitemaps\": {\n      \"ok\": true,\n      \"problems\": []\n    },\n    \"a11y\": {\n      \"ok\": true,\n      \"problems\": []\n    }\n  }\n}\nverify summary: go_rc=0 support_rc=0\n",
+  "stderr_tail": "raw scan: 17361470 records, 17356747 unique, 4723 dup, 0 invalid in 198.6s\ntracked: 17356747 record entries, 59 pages, missing=0 extra=0 dup=0 in 101.0s\nfiles(fast): shard counts checked ctx=17356747 missing=0 extra=0; out=17356747 missing=0 extra=0 in 775.7s\nroutes: lines=17356747 seen=17356747 missing=0 extra=0 dup=0 badurl=0 pages=59 page_extra=0 in 118.6s\nverify: ok=true failures=[]\n",
+  "vm_delta": {
+    "pgmajfault": 842,
+    "pgfault": 5427757,
+    "pgsteal_kswapd": 15560999,
+    "pgsteal_direct": 101974,
+    "pgscan_kswapd": 15563141,
+    "pgscan_direct": 102130,
+    "workingset_refault_file": 962784,
+    "workingset_refault_anon": 3,
+    "workingset_activate_file": 518090,
+    "workingset_activate_anon": 3
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15515996,
+    "Cached": 3965192,
+    "SwapCached": 1200,
+    "Dirty": 4,
+    "Writeback": 4
+  }
+}

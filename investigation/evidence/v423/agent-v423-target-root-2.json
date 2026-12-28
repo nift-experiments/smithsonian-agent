@@ -1,0 +1,47 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.23.0",
+    "build",
+    "/"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 6.805,
+  "user_s": 6.14,
+  "sys_s": 0.64,
+  "max_rss_kib": 2799232,
+  "major_faults": 0,
+  "minor_faults": 105381,
+  "fs_inputs": 0,
+  "fs_outputs": 48,
+  "voluntary_ctx": 3,
+  "involuntary_ctx": 26,
+  "sampled_peak_rss_kib": 1548,
+  "samples": 134,
+  "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 6.792052 seconds\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 105461,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 2,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15086660,
+    "Cached": 2908824,
+    "SwapCached": 1340,
+    "Dirty": 68,
+    "Writeback": 4
+  }
+}

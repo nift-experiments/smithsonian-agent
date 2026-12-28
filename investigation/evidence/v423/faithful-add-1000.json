@@ -1,0 +1,52 @@
+{
+  "project": "/data/projects/faithful",
+  "mode": "faithful",
+  "op": "add",
+  "count": 1000,
+  "generated": "2026-12-28T02:19:31Z",
+  "overlay_before": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1804174737,
+    "overlay_bytes": 144,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17497981,
+    "final_count": 17497981,
+    "op_count": 0,
+    "payload_size": 0
+  },
+  "marker": "BULKADD-1000-1798424372",
+  "incremental": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/faithful/scripts/incremental.py",
+      "--event",
+      "/data/projects/faithful/generated/bench-events/add-1000.json",
+      "--report-out",
+      "/data/projects/faithful/generated/bench-inc-add-1000.json"
+    ],
+    "rc": 1,
+    "wall_s": 17.326,
+    "stdout_tail": "",
+    "stderr_tail": "collections/sia/see-more-items-in-melbourne-r-carriker-papers-box-24-7b034f4c2b collections/sia/see-more-items-in-melbourne-r-carriker-papers-box-4-55577eb09c collections/sia/see-more-items-in-production-records-07f5cc8e95 collections/sia/see-more-items-in-production-records-box-2-ac6a551cee collections/sia/see-more-items-in-productions-43e89560fc collections/sia/see-more-items-in-productions-box-10-c5c8248548 collections/sia/see-more-items-in-productions-box-6-212737a6bc collections/sia/see-more-items-in-program-records-3c4fa05f63 collections/sia/see-more-items-in-program-records-box-18-acdd6086ed collections/sia/see-more-items-in-program-records-box-19-5f37ebee63 collections/sia/see-more-items-in-program-records-box-24-f6486b20c7 collections/sia/see-more-items-in-records-beeac3b5be collections/sia/see-more-items-in-records-box-1-e494279d4d collections/sia/see-more-items-in-records-box-19-3c30a1ee40 collections/sia/see-more-items-in-records-box-4-a3b23a8404 collections/sia/see-more-items-in-subject-files-28bc738014 collections/sia/see-more-items-in-subject-files-box-11-e9ed77ed5c collections/silaf/location-art-artist-files-at-the-smithsonian-american-art-museum-natio-e46798c195 collections/silaf/location-art-artist-files-at-the-warren-m-robbins-library-national-mus-bdb9313289 collections/silnmahtl/collection-smithsonian-libraries-and-archives-trade-literature-collect-e48733fed2 collections/silnmahtl/location-trade-literature-at-the-american-history-museum-library-4ed23993ba\n",
+    "event_file_bytes": 3747742,
+    "report": null
+  },
+  "verify": {
+    "checked": 1000,
+    "bad": [],
+    "bad_count": 0,
+    "marker_found": 1000
+  },
+  "overlay_after": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 1804291739,
+    "overlay_bytes": 112146,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 17497981,
+    "final_count": 17498981,
+    "op_count": 1000,
+    "payload_size": 112002
+  }
+}

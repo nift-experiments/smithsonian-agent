@@ -1,0 +1,46 @@
+{
+  "label": "",
+  "cmd": [
+    "/root/bin/nift-v4.23.0",
+    "status"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 324.295,
+  "user_s": 90.23,
+  "sys_s": 393.76,
+  "max_rss_kib": 7383244,
+  "major_faults": 238529,
+  "minor_faults": 3649256,
+  "fs_inputs": 27821032,
+  "fs_outputs": 0,
+  "voluntary_ctx": 1223784,
+  "involuntary_ctx": 23317,
+  "sampled_peak_rss_kib": 1488,
+  "samples": 6420,
+  "stdout_tail": "Nift status\n13228 of 17497981 tracked files need rebuilding\n\nrebuild causes:\n  \u21b3 page build metadata changed \u2192 13228 files\n\naffected files: /, institutions, search, about, rights  +13223 more\n\nrun nift build to rebuild these files\n",
+  "stderr_tail": "",
+  "vm_delta": {
+    "pgmajfault": 217843,
+    "pgfault": 3926125,
+    "pgsteal_kswapd": 3209934,
+    "pgsteal_direct": 145949,
+    "pgscan_kswapd": 5142068,
+    "pgscan_direct": 738360,
+    "workingset_refault_file": 141162,
+    "workingset_refault_anon": 394635,
+    "workingset_activate_file": 71838,
+    "workingset_activate_anon": 111346
+  },
+  "meminfo_final": {
+    "MemTotal": 16376308,
+    "MemAvailable": 15229276,
+    "Cached": 3147568,
+    "SwapCached": 2840,
+    "Dirty": 8,
+    "Writeback": 0
+  }
+}
