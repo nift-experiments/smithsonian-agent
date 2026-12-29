@@ -1,0 +1,111 @@
+{
+  "agent": {
+    "updates": {
+      "1": {
+        "wall_s": 2.7473,
+        "prepare_s": 0.0425,
+        "nift_s": 0.0813,
+        "search_s": 2.5249,
+        "nift_rss_mib": 18.0,
+        "search_rss_mib": null,
+        "marked": 1,
+        "hashes_before": 1,
+        "restored_hashes": 1,
+        "hash_total": 1,
+        "restore_wall_s": 0.1017,
+        "restore_stages": {
+          "prepare": 0.0029,
+          "nift_build": 0.0088,
+          "search_update": 0.0266
+        },
+        "decision": "targeted",
+        "restore_decision": "targeted",
+        "scope": "complete"
+      },
+      "10": {
+        "wall_s": 5.6353,
+        "prepare_s": 0.0611,
+        "nift_s": 0.1678,
+        "search_s": 5.3371,
+        "nift_rss_mib": 18.25,
+        "search_rss_mib": null,
+        "marked": 10,
+        "hashes_before": 10,
+        "restored_hashes": 10,
+        "hash_total": 10,
+        "restore_wall_s": 0.2534,
+        "restore_stages": {
+          "prepare": 0.0082,
+          "nift_build": 0.0161,
+          "search_update": 0.1602
+        },
+        "decision": "targeted",
+        "restore_decision": "targeted",
+        "scope": "complete"
+      },
+      "100": {
+        "wall_s": 64.2048,
+        "prepare_s": 3.4769,
+        "nift_s": 1.2112,
+        "search_s": 59.42,
+        "nift_rss_mib": 19.617,
+        "search_rss_mib": null,
+        "marked": 100,
+        "hashes_before": 100,
+        "restored_hashes": 98,
+        "hash_total": 100,
+        "restore_wall_s": 0.86,
+        "restore_stages": {
+          "prepare": 0.0466,
+          "nift_build": 0.0454,
+          "search_update": 0.6755
+        },
+        "decision": "targeted",
+        "restore_decision": "targeted",
+        "scope": "complete"
+      },
+      "1000": {
+        "wall_s": 12.0616,
+        "prepare_s": 4.5837,
+        "nift_s": 5.1107,
+        "search_s": 2.2419,
+        "nift_rss_mib": 35.062,
+        "search_rss_mib": null,
+        "marked": 1000,
+        "hashes_before": 1000,
+        "restored_hashes": 981,
+        "hash_total": 1000,
+        "restore_wall_s": 1.9219,
+        "restore_stages": {
+          "prepare": 0.437,
+          "nift_build": 0.3928,
+          "search_update": 0.9637
+        },
+        "decision": "targeted",
+        "restore_decision": "targeted",
+        "scope": "complete"
+      },
+      "10000": {
+        "wall_s": 51.2218,
+        "prepare_s": 17.9032,
+        "nift_s": 22.4276,
+        "search_s": 10.4161,
+        "nift_rss_mib": 192.465,
+        "search_rss_mib": null,
+        "marked": 10000,
+        "hashes_before": 10000,
+        "restored_hashes": 9818,
+        "hash_total": 10000,
+        "restore_wall_s": 12.144,
+        "restore_stages": {
+          "prepare": 3.9516,
+          "nift_build": 4.2675,
+          "search_update": 3.4217
+        },
+        "decision": "targeted",
+        "restore_decision": "targeted",
+        "scope": "complete"
+      }
+    }
+  }
+}

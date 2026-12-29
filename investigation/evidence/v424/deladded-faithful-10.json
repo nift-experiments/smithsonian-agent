@@ -1,0 +1,229 @@
+{
+  "project": "/data/projects/subset-faithful",
+  "mode": "faithful",
+  "op": "delete-added",
+  "count": 10,
+  "generated": "2026-12-29T02:54:51Z",
+  "overlay_before": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 12055690,
+    "overlay_bytes": 1210,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 112230,
+    "final_count": 112240,
+    "op_count": 10,
+    "payload_size": 1066
+  },
+  "incremental": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/subset-faithful/scripts/incremental.py",
+      "--event",
+      "/data/projects/subset-faithful/generated/bench-events/deladded-10.json",
+      "--report-out",
+      "/data/projects/subset-faithful/generated/bench-inc-deladded-10.json"
+    ],
+    "rc": 0,
+    "wall_s": 0.686,
+    "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 37,\n  \"seconds\": 0.647,\n  \"stages\": {\n    \"prepare\": 0.1085,\n    \"tracking_registry\": 0.0161,\n    \"nift_build\": 0.115,\n    \"search_update\": 0.1728,\n    \"sitemaps\": 0.231\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 26.625,\n    \"tracking_registry\": 18.125,\n    \"nift_build\": 74.922,\n    \"search_update\": null,\n    \"sitemaps\": 21.25\n  }\n}\n",
+    "stderr_tail": "",
+    "event_file_bytes": 710,
+    "report": {
+      "mode": "faithful",
+      "events": 10,
+      "ops": [
+        "delete"
+      ],
+      "strategy_requested": "auto",
+      "decision": "targeted",
+      "fallback_reasons": [],
+      "changed_shared": [],
+      "affected_names": [
+        "about",
+        "developers",
+        "/",
+        "institutions",
+        "institutions/aag",
+        "institutions/acah",
+        "institutions/chndm",
+        "institutions/eepa",
+        "institutions/fsa",
+        "institutions/fsg",
+        "institutions/hsfa",
+        "institutions/naa",
+        "institutions/nasm",
+        "institutions/nasmac",
+        "licences",
+        "rights",
+        "search",
+        "collections/aag/see-more-items-in-bedman-brothers-company-records-b51236c927",
+        "collections/aag/see-more-items-in-bedman-brothers-company-records-series-1-business-re-f3b2e22f3e",
+        "collections/acah/see-more-items-in-frances-benjamin-johnston-and-thomas-w-smillie-glass-f982b6d96d",
+        "collections/acah/see-more-items-in-frances-benjamin-johnston-and-thomas-w-smillie-glass-0fef94b93e",
+        "collections/chndm/see-more-items-in-cooper-hewitt-smithsonian-design-museum-collection-16cc4e7c71",
+        "collections/chndm/see-more-items-in-textiles-department-bbcc096ccd",
+        "collections/eepa/see-more-items-in-lynn-mclaren-photographs-aa97158042",
+        "collections/eepa/see-more-items-in-lynn-mclaren-photographs-slides-9bd06e4582",
+        "collections/fsa/see-more-items-in-james-cahill-papers-2b1c52daba",
+        "collections/fsa/see-more-items-in-james-cahill-papers-series-1-biographical-247d2067a0",
+        "collections/fsg/related-online-resources-google-arts-culture-800fd17446",
+        "collections/fsg/see-more-items-in-national-museum-of-asian-art-ea1eb9ba73",
+        "collections/hsfa/see-more-items-in-lisa-chickering-and-jeanne-porterfield-collection-d25fed87e6",
+        "collections/hsfa/see-more-items-in-lisa-chickering-and-jeanne-porterfield-collection-se-e12dd51b62",
+        "collections/naa/see-more-items-in-eugene-irving-knez-papers-ceb21bf064",
+        "collections/nasm/exhibit-station-restoration-hangar-overlook-60fd31ec69",
+        "collections/nasm/location-steven-f-udvar-hazy-center-in-chantilly-va-ced17be5ff",
+        "collections/nasm/see-more-items-in-national-air-and-space-museum-collection-72a0c975fb",
+        "collections/nasmac/see-more-items-in-national-air-and-space-museum-technical-reference-fi-9166e9db79",
+        "collections/nasmac/see-more-items-in-national-air-and-space-museum-technical-reference-fi-df38234f84"
+      ],
+      "deleted_names": [
+        "object/aag/benchadd.faithful.10.1798512890.0",
+        "object/acah/benchadd.faithful.10.1798512890.1",
+        "object/chndm/benchadd.faithful.10.1798512890.2",
+        "object/eepa/benchadd.faithful.10.1798512890.3",
+        "object/fsa/benchadd.faithful.10.1798512890.4",
+        "object/fsg/benchadd.faithful.10.1798512890.5",
+        "object/hsfa/benchadd.faithful.10.1798512890.6",
+        "object/naa/benchadd.faithful.10.1798512890.7",
+        "object/nasm/benchadd.faithful.10.1798512890.8",
+        "object/nasmac/benchadd.faithful.10.1798512890.9"
+      ],
+      "targets": 37,
+      "seconds": 0.647,
+      "stages": {
+        "prepare": 0.1085,
+        "tracking_registry": 0.0161,
+        "nift_build": 0.115,
+        "search_update": 0.1728,
+        "sitemaps": 0.231
+      },
+      "stage_rss_mib": {
+        "prepare": 26.625,
+        "tracking_registry": 18.125,
+        "nift_build": 74.922,
+        "search_update": null,
+        "sitemaps": 21.25
+      },
+      "detail": {
+        "prepare": {
+          "command": [
+            "/data/projects/subset-faithful/.build/prepare-go",
+            "--root",
+            "/data/projects/subset-faithful",
+            "--mode",
+            "faithful",
+            "--changed",
+            "/data/projects/subset-faithful/generated/bench-events/deladded-10.json"
+          ],
+          "seconds": 0.1085,
+          "max_rss_mib": 26.625,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "track",
+            "--batch",
+            "/data/projects/subset-faithful/generated/tracked-batch.jsonl"
+          ],
+          "seconds": 0.0161,
+          "max_rss_mib": 18.125,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "nift_build": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "build",
+            "about",
+            "developers",
+            "/",
+            "institutions",
+            "institutions/aag",
+            "institutions/acah",
+            "institutions/chndm",
+            "institutions/eepa",
+            "institutions/fsa",
+            "institutions/fsg",
+            "institutions/hsfa",
+            "institutions/naa",
+            "institutions/nasm",
+            "institutions/nasmac",
+            "licences",
+            "rights",
+            "search",
+            "collections/aag/see-more-items-in-bedman-brothers-company-records-b51236c927",
+            "collections/aag/see-more-items-in-bedman-brothers-company-records-series-1-business-re-f3b2e22f3e",
+            "collections/acah/see-more-items-in-frances-benjamin-johnston-and-thomas-w-smillie-glass-f982b6d96d",
+            "collections/acah/see-more-items-in-frances-benjamin-johnston-and-thomas-w-smillie-glass-0fef94b93e",
+            "collections/chndm/see-more-items-in-cooper-hewitt-smithsonian-design-museum-collection-16cc4e7c71",
+            "collections/chndm/see-more-items-in-textiles-department-bbcc096ccd",
+            "collections/eepa/see-more-items-in-lynn-mclaren-photographs-aa97158042",
+            "collections/eepa/see-more-items-in-lynn-mclaren-photographs-slides-9bd06e4582",
+            "collections/fsa/see-more-items-in-james-cahill-papers-2b1c52daba",
+            "collections/fsa/see-more-items-in-james-cahill-papers-series-1-biographical-247d2067a0",
+            "collections/fsg/related-online-resources-google-arts-culture-800fd17446",
+            "collections/fsg/see-more-items-in-national-museum-of-asian-art-ea1eb9ba73",
+            "collections/hsfa/see-more-items-in-lisa-chickering-and-jeanne-porterfield-collection-d25fed87e6",
+            "collections/hsfa/see-more-items-in-lisa-chickering-and-jeanne-porterfield-collection-se-e12dd51b62",
+            "collections/naa/see-more-items-in-eugene-irving-knez-papers-ceb21bf064",
+            "collections/nasm/exhibit-station-restoration-hangar-overlook-60fd31ec69",
+            "collections/nasm/location-steven-f-udvar-hazy-center-in-chantilly-va-ced17be5ff",
+            "collections/nasm/see-more-items-in-national-air-and-space-museum-collection-72a0c975fb",
+            "collections/nasmac/see-more-items-in-national-air-and-space-museum-technical-reference-fi-9166e9db79",
+            "collections/nasmac/see-more-items-in-national-air-and-space-museum-technical-reference-fi-df38234f84"
+          ],
+          "seconds": 0.115,
+          "max_rss_mib": 74.922,
+          "stdout_tail": "\ud83d\udce6 all 37 specified files built successfully\ntime taken: 0.111036 seconds\n",
+          "stderr_tail": "",
+          "mode": "targeted",
+          "targets": 37
+        },
+        "search_update": {
+          "command": [
+            "in-process",
+            "update_search.apply"
+          ],
+          "seconds": 0.1728,
+          "changes": {
+            "delete": 10
+          }
+        },
+        "sitemaps": {
+          "command": [
+            "/usr/bin/python3",
+            "/data/projects/subset-faithful/scripts/build_sitemaps.py",
+            "--event",
+            "/data/projects/subset-faithful/generated/bench-events/deladded-10.json",
+            "--pages"
+          ],
+          "seconds": 0.231,
+          "max_rss_mib": 21.25,
+          "stdout_tail": "{\n  \"base\": \"https://smithsonian.lab.nift.dev\",\n  \"mode\": \"incremental\",\n  \"delta\": true,\n  \"events\": 1,\n  \"units\": [],\n  \"pages\": true,\n  \"urls_written\": 11097,\n  \"affected_shards\": 11,\n  \"total_urls\": null,\n  \"sitemap_files\": 1,\n  \"index_bytes\": 210,\n  \"total_bytes\": 163416,\n  \"seconds\": 0.176\n}\n",
+          "stderr_tail": ""
+        }
+      }
+    }
+  },
+  "verify": {
+    "checked": 10,
+    "bad": [],
+    "bad_count": 0,
+    "marker_found": 0
+  },
+  "overlay_after": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 12055690,
+    "overlay_bytes": 144,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 112230,
+    "final_count": 112230,
+    "op_count": 0,
+    "payload_size": 0
+  }
+}

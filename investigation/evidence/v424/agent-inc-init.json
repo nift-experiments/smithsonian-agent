@@ -1,0 +1,33 @@
+{
+  "mode": "agent",
+  "events": 0,
+  "ops": [],
+  "strategy_requested": "auto",
+  "decision": "targeted",
+  "fallback_reasons": [],
+  "changed_shared": [],
+  "affected_names": [],
+  "deleted_names": [],
+  "targets": 0,
+  "seconds": 90.988,
+  "stages": {
+    "nift_build": 90.9695
+  },
+  "stage_rss_mib": {
+    "nift_build": 5411.336
+  },
+  "detail": {
+    "nift_build": {
+      "command": [
+        "/root/bin/nift-v4.24.0",
+        "build"
+      ],
+      "seconds": 90.9695,
+      "max_rss_mib": 5411.336,
+      "stdout_tail": "\u2713 17360055 tracked files are up to date\ntime taken: 90.813763 seconds\n",
+      "stderr_tail": "",
+      "mode": "targeted",
+      "targets": 0
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "label": "resume-90%",
+  "args": [
+    "build"
+  ],
+  "wall_s": 1.157,
+  "cpu_s": 4.06,
+  "peak_rss_kib": 127220,
+  "max_rss_kib": 127220,
+  "exit_code": 0,
+  "built": 10412,
+  "stdout_tail": "rebuild causes:\n  \u21b3 generated output is missing \u2192 10411 files\n  \u21b3 page build metadata is missing \u2192 10412 files\naffected files: collections/acah/see-more-items-in-duke-ellington-collection-series-1-music-manuscripts-64401f1c25, collections/acah/see-more-items-in-duke-ellington-collection-series-1-music-manuscripts-af04dc00dc, collections/acah/see-more-items-in-duke-ellington-collection-series-1-music-manuscripts-c106256025, collections/acah/see-more-items-in-duke-ellington-collection-series-1-music-manuscripts-c427a19f24, collections/acah/see-more-items-in-duke-ellington-collection-series-1-music-manuscripts-c5ef44edb1  +10407 more\n\ud83d\udce6 10412 files rebuilt successfully\ntime taken: 1.123863 seconds\n",
+  "stderr_tail": ""
+}

@@ -1,0 +1,86 @@
+{
+  "label": "100k-faithful-t4-build",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/data/projects/subset-faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 7.4995,
+  "user_s": 19.91,
+  "sys_s": 6.32,
+  "max_rss_kib": 151932,
+  "major_faults": 0,
+  "minor_faults": 50513,
+  "fs_inputs": 312,
+  "fs_outputs": 2390064,
+  "voluntary_ctx": 867,
+  "involuntary_ctx": 65,
+  "swaps": 0,
+  "cpu_s": 26.23,
+  "sampled_peak_tree_rss_kib": 153876,
+  "samples": 148,
+  "stdout_tail": "\ud83d\udce6 112230 files built successfully\ntime taken: 7.466978 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 1611722752,
+    "sampled_peak_bytes": 1595633664,
+    "sampled_peak_anon_kib": 137840,
+    "sampled_peak_file_kib": 1169440,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 102400,
+      "file": 1162514432,
+      "kernel": 250699776,
+      "slab": 250307696,
+      "pagetables": 49152,
+      "pgmajfault": 0,
+      "pgfault": 50584,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 555720704,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 50734,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 8,
+    "sda.write_sectors": 96,
+    "sda.io_ms": 2,
+    "sdb.reads": 39,
+    "sdb.read_sectors": 312,
+    "sdb.writes": 1856,
+    "sdb.write_sectors": 1403424,
+    "sdb.io_ms": 909
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30619888,
+    "Cached": 5936804,
+    "SwapCached": 496,
+    "Dirty": 542708,
+    "Writeback": 0
+  }
+}

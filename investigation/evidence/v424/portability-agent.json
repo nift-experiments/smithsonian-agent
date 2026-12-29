@@ -1,0 +1,369 @@
+{
+  "mode": "agent",
+  "source_project": "/data/projects/subset10-agent",
+  "target": "r/eb/nmnhinvertebratezoology_323336",
+  "modes": {
+    "modified": {
+      "initial_full": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 1.895,
+        "stdout": "\ud83d\udce6 11493 files built successfully\ntime taken: 1.891422 seconds\n",
+        "stderr": ""
+      },
+      "warm_noop": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.122,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.119298 seconds\n",
+        "stderr": ""
+      },
+      "relocated_noop": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.115,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.112658 seconds\n",
+        "stderr": ""
+      },
+      "relocated_target_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build",
+          "r/eb/nmnhinvertebratezoology_323336"
+        ],
+        "rc": 0,
+        "seconds": 0.034,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.031208 seconds\n",
+        "stderr": ""
+      },
+      "relocated_output_hash_matches": true,
+      "mtime_touch": {
+        "files": 11493,
+        "seconds": 0.039
+      },
+      "changed_mtimes_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 1.239,
+        "stdout": "n \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/nmnhinv.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/ofeo-sg.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/sia.json \u2192 1 file\naffected files: r/eb/nmnhinvertebratezoology_323336, r/45/nmnhinvertebratezoology_17340683, r/88/nmnhinvertebratezoology_777457, r/a6/nmnhinvertebratezoology_17341708, r/39/nmnhinvertebratezoology_16322400  +11488 more\n\ud83d\udce6 11493 files rebuilt successfully\ntime taken: 1.233118 seconds\n",
+        "stderr": ""
+      },
+      "changed_mtimes_output_hashes_match": true,
+      "missing_outputs_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.142,
+        "stdout": "built r/00/SIA.FA05-050_refIDd1e8243\n    \u21b3 generated output is missing\nbuilt /\n    \u21b3 generated output is missing\nbuilt about\n    \u21b3 generated output is missing\nbuilt licences\n    \u21b3 generated output is missing\nbuilt developers\n    \u21b3 generated output is missing\n\ud83d\udce6 5 files rebuilt successfully\ntime taken: 0.138758 seconds\n",
+        "stderr": ""
+      },
+      "missing_outputs_restored": true,
+      "removed_cache_files": [
+        ".nift/public/rights.info.json",
+        ".nift/public/about.info.json",
+        ".nift/public/licences.info.json",
+        ".nift/public/u.info.json",
+        ".nift/public/developers.info.json",
+        ".nift/public/search.info.json",
+        ".nift/public/sidecar-cache.bin",
+        ".nift/public/index.info.json"
+      ],
+      "missing_cache_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.126,
+        "stdout": "built /\n    \u21b3 page build metadata is missing\nbuilt u\n    \u21b3 page build metadata is missing\nbuilt search\n    \u21b3 page build metadata is missing\nbuilt about\n    \u21b3 page build metadata is missing\nbuilt rights\n    \u21b3 page build metadata is missing\nbuilt licences\n    \u21b3 page build metadata is missing\nbuilt developers\n    \u21b3 page build metadata is missing\n\ud83d\udce6 7 files rebuilt successfully\ntime taken: 0.122371 seconds\n",
+        "stderr": ""
+      },
+      "missing_cache_target_ok": true,
+      "corrupted_metadata": {
+        "file": ".nift/public/u/nmnhinv.info.json",
+        "rc": 0,
+        "seconds": 0.131,
+        "recovered": true,
+        "stderr_tail": ""
+      },
+      "interrupted_build": {
+        "still_running_at_terminate": true,
+        "rc": 143
+      },
+      "interrupted_recovery_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 1.109,
+        "stdout": "1 file\n  \u21b3 dependency changed: generated/data/routes/u/nmnhinv.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/ofeo-sg.json \u2192 1 file\n  \u21b3 dependency changed: generated/data/routes/u/sia.json \u2192 1 file\naffected files: r/a8/nmnhinvertebratezoology_10274023, r/d6/nmnhinvertebratezoology_10433677, r/15/nmnhinvertebratezoology_10508219, r/3b/nmnhinvertebratezoology_10522828, r/53/nmnhinvertebratezoology_10602188  +10190 more\n\ud83d\udce6 10195 files rebuilt successfully\ntime taken: 1.103156 seconds\n",
+        "stderr": ""
+      },
+      "interrupted_recovery_target_ok": true,
+      "incremental_prepare_recovery": {
+        "marker_ok": true,
+        "restore_ok": true,
+        "update_rc": 0,
+        "revert_rc": 0
+      }
+    },
+    "hash": {
+      "initial_full": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 1.918,
+        "stdout": "\ud83d\udce6 11493 files built successfully\ntime taken: 1.914886 seconds\n",
+        "stderr": ""
+      },
+      "warm_noop": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.496,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.493134 seconds\n",
+        "stderr": ""
+      },
+      "relocated_noop": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.472,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.468576 seconds\n",
+        "stderr": ""
+      },
+      "relocated_target_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build",
+          "r/eb/nmnhinvertebratezoology_323336"
+        ],
+        "rc": 0,
+        "seconds": 0.035,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.032398 seconds\n",
+        "stderr": ""
+      },
+      "relocated_output_hash_matches": true,
+      "mtime_touch": {
+        "files": 11493,
+        "seconds": 0.037
+      },
+      "changed_mtimes_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.485,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.48218 seconds\n",
+        "stderr": ""
+      },
+      "changed_mtimes_output_hashes_match": true,
+      "missing_outputs_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.485,
+        "stdout": "built r/00/SIA.FA05-050_refIDd1e8243\n    \u21b3 generated output is missing\nbuilt /\n    \u21b3 generated output is missing\nbuilt about\n    \u21b3 generated output is missing\nbuilt licences\n    \u21b3 generated output is missing\nbuilt developers\n    \u21b3 generated output is missing\n\ud83d\udce6 5 files rebuilt successfully\ntime taken: 0.482291 seconds\n",
+        "stderr": ""
+      },
+      "missing_outputs_restored": true,
+      "removed_cache_files": [
+        ".nift/public/rights.info.json",
+        ".nift/public/about.info.json",
+        ".nift/public/licences.info.json",
+        ".nift/public/u.info.json",
+        ".nift/public/developers.info.json",
+        ".nift/public/search.info.json",
+        ".nift/public/sidecar-cache.bin",
+        ".nift/public/index.info.json"
+      ],
+      "missing_cache_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.486,
+        "stdout": "built /\n    \u21b3 page build metadata is missing\nbuilt u\n    \u21b3 page build metadata is missing\nbuilt search\n    \u21b3 page build metadata is missing\nbuilt about\n    \u21b3 page build metadata is missing\nbuilt rights\n    \u21b3 page build metadata is missing\nbuilt licences\n    \u21b3 page build metadata is missing\nbuilt developers\n    \u21b3 page build metadata is missing\n\ud83d\udce6 7 files rebuilt successfully\ntime taken: 0.482384 seconds\n",
+        "stderr": ""
+      },
+      "missing_cache_target_ok": true,
+      "corrupted_metadata": {
+        "file": ".nift/templates/institutions.html.hash",
+        "rc": 0,
+        "seconds": 0.477,
+        "recovered": true,
+        "stderr_tail": ""
+      },
+      "interrupted_build": {
+        "still_running_at_terminate": true,
+        "rc": 143
+      },
+      "interrupted_recovery_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.475,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.471739 seconds\n",
+        "stderr": ""
+      },
+      "interrupted_recovery_target_ok": true,
+      "incremental_prepare_recovery": {
+        "marker_ok": true,
+        "restore_ok": true,
+        "update_rc": 0,
+        "revert_rc": 0
+      }
+    },
+    "hybrid": {
+      "initial_full": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build",
+          "--all"
+        ],
+        "rc": 0,
+        "seconds": 1.922,
+        "stdout": "\ud83d\udce6 11493 files built successfully\ntime taken: 1.918744 seconds\n",
+        "stderr": ""
+      },
+      "warm_noop": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.127,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.124456 seconds\n",
+        "stderr": ""
+      },
+      "relocated_noop": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.121,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.118797 seconds\n",
+        "stderr": ""
+      },
+      "relocated_target_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build",
+          "r/eb/nmnhinvertebratezoology_323336"
+        ],
+        "rc": 0,
+        "seconds": 0.034,
+        "stdout": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.031607 seconds\n",
+        "stderr": ""
+      },
+      "relocated_output_hash_matches": true,
+      "mtime_touch": {
+        "files": 11493,
+        "seconds": 0.037
+      },
+      "changed_mtimes_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.203,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.199372 seconds\n",
+        "stderr": ""
+      },
+      "changed_mtimes_output_hashes_match": true,
+      "missing_outputs_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.161,
+        "stdout": "built r/00/SIA.FA05-050_refIDd1e8243\n    \u21b3 generated output is missing\nbuilt /\n    \u21b3 generated output is missing\nbuilt about\n    \u21b3 generated output is missing\nbuilt licences\n    \u21b3 generated output is missing\nbuilt developers\n    \u21b3 generated output is missing\n\ud83d\udce6 5 files rebuilt successfully\ntime taken: 0.157953 seconds\n",
+        "stderr": ""
+      },
+      "missing_outputs_restored": true,
+      "removed_cache_files": [
+        ".nift/public/rights.info.json",
+        ".nift/public/hybrid-refresh.bin",
+        ".nift/public/about.info.json",
+        ".nift/public/licences.info.json",
+        ".nift/public/u.info.json",
+        ".nift/public/developers.info.json",
+        ".nift/public/search.info.json",
+        ".nift/public/sidecar-cache.bin",
+        ".nift/public/index.info.json"
+      ],
+      "missing_cache_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.202,
+        "stdout": "built /\n    \u21b3 page build metadata is missing\nbuilt u\n    \u21b3 page build metadata is missing\nbuilt search\n    \u21b3 page build metadata is missing\nbuilt about\n    \u21b3 page build metadata is missing\nbuilt rights\n    \u21b3 page build metadata is missing\nbuilt licences\n    \u21b3 page build metadata is missing\nbuilt developers\n    \u21b3 page build metadata is missing\n\ud83d\udce6 7 files rebuilt successfully\ntime taken: 0.198992 seconds\n",
+        "stderr": ""
+      },
+      "missing_cache_target_ok": true,
+      "corrupted_metadata": {
+        "file": ".nift/templates/institutions.html.hash",
+        "rc": 0,
+        "seconds": 0.155,
+        "recovered": true,
+        "stderr_tail": ""
+      },
+      "interrupted_build": {
+        "still_running_at_terminate": false,
+        "rc": 0
+      },
+      "interrupted_recovery_build": {
+        "cmd": [
+          "/root/bin/nift-v4.24.0",
+          "build"
+        ],
+        "rc": 0,
+        "seconds": 0.164,
+        "stdout": "\u2713 11493 tracked files are up to date\ntime taken: 0.161063 seconds\n",
+        "stderr": ""
+      },
+      "interrupted_recovery_target_ok": true,
+      "incremental_prepare_recovery": {
+        "marker_ok": true,
+        "restore_ok": true,
+        "update_rc": 0,
+        "revert_rc": 0
+      }
+    }
+  },
+  "generated": "2026-12-29T02:51:08Z"
+}

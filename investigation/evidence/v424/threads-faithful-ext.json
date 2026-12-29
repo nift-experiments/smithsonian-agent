@@ -1,0 +1,177 @@
+{
+  "project": "/data/projects/subset-faithful",
+  "nift": "/root/bin/nift-v4.24.0",
+  "threads": {
+    "1": {
+      "build": {
+        "wall_s": 23.5577,
+        "user_s": 18.86,
+        "sys_s": 4.81,
+        "cpu_s": 23.67,
+        "max_rss_kib": 181256,
+        "major_faults": 0,
+        "minor_faults": 51097,
+        "fs_inputs": 0,
+        "fs_outputs": 2390048
+      },
+      "noop": [
+        {
+          "wall_s": 0.3561,
+          "user_s": 0.07,
+          "sys_s": 0.21,
+          "cpu_s": 0.28,
+          "max_rss_kib": 32184,
+          "major_faults": 0,
+          "minor_faults": 1294,
+          "fs_inputs": 0,
+          "fs_outputs": 16
+        }
+      ],
+      "status": {
+        "wall_s": 0.304,
+        "user_s": 0.08,
+        "sys_s": 0.2,
+        "cpu_s": 0.28,
+        "max_rss_kib": 31968
+      },
+      "output_files": 112230
+    },
+    "12": {
+      "build": {
+        "wall_s": 5.8803,
+        "user_s": 27.12,
+        "sys_s": 10.0,
+        "cpu_s": 37.12,
+        "max_rss_kib": 127656,
+        "major_faults": 0,
+        "minor_faults": 38617,
+        "fs_inputs": 32,
+        "fs_outputs": 2390104
+      },
+      "noop": [
+        {
+          "wall_s": 0.1529,
+          "user_s": 0.16,
+          "sys_s": 0.41,
+          "cpu_s": 0.57,
+          "max_rss_kib": 40032,
+          "major_faults": 0,
+          "minor_faults": 2857,
+          "fs_inputs": 0,
+          "fs_outputs": 16
+        }
+      ],
+      "status": {
+        "wall_s": 0.1525,
+        "user_s": 0.16,
+        "sys_s": 0.45,
+        "cpu_s": 0.61,
+        "max_rss_kib": 39944
+      },
+      "output_files": 112230
+    },
+    "16": {
+      "build": {
+        "wall_s": 5.8882,
+        "user_s": 26.58,
+        "sys_s": 10.13,
+        "cpu_s": 36.71,
+        "max_rss_kib": 126152,
+        "major_faults": 0,
+        "minor_faults": 38286,
+        "fs_inputs": 16,
+        "fs_outputs": 2390120
+      },
+      "noop": [
+        {
+          "wall_s": 0.1524,
+          "user_s": 0.15,
+          "sys_s": 0.49,
+          "cpu_s": 0.64,
+          "max_rss_kib": 44380,
+          "major_faults": 0,
+          "minor_faults": 3415,
+          "fs_inputs": 0,
+          "fs_outputs": 16
+        }
+      ],
+      "status": {
+        "wall_s": 0.1529,
+        "user_s": 0.18,
+        "sys_s": 0.45,
+        "cpu_s": 0.63,
+        "max_rss_kib": 44564
+      },
+      "output_files": 112230
+    },
+    "24": {
+      "build": {
+        "wall_s": 5.9489,
+        "user_s": 26.5,
+        "sys_s": 10.5,
+        "cpu_s": 37.0,
+        "max_rss_kib": 122640,
+        "major_faults": 0,
+        "minor_faults": 38014,
+        "fs_inputs": 0,
+        "fs_outputs": 2390144
+      },
+      "noop": [
+        {
+          "wall_s": 0.1536,
+          "user_s": 0.18,
+          "sys_s": 0.48,
+          "cpu_s": 0.66,
+          "max_rss_kib": 50156,
+          "major_faults": 0,
+          "minor_faults": 4544,
+          "fs_inputs": 0,
+          "fs_outputs": 16
+        }
+      ],
+      "status": {
+        "wall_s": 0.1523,
+        "user_s": 0.16,
+        "sys_s": 0.48,
+        "cpu_s": 0.64,
+        "max_rss_kib": 49676
+      },
+      "output_files": 112230
+    },
+    "32": {
+      "build": {
+        "wall_s": 5.8892,
+        "user_s": 26.06,
+        "sys_s": 11.0,
+        "cpu_s": 37.06,
+        "max_rss_kib": 125220,
+        "major_faults": 0,
+        "minor_faults": 39058,
+        "fs_inputs": 0,
+        "fs_outputs": 2390168
+      },
+      "noop": [
+        {
+          "wall_s": 0.1539,
+          "user_s": 0.17,
+          "sys_s": 0.48,
+          "cpu_s": 0.65,
+          "max_rss_kib": 55540,
+          "major_faults": 0,
+          "minor_faults": 5678,
+          "fs_inputs": 0,
+          "fs_outputs": 16
+        }
+      ],
+      "status": {
+        "wall_s": 0.1525,
+        "user_s": 0.14,
+        "sys_s": 0.5,
+        "cpu_s": 0.64,
+        "max_rss_kib": 55400
+      },
+      "output_files": 112230
+    }
+  },
+  "generated": "2026-12-29T01:51:11Z"
+}

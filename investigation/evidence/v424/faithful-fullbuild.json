@@ -1,0 +1,93 @@
+{
+  "label": "faithful-fullbuild",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 4465.4924,
+  "user_s": 5178.14,
+  "sys_s": 2460.56,
+  "max_rss_kib": 15549164,
+  "major_faults": 27613,
+  "minor_faults": 8907860,
+  "fs_inputs": 210021424,
+  "fs_outputs": 407510624,
+  "voluntary_ctx": 21273654,
+  "involuntary_ctx": 19696,
+  "swaps": 0,
+  "cpu_s": 7638.7,
+  "sampled_peak_tree_rss_kib": 16021856,
+  "samples": 88256,
+  "stdout_tail": "\ud83d\udce6 17501234 files built successfully\ntime taken: 4464.752457 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 25495093248,
+    "sampled_peak_bytes": 25493487616,
+    "sampled_peak_anon_kib": 15539384,
+    "sampled_peak_file_kib": 11865564,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 4843106304,
+      "kernel": 2082627584,
+      "slab": 2082606168,
+      "pagetables": 0,
+      "pgmajfault": 27590,
+      "pgfault": 8935573,
+      "workingset_refault_file": 932265,
+      "workingset_refault_anon": 1262,
+      "file_dirty": 28672,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 29809,
+    "pgfault": 9955247,
+    "pgsteal_kswapd": 80506190,
+    "pgsteal_direct": 1392382,
+    "pgscan_kswapd": 81505962,
+    "pgscan_direct": 1517459,
+    "workingset_refault_file": 948556,
+    "workingset_refault_anon": 1268,
+    "workingset_activate_file": 846647,
+    "workingset_activate_anon": 74
+  },
+  "disk_delta": {
+    "sda.reads": 8282,
+    "sda.read_sectors": 464240,
+    "sda.writes": 7311,
+    "sda.write_sectors": 137784,
+    "sda.io_ms": 13733,
+    "sdc.reads": 35749,
+    "sdc.read_sectors": 870968,
+    "sdc.writes": 5296,
+    "sdc.write_sectors": 1033456,
+    "sdc.io_ms": 18935,
+    "sdb.reads": 18214584,
+    "sdb.read_sectors": 216984008,
+    "sdb.writes": 1639021,
+    "sdb.write_sectors": 504416288,
+    "sdb.io_ms": 4184499
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30625000,
+    "Cached": 4757344,
+    "SwapCached": 2964,
+    "Dirty": 44,
+    "Writeback": 4
+  }
+}

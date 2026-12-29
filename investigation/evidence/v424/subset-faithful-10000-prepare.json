@@ -1,0 +1,90 @@
+{
+  "label": "subset-faithful-10000-prepare",
+  "cmd": [
+    "/usr/bin/python3",
+    "/data/projects/subset10-faithful/scripts/prepare.py",
+    "--raw",
+    "/data/subsets/raw-10k",
+    "--workers",
+    "8"
+  ],
+  "cwd": "/data/projects/subset10-faithful",
+  "env": {
+    "GOGC": "400",
+    "SMITHSONIAN_AUTO_DUPLICATES": "0"
+  },
+  "rc": 0,
+  "wall_s": 1.8192,
+  "user_s": 2.24,
+  "sys_s": 0.65,
+  "max_rss_kib": 234112,
+  "major_faults": 39,
+  "minor_faults": 109925,
+  "fs_inputs": 75200,
+  "fs_outputs": 150304,
+  "voluntary_ctx": 4410,
+  "involuntary_ctx": 64,
+  "swaps": 0,
+  "cpu_s": 2.89,
+  "sampled_peak_tree_rss_kib": 236300,
+  "samples": 36,
+  "stdout_tail": "",
+  "stderr_tail": "prepared 11483 records, 2558 collection pages in 1.3s\n",
+  "cgroup": {
+    "peak_bytes": 377946112,
+    "sampled_peak_bytes": 375062528,
+    "sampled_peak_anon_kib": 232652,
+    "sampled_peak_file_kib": 110484,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 102400,
+      "file": 115511296,
+      "kernel": 23224320,
+      "slab": 22559008,
+      "pagetables": 49152,
+      "pgmajfault": 34,
+      "pgfault": 110035,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 72368128,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 34,
+    "pgfault": 110349,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.reads": 1063,
+    "sda.read_sectors": 22368,
+    "sda.writes": 223,
+    "sda.write_sectors": 2824,
+    "sda.io_ms": 87,
+    "sdb.reads": 118,
+    "sdb.read_sectors": 52832,
+    "sdb.io_ms": 186
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30821332,
+    "Cached": 3630988,
+    "SwapCached": 1808,
+    "Dirty": 103304,
+    "Writeback": 0
+  }
+}

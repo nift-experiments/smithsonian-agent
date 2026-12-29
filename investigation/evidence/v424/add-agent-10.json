@@ -1,0 +1,199 @@
+{
+  "project": "/data/projects/subset-agent",
+  "mode": "agent",
+  "op": "add",
+  "count": 10,
+  "generated": "2026-12-29T02:55:55Z",
+  "overlay_before": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 8608402,
+    "overlay_bytes": 144,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 101167,
+    "final_count": 101167,
+    "op_count": 0,
+    "payload_size": 0
+  },
+  "marker": "BULKADD-10-1798512955",
+  "incremental": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/subset-agent/scripts/incremental.py",
+      "--event",
+      "/data/projects/subset-agent/generated/bench-events/add-10.json",
+      "--report-out",
+      "/data/projects/subset-agent/generated/bench-inc-add-10.json"
+    ],
+    "rc": 0,
+    "wall_s": 0.595,
+    "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 27,\n  \"seconds\": 0.556,\n  \"stages\": {\n    \"prepare\": 0.1025,\n    \"tracking_registry\": 0.021,\n    \"nift_build\": 0.0938,\n    \"search_update\": 0.2692,\n    \"sitemaps\": 0.0665\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 30.5,\n    \"tracking_registry\": 18.375,\n    \"nift_build\": 59.539,\n    \"search_update\": null,\n    \"sitemaps\": 20.25\n  }\n}\n",
+    "stderr_tail": "",
+    "event_file_bytes": 60392,
+    "report": {
+      "mode": "agent",
+      "events": 10,
+      "ops": [
+        "add"
+      ],
+      "strategy_requested": "auto",
+      "decision": "targeted",
+      "fallback_reasons": [],
+      "changed_shared": [],
+      "affected_names": [
+        "r/6e/benchadd.agent.10.1798512955.0",
+        "r/01/benchadd.agent.10.1798512955.1",
+        "r/48/benchadd.agent.10.1798512955.2",
+        "r/db/benchadd.agent.10.1798512955.3",
+        "r/ba/benchadd.agent.10.1798512955.4",
+        "r/4d/benchadd.agent.10.1798512955.5",
+        "r/94/benchadd.agent.10.1798512955.6",
+        "r/27/benchadd.agent.10.1798512955.7",
+        "r/d6/benchadd.agent.10.1798512955.8",
+        "r/69/benchadd.agent.10.1798512955.9",
+        "about",
+        "developers",
+        "/",
+        "licences",
+        "rights",
+        "search",
+        "u",
+        "u/aag",
+        "u/acah",
+        "u/chndm",
+        "u/eepa",
+        "u/fsa",
+        "u/fsg",
+        "u/hsfa",
+        "u/naa",
+        "u/nasm",
+        "u/nasmac"
+      ],
+      "deleted_names": [],
+      "targets": 27,
+      "seconds": 0.556,
+      "stages": {
+        "prepare": 0.1025,
+        "tracking_registry": 0.021,
+        "nift_build": 0.0938,
+        "search_update": 0.2692,
+        "sitemaps": 0.0665
+      },
+      "stage_rss_mib": {
+        "prepare": 30.5,
+        "tracking_registry": 18.375,
+        "nift_build": 59.539,
+        "search_update": null,
+        "sitemaps": 20.25
+      },
+      "detail": {
+        "prepare": {
+          "command": [
+            "/data/projects/subset-agent/.build/prepare-go",
+            "--root",
+            "/data/projects/subset-agent",
+            "--mode",
+            "agent",
+            "--changed",
+            "/data/projects/subset-agent/generated/bench-events/add-10.json"
+          ],
+          "seconds": 0.1025,
+          "max_rss_mib": 30.5,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "track",
+            "--batch",
+            "/data/projects/subset-agent/generated/tracked-batch.jsonl"
+          ],
+          "seconds": 0.021,
+          "max_rss_mib": 18.375,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "nift_build": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "build",
+            "r/6e/benchadd.agent.10.1798512955.0",
+            "r/01/benchadd.agent.10.1798512955.1",
+            "r/48/benchadd.agent.10.1798512955.2",
+            "r/db/benchadd.agent.10.1798512955.3",
+            "r/ba/benchadd.agent.10.1798512955.4",
+            "r/4d/benchadd.agent.10.1798512955.5",
+            "r/94/benchadd.agent.10.1798512955.6",
+            "r/27/benchadd.agent.10.1798512955.7",
+            "r/d6/benchadd.agent.10.1798512955.8",
+            "r/69/benchadd.agent.10.1798512955.9",
+            "about",
+            "developers",
+            "/",
+            "licences",
+            "rights",
+            "search",
+            "u",
+            "u/aag",
+            "u/acah",
+            "u/chndm",
+            "u/eepa",
+            "u/fsa",
+            "u/fsg",
+            "u/hsfa",
+            "u/naa",
+            "u/nasm",
+            "u/nasmac"
+          ],
+          "seconds": 0.0938,
+          "max_rss_mib": 59.539,
+          "stdout_tail": "\ud83d\udce6 all 27 specified files built successfully\ntime taken: 0.090271 seconds\n",
+          "stderr_tail": "",
+          "mode": "targeted",
+          "targets": 27
+        },
+        "search_update": {
+          "command": [
+            "in-process",
+            "update_search.apply"
+          ],
+          "seconds": 0.2692,
+          "changes": {
+            "add": 10
+          }
+        },
+        "sitemaps": {
+          "command": [
+            "/usr/bin/python3",
+            "/data/projects/subset-agent/scripts/build_sitemaps.py",
+            "--event",
+            "/data/projects/subset-agent/generated/bench-events/add-10.json",
+            "--pages"
+          ],
+          "seconds": 0.0665,
+          "max_rss_mib": 20.25,
+          "stdout_tail": "{\n  \"base\": \"https://smithsonian-agent.lab.nift.dev\",\n  \"mode\": \"incremental\",\n  \"delta\": true,\n  \"events\": 1,\n  \"units\": [],\n  \"pages\": true,\n  \"urls_written\": 44,\n  \"affected_shards\": 11,\n  \"total_urls\": null,\n  \"sitemap_files\": 11,\n  \"index_bytes\": 1175,\n  \"total_bytes\": 2129,\n  \"seconds\": 0.013\n}\n",
+          "stderr_tail": ""
+        }
+      }
+    }
+  },
+  "verify": {
+    "checked": 10,
+    "bad": [],
+    "bad_count": 0,
+    "marker_found": 10
+  },
+  "overlay_after": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 8609332,
+    "overlay_bytes": 1024,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 101167,
+    "final_count": 101177,
+    "op_count": 10,
+    "payload_size": 880
+  }
+}

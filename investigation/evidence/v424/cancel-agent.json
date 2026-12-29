@@ -1,0 +1,276 @@
+{
+  "project": "/data/projects/subset-agent",
+  "nift": "/root/bin/nift-v4.24.0",
+  "tag": "100k-agent",
+  "points": {
+    "10%": {
+      "cancel": {
+        "fraction": 0.1,
+        "wall_s": 0.774,
+        "signal_to_exit_ms": 119.4,
+        "peak_rss_kib": 70556,
+        "exit_code": 143,
+        "progress_done": 10483,
+        "progress_total": 101167,
+        "summary_completed": 10487,
+        "summary_remaining": 90680,
+        "stdout_tail": "\r  \u280b building 4209/101167  4%\r  \u2819 building 7234/101167  7%\r  \u2839 building 10483/101167  10%\rwarning: Cancelling build safely...\r\n\r\n10487 pages completed.\r\n90680 pages remaining.\r\n\r\nBuild state saved successfully.\r\nRun nift build to continue.\r\ntime taken: 0.766988 seconds\r\n",
+        "stderr_tail": "",
+        "failed_count": 0,
+        "pending_count": 0,
+        "failed_list_bytes": 0,
+        "metadata_before": 8608710,
+        "metadata_after_cancel": 25883502,
+        "marker_exists": false
+      },
+      "resume": {
+        "label": "resume-10%",
+        "args": [
+          "build"
+        ],
+        "wall_s": 4.065,
+        "cpu_s": 25.127,
+        "peak_rss_kib": 158924,
+        "max_rss_kib": 158924,
+        "exit_code": 0,
+        "built": 90680,
+        "stdout_tail": "rebuild causes:\n  \u21b3 generated output is missing \u2192 90678 files\n  \u21b3 page build metadata is missing \u2192 90680 files\naffected files: r/7b/nmah_1572758, r/43/nmah_1550857, r/48/nmah_1567397, r/15/nmah_1542005, r/7f/nmah_1532004  +90675 more\n\ud83d\udce6 90680 files rebuilt successfully\ntime taken: 4.02794 seconds\n",
+        "stderr_tail": "",
+        "metadata_after_resume": 39037698
+      },
+      "actual_rebuilt": 90680,
+      "pages_preserved": 10487,
+      "pages_pending": 0,
+      "unnecessary_rebuilt": 90680,
+      "combined_s": 4.839,
+      "overhead_vs_full_s": -1.49,
+      "noop": {
+        "label": "noop-10%",
+        "args": [
+          "build"
+        ],
+        "wall_s": 0.101,
+        "cpu_s": 0.361,
+        "peak_rss_kib": 31504,
+        "max_rss_kib": 31504,
+        "exit_code": 0,
+        "built": 0,
+        "stdout_tail": "\u2713 101167 tracked files are up to date\ntime taken: 0.096565 seconds\n",
+        "stderr_tail": ""
+      },
+      "targeted": {
+        "label": "targeted-10%",
+        "args": [
+          "build",
+          "r/48/AAG.BED_ref223"
+        ],
+        "wall_s": 0.05,
+        "cpu_s": 0.005,
+        "peak_rss_kib": 14720,
+        "max_rss_kib": 14720,
+        "exit_code": 0,
+        "built": 1,
+        "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.005983 seconds\n",
+        "stderr_tail": ""
+      },
+      "failed_list_cleared": true,
+      "marker_after_resume": false,
+      "metadata_after_resume": 39037698
+    },
+    "50%": {
+      "cancel": {
+        "fraction": 0.5,
+        "wall_s": 4.689,
+        "signal_to_exit_ms": 230.3,
+        "peak_rss_kib": 85708,
+        "exit_code": 143,
+        "progress_done": 51039,
+        "progress_total": 101167,
+        "summary_completed": 51031,
+        "summary_remaining": 50136,
+        "stdout_tail": "\r  \u280b building 1857/101167  1%\r  \u2819 building 3077/101167  3%\r  \u2839 building 4434/101167  4%\r  \u2838 building 6021/101167  5%\r  \u283c building 7984/101167  7%\r  \u2834 building 9240/101167  9%\r  \u2826 building 10559/101167  10%\r  \u2827 building 11338/101167  11%\r  \u2807 building 12792/101167  12%\r  \u280f building 13570/101167  13%\r  \u280b building 15093/101167  14%\r  \u2819 building 16132/101167  15%\r  \u2839 building 17766/101167  17%\r  \u2838 building 19050/101167  18%\r  \u283c building 20439/101167  20%\r  \u2834 building 21336/101167  21%\r  \u2826 building 22601/101167  22%\r  \u2827 building 23875/101167  23%\r  \u2807 building 25125/101167  24%\r  \u280f building 26419/101167  26%\r  \u280b building 27441/101167  27%\r  \u2819 building 28489/101167  28%\r  \u2839 building 29052/101167  28%\r  \u2838 building 29791/101167  29%\r  \u283c building 30860/101167  30%\r  \u2834 building 31859/101167  31%\r  \u2826 building 32602/101167  32%\r  \u2827 building 34460/101167  34%\r  \u2807 building 36262/101167  35%\r  \u280f building 37976/101167  37%\r  \u280b building 39062/101167  38%\r  \u2819 building 40051/101167  39%\r  \u2839 building 41311/101167  40%\r  \u2838 building 42606/101167  42%\r  \u283c building 43660/101167  43%\r  \u2834 building 45139/101167  44%\r  \u2826 building 46572/101167  46%\r  \u2827 building 47922/101167  47%\r  \u2807 building 49071/101167  48%\r  \u280f building 50117/101167  49%\r  \u280b building 51028/101167  50%\r  \u2819 building 51039/101167  50%\rwarning: Cancelling build safely...\r\n\r\n51031 pages completed.\r\n50136 pages remaining.\r\n\r\nBuild state saved successfully.\r\nRun nift build to continue.\r\ntime taken: 4.682164 seconds\r\n",
+        "stderr_tail": "",
+        "failed_count": 0,
+        "pending_count": 0,
+        "failed_list_bytes": 0,
+        "metadata_before": 8608710,
+        "metadata_after_cancel": 31276254,
+        "marker_exists": false
+      },
+      "resume": {
+        "label": "resume-50%",
+        "args": [
+          "build"
+        ],
+        "wall_s": 7.471,
+        "cpu_s": 16.302,
+        "peak_rss_kib": 121232,
+        "max_rss_kib": 121232,
+        "exit_code": 0,
+        "built": 50136,
+        "stdout_tail": "rebuild causes:\n  \u21b3 generated output is missing \u2192 50135 files\n  \u21b3 page build metadata is missing \u2192 50136 files\naffected files: r/f8/nmnhvz_6398016, r/d4/nmnhvz_6398056, r/38/nmnhvz_6398720, r/b7/nmnhvz_6430058, r/96/nmnhvz_6433715  +50131 more\n\ud83d\udce6 50136 files rebuilt successfully\ntime taken: 7.45644 seconds\n",
+        "stderr_tail": "",
+        "metadata_after_resume": 39037698
+      },
+      "actual_rebuilt": 50136,
+      "pages_preserved": 51031,
+      "pages_pending": 0,
+      "unnecessary_rebuilt": 50136,
+      "combined_s": 12.16,
+      "overhead_vs_full_s": 5.831,
+      "noop": {
+        "label": "noop-50%",
+        "args": [
+          "build"
+        ],
+        "wall_s": 0.152,
+        "cpu_s": 0.362,
+        "peak_rss_kib": 31344,
+        "max_rss_kib": 31344,
+        "exit_code": 0,
+        "built": 0,
+        "stdout_tail": "\u2713 101167 tracked files are up to date\ntime taken: 0.121319 seconds\n",
+        "stderr_tail": ""
+      },
+      "targeted": {
+        "label": "targeted-50%",
+        "args": [
+          "build",
+          "r/48/AAG.BED_ref223"
+        ],
+        "wall_s": 0.051,
+        "cpu_s": 0.005,
+        "peak_rss_kib": 14720,
+        "max_rss_kib": 14720,
+        "exit_code": 0,
+        "built": 1,
+        "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.005848 seconds\n",
+        "stderr_tail": ""
+      },
+      "failed_list_cleared": true,
+      "marker_after_resume": false,
+      "metadata_after_resume": 39037698
+    },
+    "90%": {
+      "cancel": {
+        "fraction": 0.9,
+        "wall_s": 3.73,
+        "signal_to_exit_ms": 369.0,
+        "peak_rss_kib": 107528,
+        "exit_code": 143,
+        "progress_done": 92419,
+        "progress_total": 101167,
+        "summary_completed": 92411,
+        "summary_remaining": 8756,
+        "stdout_tail": "\r  \u280b building 4377/101167  4%\r  \u2819 building 7443/101167  7%\r  \u2839 building 10724/101167  10%\r  \u2838 building 14042/101167  13%\r  \u283c building 17331/101167  17%\r  \u2834 building 20641/101167  20%\r  \u2826 building 23674/101167  23%\r  \u2827 building 26644/101167  26%\r  \u2807 building 29552/101167  29%\r  \u280f building 32493/101167  32%\r  \u280b building 35391/101167  34%\r  \u2819 building 38309/101167  37%\r  \u2839 building 41220/101167  40%\r  \u2838 building 44207/101167  43%\r  \u283c building 47262/101167  46%\r  \u2834 building 50324/101167  49%\r  \u2826 building 53386/101167  52%\r  \u2827 building 56537/101167  55%\r  \u2807 building 59655/101167  58%\r  \u280f building 62746/101167  62%\r  \u280b building 65949/101167  65%\r  \u2819 building 68732/101167  67%\r  \u2839 building 71375/101167  70%\r  \u2838 building 74444/101167  73%\r  \u283c building 77572/101167  76%\r  \u2834 building 80601/101167  79%\r  \u2826 building 83626/101167  82%\r  \u2827 building 86400/101167  85%\r  \u2807 building 89222/101167  88%\r  \u280f building 92406/101167  91%\r  \u280b building 92419/101167  91%\r  \u2819 building 92419/101167  91%\rwarning: Cancelling build safely...\r\n\r\n92411 pages completed.\r\n8756 pages remaining.\r\n\r\nBuild state saved successfully.\r\nRun nift build to continue.\r\ntime taken: 3.722548 seconds\r\n",
+        "stderr_tail": "",
+        "failed_count": 0,
+        "pending_count": 0,
+        "failed_list_bytes": 0,
+        "metadata_before": 8608710,
+        "metadata_after_cancel": 37834102,
+        "marker_exists": false
+      },
+      "resume": {
+        "label": "resume-90%",
+        "args": [
+          "build"
+        ],
+        "wall_s": 1.054,
+        "cpu_s": 4.095,
+        "peak_rss_kib": 105440,
+        "max_rss_kib": 105440,
+        "exit_code": 0,
+        "built": 8756,
+        "stdout_tail": "rebuild causes:\n  \u21b3 generated output is missing \u2192 8754 files\n  \u21b3 page build metadata is missing \u2192 8756 files\naffected files: r/65/SIA.FA05-298_refIDd1e851, r/34/SIA.FA95-007_refIDd1e4530, r/63/SIA.FA20-031_refIDd1e420, r/27/SIA.FARU7451_refIDd1e4270, r/a0/SIA.FA84-025_refIDd1e514  +8751 more\n\ud83d\udce6 8756 files rebuilt successfully\ntime taken: 1.047688 seconds\n",
+        "stderr_tail": "",
+        "metadata_after_resume": 39037586
+      },
+      "actual_rebuilt": 8756,
+      "pages_preserved": 92411,
+      "pages_pending": 0,
+      "unnecessary_rebuilt": 8756,
+      "combined_s": 4.784,
+      "overhead_vs_full_s": -1.545,
+      "noop": {
+        "label": "noop-90%",
+        "args": [
+          "build"
+        ],
+        "wall_s": 0.152,
+        "cpu_s": 0.381,
+        "peak_rss_kib": 31492,
+        "max_rss_kib": 31492,
+        "exit_code": 0,
+        "built": 0,
+        "stdout_tail": "\u2713 101167 tracked files are up to date\ntime taken: 0.11171 seconds\n",
+        "stderr_tail": ""
+      },
+      "targeted": {
+        "label": "targeted-90%",
+        "args": [
+          "build",
+          "r/48/AAG.BED_ref223"
+        ],
+        "wall_s": 0.051,
+        "cpu_s": 0.006,
+        "peak_rss_kib": 14720,
+        "max_rss_kib": 14720,
+        "exit_code": 0,
+        "built": 1,
+        "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.009093 seconds\n",
+        "stderr_tail": ""
+      },
+      "failed_list_cleared": true,
+      "marker_after_resume": false,
+      "metadata_after_resume": 39037586
+    }
+  },
+  "generated": "2026-12-29T02:17:00Z",
+  "uninterrupted_full": {
+    "label": "uninterrupted-full",
+    "args": [
+      "build",
+      "--all"
+    ],
+    "wall_s": 6.329,
+    "cpu_s": 27.641,
+    "peak_rss_kib": 104764,
+    "max_rss_kib": 104764,
+    "exit_code": 0,
+    "built": 101167,
+    "stdout_tail": "\ud83d\udce6 101167 files built successfully\ntime taken: 6.316687 seconds\n",
+    "stderr_tail": ""
+  },
+  "metadata_after_full": 39037586,
+  "target": "r/48/AAG.BED_ref223",
+  "full_noop": {
+    "label": "full-noop",
+    "args": [
+      "build"
+    ],
+    "wall_s": 0.151,
+    "cpu_s": 0.369,
+    "peak_rss_kib": 31924,
+    "max_rss_kib": 31924,
+    "exit_code": 0,
+    "built": 0,
+    "stdout_tail": "\u2713 101167 tracked files are up to date\ntime taken: 0.098491 seconds\n",
+    "stderr_tail": ""
+  },
+  "full_targeted": {
+    "label": "full-targeted",
+    "args": [
+      "build",
+      "r/48/AAG.BED_ref223"
+    ],
+    "wall_s": 0.051,
+    "cpu_s": 0.005,
+    "peak_rss_kib": 14720,
+    "max_rss_kib": 14720,
+    "exit_code": 0,
+    "built": 1,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.008579 seconds\n",
+    "stderr_tail": ""
+  }
+}

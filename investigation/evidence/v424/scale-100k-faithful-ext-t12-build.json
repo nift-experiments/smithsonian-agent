@@ -1,0 +1,86 @@
+{
+  "label": "100k-faithful-ext-t12-build",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/data/projects/subset-faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 5.8803,
+  "user_s": 27.12,
+  "sys_s": 10.0,
+  "max_rss_kib": 127656,
+  "major_faults": 0,
+  "minor_faults": 38617,
+  "fs_inputs": 32,
+  "fs_outputs": 2390104,
+  "voluntary_ctx": 32253,
+  "involuntary_ctx": 8822,
+  "swaps": 0,
+  "cpu_s": 37.12,
+  "sampled_peak_tree_rss_kib": 129660,
+  "samples": 116,
+  "stdout_tail": "\ud83d\udce6 112230 files built successfully\ntime taken: 5.848066 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 1597149184,
+    "sampled_peak_bytes": 1563856896,
+    "sampled_peak_anon_kib": 117704,
+    "sampled_peak_file_kib": 1163844,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 102400,
+      "file": 1136746496,
+      "kernel": 249192448,
+      "slab": 248737664,
+      "pagetables": 49152,
+      "pgmajfault": 0,
+      "pgfault": 38687,
+      "workingset_refault_file": 4,
+      "workingset_refault_anon": 0,
+      "file_dirty": 564060160,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 38842,
+    "pgsteal_kswapd": 80113,
+    "pgsteal_direct": 67,
+    "pgscan_kswapd": 80113,
+    "pgscan_direct": 67,
+    "workingset_refault_file": 4,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 4,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 10,
+    "sda.write_sectors": 160,
+    "sda.io_ms": 1,
+    "sdb.reads": 1,
+    "sdb.read_sectors": 32,
+    "sdb.writes": 831,
+    "sdb.write_sectors": 1345896,
+    "sdb.io_ms": 705
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 31046140,
+    "Cached": 5635032,
+    "SwapCached": 496,
+    "Dirty": 585448,
+    "Writeback": 0
+  }
+}

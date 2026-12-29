@@ -1,0 +1,166 @@
+{
+  "project": "/data/projects/subset-faithful",
+  "mode": "faithful",
+  "op": "delete-added",
+  "count": 1,
+  "generated": "2026-12-29T02:54:49Z",
+  "overlay_before": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 12054574,
+    "overlay_bytes": 249,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 112230,
+    "final_count": 112231,
+    "op_count": 1,
+    "payload_size": 105
+  },
+  "incremental": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/subset-faithful/scripts/incremental.py",
+      "--event",
+      "/data/projects/subset-faithful/generated/bench-events/deladded-1.json",
+      "--report-out",
+      "/data/projects/subset-faithful/generated/bench-inc-deladded-1.json"
+    ],
+    "rc": 0,
+    "wall_s": 0.52,
+    "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.48,\n  \"stages\": {\n    \"prepare\": 0.0846,\n    \"tracking_registry\": 0.0439,\n    \"nift_build\": 0.1058,\n    \"search_update\": 0.0299,\n    \"sitemaps\": 0.2127\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 33.5,\n    \"tracking_registry\": 18.125,\n    \"nift_build\": 74.195,\n    \"search_update\": null,\n    \"sitemaps\": 21.0\n  }\n}\n",
+    "stderr_tail": "",
+    "event_file_bytes": 70,
+    "report": {
+      "mode": "faithful",
+      "events": 1,
+      "ops": [
+        "delete"
+      ],
+      "strategy_requested": "auto",
+      "decision": "targeted",
+      "fallback_reasons": [],
+      "changed_shared": [],
+      "affected_names": [
+        "about",
+        "developers",
+        "/",
+        "institutions",
+        "institutions/aag",
+        "licences",
+        "rights",
+        "search",
+        "collections/aag/see-more-items-in-bedman-brothers-company-records-b51236c927",
+        "collections/aag/see-more-items-in-bedman-brothers-company-records-series-1-business-re-f3b2e22f3e"
+      ],
+      "deleted_names": [
+        "object/aag/benchadd.faithful.1.1798512853.0"
+      ],
+      "targets": 10,
+      "seconds": 0.48,
+      "stages": {
+        "prepare": 0.0846,
+        "tracking_registry": 0.0439,
+        "nift_build": 0.1058,
+        "search_update": 0.0299,
+        "sitemaps": 0.2127
+      },
+      "stage_rss_mib": {
+        "prepare": 33.5,
+        "tracking_registry": 18.125,
+        "nift_build": 74.195,
+        "search_update": null,
+        "sitemaps": 21.0
+      },
+      "detail": {
+        "prepare": {
+          "command": [
+            "/data/projects/subset-faithful/.build/prepare-go",
+            "--root",
+            "/data/projects/subset-faithful",
+            "--mode",
+            "faithful",
+            "--changed",
+            "/data/projects/subset-faithful/generated/bench-events/deladded-1.json"
+          ],
+          "seconds": 0.0846,
+          "max_rss_mib": 33.5,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "track",
+            "--batch",
+            "/data/projects/subset-faithful/generated/tracked-batch.jsonl"
+          ],
+          "seconds": 0.0439,
+          "max_rss_mib": 18.125,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "nift_build": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "build",
+            "about",
+            "developers",
+            "/",
+            "institutions",
+            "institutions/aag",
+            "licences",
+            "rights",
+            "search",
+            "collections/aag/see-more-items-in-bedman-brothers-company-records-b51236c927",
+            "collections/aag/see-more-items-in-bedman-brothers-company-records-series-1-business-re-f3b2e22f3e"
+          ],
+          "seconds": 0.1058,
+          "max_rss_mib": 74.195,
+          "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.101513 seconds\n",
+          "stderr_tail": "",
+          "mode": "targeted",
+          "targets": 10
+        },
+        "search_update": {
+          "command": [
+            "in-process",
+            "update_search.apply"
+          ],
+          "seconds": 0.0299,
+          "changes": {
+            "delete": 1
+          }
+        },
+        "sitemaps": {
+          "command": [
+            "/usr/bin/python3",
+            "/data/projects/subset-faithful/scripts/build_sitemaps.py",
+            "--event",
+            "/data/projects/subset-faithful/generated/bench-events/deladded-1.json",
+            "--pages"
+          ],
+          "seconds": 0.2127,
+          "max_rss_mib": 21.0,
+          "stdout_tail": "{\n  \"base\": \"https://smithsonian.lab.nift.dev\",\n  \"mode\": \"incremental\",\n  \"delta\": true,\n  \"events\": 1,\n  \"units\": [],\n  \"pages\": true,\n  \"urls_written\": 11097,\n  \"affected_shards\": 2,\n  \"total_urls\": null,\n  \"sitemap_files\": 1,\n  \"index_bytes\": 210,\n  \"total_bytes\": 163416,\n  \"seconds\": 0.163\n}\n",
+          "stderr_tail": ""
+        }
+      }
+    }
+  },
+  "verify": {
+    "checked": 1,
+    "bad": [],
+    "bad_count": 0,
+    "marker_found": 0
+  },
+  "overlay_after": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 12054574,
+    "overlay_bytes": 144,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 112230,
+    "final_count": 112230,
+    "op_count": 0,
+    "payload_size": 0
+  }
+}

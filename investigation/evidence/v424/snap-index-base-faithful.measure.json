@@ -1,0 +1,88 @@
+{
+  "label": "",
+  "cmd": [
+    "/usr/bin/python3",
+    "/data/projects/subset-faithful/scripts/snapshot_reconcile.py",
+    "index",
+    "--raw",
+    "/data/subsets/raw-100k",
+    "--out",
+    "/data/projects/subset-faithful/generated/snap-base.sqlite",
+    "--workers",
+    "8"
+  ],
+  "cwd": "/data/projects/subset-faithful",
+  "env": {},
+  "rc": 0,
+  "wall_s": 0.409,
+  "user_s": 1.08,
+  "sys_s": 0.12,
+  "max_rss_kib": 43408,
+  "major_faults": 0,
+  "minor_faults": 28798,
+  "fs_inputs": 0,
+  "fs_outputs": 24496,
+  "voluntary_ctx": 513,
+  "involuntary_ctx": 80,
+  "swaps": 0,
+  "cpu_s": 1.2,
+  "sampled_peak_tree_rss_kib": 181284,
+  "samples": 8,
+  "stdout_tail": "{\n  \"raw\": \"/data/subsets/raw-100k\",\n  \"index\": \"/data/projects/subset-faithful/generated/snap-base.sqlite\",\n  \"files\": 53,\n  \"records\": 101133,\n  \"skipped\": 0,\n  \"bytes\": 12541952,\n  \"seconds\": 0.338\n}\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 80842752,
+    "sampled_peak_bytes": 80580608,
+    "sampled_peak_anon_kib": 66764,
+    "sampled_peak_file_kib": 9016,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 12546048,
+      "kernel": 671744,
+      "slab": 409024,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 28876,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 0,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 29180,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 1,
+    "sda.write_sectors": 8,
+    "sda.io_ms": 1,
+    "sdb.writes": 20,
+    "sdb.write_sectors": 24496,
+    "sdb.io_ms": 6
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30339932,
+    "Cached": 6993620,
+    "SwapCached": 596,
+    "Dirty": 56340,
+    "Writeback": 0
+  }
+}

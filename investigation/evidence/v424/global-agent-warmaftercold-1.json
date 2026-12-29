@@ -1,0 +1,90 @@
+{
+  "label": "agent-warmaftercold-1",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 45.8743,
+  "user_s": 39.08,
+  "sys_s": 190.63,
+  "max_rss_kib": 5822864,
+  "major_faults": 446,
+  "minor_faults": 1758043,
+  "fs_inputs": 9410328,
+  "fs_outputs": 8,
+  "voluntary_ctx": 85156,
+  "involuntary_ctx": 5772,
+  "swaps": 0,
+  "cpu_s": 229.71,
+  "sampled_peak_tree_rss_kib": 5824624,
+  "samples": 905,
+  "stdout_tail": "\u2713 17360055 tracked files are up to date\ntime taken: 45.749711 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 18748669952,
+    "sampled_peak_bytes": 18748145664,
+    "sampled_peak_anon_kib": 5322480,
+    "sampled_peak_file_kib": 3830980,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 3922923520,
+      "kernel": 11027345408,
+      "slab": 11027321720,
+      "pagetables": 0,
+      "pgmajfault": 447,
+      "pgfault": 1758569,
+      "workingset_refault_file": 259302,
+      "workingset_refault_anon": 0,
+      "file_dirty": 0,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 564,
+    "pgfault": 1774562,
+    "pgsteal_kswapd": 2334120,
+    "pgsteal_direct": 42305,
+    "pgscan_kswapd": 2451686,
+    "pgscan_direct": 42626,
+    "workingset_refault_file": 259302,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 80,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.reads": 855,
+    "sda.read_sectors": 52384,
+    "sda.writes": 116,
+    "sda.write_sectors": 1280,
+    "sda.io_ms": 128,
+    "sdc.writes": 7,
+    "sdc.write_sectors": 816,
+    "sdc.io_ms": 1860,
+    "sdb.reads": 107977,
+    "sdb.read_sectors": 9401288,
+    "sdb.writes": 25,
+    "sdb.write_sectors": 416,
+    "sdb.io_ms": 28896
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 31113840,
+    "Cached": 2844316,
+    "SwapCached": 496,
+    "Dirty": 0,
+    "Writeback": 0
+  }
+}

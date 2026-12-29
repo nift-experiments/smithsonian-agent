@@ -1,0 +1,98 @@
+{
+  "dest": "/data/projects/subset-agent",
+  "mode": "agent",
+  "records_requested": 100000,
+  "raw": "/data/subsets/raw-100k",
+  "prepare": {
+    "label": "subset-agent-100000-prepare",
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/subset-agent/scripts/prepare.py",
+      "--raw",
+      "/data/subsets/raw-100k",
+      "--workers",
+      "8"
+    ],
+    "cwd": "/data/projects/subset-agent",
+    "env": {
+      "GOGC": "400",
+      "SMITHSONIAN_AUTO_DUPLICATES": "0"
+    },
+    "rc": 0,
+    "wall_s": 6.0508,
+    "user_s": 18.77,
+    "sys_s": 4.81,
+    "max_rss_kib": 1780480,
+    "major_faults": 11,
+    "minor_faults": 508517,
+    "fs_inputs": 12168,
+    "fs_outputs": 1003320,
+    "voluntary_ctx": 38121,
+    "involuntary_ctx": 5237,
+    "swaps": 0,
+    "cpu_s": 23.58,
+    "sampled_peak_tree_rss_kib": 1782544,
+    "samples": 119,
+    "stdout_tail": "",
+    "stderr_tail": "prepared 101133 records, 0 collection pages in 5.5s\n",
+    "cgroup": {
+      "peak_bytes": 2527629312,
+      "sampled_peak_bytes": 2527105024,
+      "sampled_peak_anon_kib": 1778896,
+      "sampled_peak_file_kib": 528640,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "stat_final": {
+        "anon": 0,
+        "file": 541331456,
+        "kernel": 159137792,
+        "slab": 159100296,
+        "pagetables": 0,
+        "pgmajfault": 6,
+        "pgfault": 508607,
+        "workingset_refault_file": 0,
+        "workingset_refault_anon": 0,
+        "file_dirty": 103841792,
+        "file_writeback": 0
+      }
+    },
+    "vm_delta": {
+      "pgmajfault": 6,
+      "pgfault": 509434,
+      "pgsteal_kswapd": 80302,
+      "pgsteal_direct": 1192,
+      "pgscan_kswapd": 80320,
+      "pgscan_direct": 1384,
+      "workingset_refault_file": 1,
+      "workingset_refault_anon": 0,
+      "workingset_activate_file": 1,
+      "workingset_activate_anon": 0
+    },
+    "disk_delta": {
+      "sda.reads": 9,
+      "sda.read_sectors": 376,
+      "sda.writes": 37,
+      "sda.write_sectors": 3752,
+      "sda.io_ms": 4,
+      "sdb.reads": 1499,
+      "sdb.read_sectors": 12184,
+      "sdb.writes": 1013,
+      "sdb.write_sectors": 1629320,
+      "sdb.io_ms": 2374
+    },
+    "meminfo_final": {
+      "MemTotal": 32865076,
+      "MemAvailable": 30867528,
+      "Cached": 4597148,
+      "SwapCached": 472,
+      "Dirty": 204492,
+      "Writeback": 0
+    }
+  }
+}

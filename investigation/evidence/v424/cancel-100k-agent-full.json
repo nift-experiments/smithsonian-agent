@@ -1,0 +1,15 @@
+{
+  "label": "uninterrupted-full",
+  "args": [
+    "build",
+    "--all"
+  ],
+  "wall_s": 6.329,
+  "cpu_s": 27.641,
+  "peak_rss_kib": 104764,
+  "max_rss_kib": 104764,
+  "exit_code": 0,
+  "built": 101167,
+  "stdout_tail": "\ud83d\udce6 101167 files built successfully\ntime taken: 6.316687 seconds\n",
+  "stderr_tail": ""
+}

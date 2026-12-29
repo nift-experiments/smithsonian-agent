@@ -1,0 +1,97 @@
+{
+  "label": "faithful-analysis",
+  "cmd": [
+    "python3",
+    "scripts/prepare.py",
+    "--raw",
+    "/data/raw/metadata/edan",
+    "--analyze",
+    "--analyze-out",
+    "/data/evidence/v424/raw-analysis.json"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 137,
+  "wall_s": 468.981,
+  "user_s": 1130.4,
+  "sys_s": 158.68,
+  "max_rss_kib": 32216016,
+  "major_faults": 908215,
+  "minor_faults": 10933103,
+  "fs_inputs": 306177040,
+  "fs_outputs": 6955840,
+  "voluntary_ctx": 2192923,
+  "involuntary_ctx": 145685,
+  "swaps": 0,
+  "cpu_s": 1289.08,
+  "sampled_peak_tree_rss_kib": 32695304,
+  "samples": 5005,
+  "stdout_tail": "extracted 2000/13568 files\nextracted 4000/13568 files\nextracted 6000/13568 files\nextracted 8000/13568 files\nextracted 10000/13568 files\nextracted 12000/13568 files\n{\n  \"files\": 13568,\n  \"occurrences\": 17364719,\n  \"duplicate_ids\": 4723,\n  \"skip_entries\": 4723,\n  \"seconds\": 111.378,\n  \"raw\": \"/data/raw/metadata/edan\"\n}\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 33261768704,
+    "sampled_peak_bytes": 33260511232,
+    "sampled_peak_anon_kib": 32215904,
+    "sampled_peak_file_kib": 31657732,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 1,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 561152,
+      "kernel": 52748288,
+      "slab": 52734928,
+      "pagetables": 0,
+      "pgmajfault": 722443,
+      "pgfault": 11841430,
+      "workingset_refault_file": 24070737,
+      "workingset_refault_anon": 697,
+      "file_dirty": 4096,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 2032576,
+    "pgfault": 13349591,
+    "pgsteal_kswapd": 88676699,
+    "pgsteal_direct": 211450,
+    "pgscan_kswapd": 387088005,
+    "pgscan_direct": 3524424,
+    "workingset_refault_file": 64116176,
+    "workingset_refault_anon": 725,
+    "workingset_activate_file": 9728529,
+    "workingset_activate_anon": 647
+  },
+  "disk_delta": {
+    "sda.reads": 1695155,
+    "sda.read_sectors": 340580056,
+    "sda.writes": 774,
+    "sda.write_sectors": 87792,
+    "sda.io_ms": 204828,
+    "sdc.reads": 1130,
+    "sdc.read_sectors": 10064,
+    "sdc.writes": 14297,
+    "sdc.write_sectors": 734888,
+    "sdc.io_ms": 2846,
+    "sdb.reads": 2036647,
+    "sdb.read_sectors": 306062664,
+    "sdb.writes": 3960,
+    "sdb.write_sectors": 18640488,
+    "sdb.io_ms": 416980
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 32358076,
+    "Cached": 16176,
+    "SwapCached": 2428,
+    "Dirty": 748,
+    "Writeback": 0
+  }
+}

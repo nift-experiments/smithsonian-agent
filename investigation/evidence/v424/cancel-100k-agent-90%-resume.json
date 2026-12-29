@@ -1,0 +1,14 @@
+{
+  "label": "resume-90%",
+  "args": [
+    "build"
+  ],
+  "wall_s": 1.054,
+  "cpu_s": 4.095,
+  "peak_rss_kib": 105440,
+  "max_rss_kib": 105440,
+  "exit_code": 0,
+  "built": 8756,
+  "stdout_tail": "rebuild causes:\n  \u21b3 generated output is missing \u2192 8754 files\n  \u21b3 page build metadata is missing \u2192 8756 files\naffected files: r/65/SIA.FA05-298_refIDd1e851, r/34/SIA.FA95-007_refIDd1e4530, r/63/SIA.FA20-031_refIDd1e420, r/27/SIA.FARU7451_refIDd1e4270, r/a0/SIA.FA84-025_refIDd1e514  +8751 more\n\ud83d\udce6 8756 files rebuilt successfully\ntime taken: 1.047688 seconds\n",
+  "stderr_tail": ""
+}

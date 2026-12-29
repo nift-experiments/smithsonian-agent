@@ -1,0 +1,96 @@
+{
+  "label": "agent-prepare",
+  "cmd": [
+    "python3",
+    "scripts/prepare.py",
+    "--raw",
+    "/data/raw/metadata/edan",
+    "--workers",
+    "8"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "GOGC": "400"
+  },
+  "rc": 0,
+  "wall_s": 916.746,
+  "user_s": 3405.24,
+  "sys_s": 796.26,
+  "max_rss_kib": 5425904,
+  "major_faults": 1628,
+  "minor_faults": 14200105,
+  "fs_inputs": 97851200,
+  "fs_outputs": 172067976,
+  "voluntary_ctx": 8132149,
+  "involuntary_ctx": 1360647,
+  "swaps": 0,
+  "cpu_s": 4201.5,
+  "sampled_peak_tree_rss_kib": 5427736,
+  "samples": 18024,
+  "stdout_tail": "",
+  "stderr_tail": "prepared 250875 records...\nprepared 500545 records...\nprepared 750151 records...\nprepared 1000141 records...\nprepared 1250013 records...\nprepared 1500016 records...\nprepared 1750032 records...\nprepared 2000031 records...\nprepared 2250825 records...\nprepared 2502807 records...\nprepared 2750757 records...\nprepared 3002764 records...\nprepared 3255012 records...\nprepared 3500692 records...\nprepared 3750023 records...\nprepared 4000338 records...\nprepared 4250710 records...\nprepared 4501689 records...\nprepared 4752415 records...\nprepared 5004507 records...\nprepared 5255755 records...\nprepared 5506956 records...\nprepared 5757289 records...\nprepared 6008425 records...\nprepared 6259662 records...\nprepared 6510561 records...\nprepared 6761623 records...\nprepared 7011269 records...\nprepared 7261963 records...\nprepared 7513192 records...\nprepared 7764333 records...\nprepared 8015269 records...\nprepared 8266409 records...\nprepared 8516850 records...\nprepared 8767555 records...\nprepared 9001483 records...\nprepared 9252045 records...\nprepared 9500944 records...\nprepared 9752429 records...\nprepared 10003303 records...\nprepared 10253306 records...\nprepared 10501843 records...\nprepared 10750013 records...\nprepared 11000142 records...\nprepared 11250461 records...\nprepared 11504943 records...\nprepared 11751151 records...\nprepared 12005460 records...\nprepared 12252497 records...\nprepared 12507336 records...\nprepared 12754586 records...\nprepared 13001741 records...\nprepared 13256352 records...\nprepared 13500741 records...\nprepared 13751871 records...\nprepared 14001903 records...\nprepared 14251288 records...\nprepared 14501684 records...\nprepared 14750529 records...\nprepared 15001821 records...\nprepared 15252758 records...\nprepared 15501925 records...\nprepared 15752843 records...\nprepared 16000972 records...\nprepared 16251332 records...\nprepared 16500848 records...\nprepared 16753446 records...\nprepared 17003052 records...\nprepared 17250117 records...\nprepared 17359996 records, 0 collection pages in 915.9s\n",
+  "cgroup": {
+    "peak_bytes": 11583340544,
+    "sampled_peak_bytes": 11579043840,
+    "sampled_peak_anon_kib": 5424532,
+    "sampled_peak_file_kib": 6934616,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 5610962944,
+      "kernel": 2650976256,
+      "slab": 2650958232,
+      "pagetables": 0,
+      "pgmajfault": 1646,
+      "pgfault": 14201827,
+      "workingset_refault_file": 1982,
+      "workingset_refault_anon": 618,
+      "file_dirty": 686596096,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 1865,
+    "pgfault": 14282707,
+    "pgsteal_kswapd": 33550445,
+    "pgsteal_direct": 191621,
+    "pgscan_kswapd": 33577825,
+    "pgscan_direct": 200380,
+    "workingset_refault_file": 4078,
+    "workingset_refault_anon": 626,
+    "workingset_activate_file": 3788,
+    "workingset_activate_anon": 23
+  },
+  "disk_delta": {
+    "sda.reads": 2321,
+    "sda.read_sectors": 139696,
+    "sda.writes": 1163,
+    "sda.write_sectors": 15816,
+    "sda.io_ms": 339,
+    "sdc.reads": 1878,
+    "sdc.read_sectors": 29344,
+    "sdc.writes": 150,
+    "sdc.write_sectors": 105928,
+    "sdc.io_ms": 3097,
+    "sdb.reads": 486094,
+    "sdb.read_sectors": 97717376,
+    "sdb.writes": 4693854,
+    "sdb.write_sectors": 347353008,
+    "sdb.io_ms": 768233
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30800688,
+    "Cached": 2558752,
+    "SwapCached": 2020,
+    "Dirty": 670768,
+    "Writeback": 104
+  }
+}

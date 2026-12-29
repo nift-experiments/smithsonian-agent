@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "mode": "faithful",
+  "records": 1,
+  "facets": {
+    "coll": 1,
+    "ot": 1,
+    "place": 1,
+    "topic": 1,
+    "type": 1,
+    "unit": 1
+  },
+  "ghost_deltas": {},
+  "problems": []
+}

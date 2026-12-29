@@ -1,0 +1,15 @@
+{
+  "base": "https://smithsonian.lab.nift.dev",
+  "mode": "full",
+  "delta": false,
+  "events": 0,
+  "units": [],
+  "pages": false,
+  "urls_written": 112230,
+  "affected_shards": 0,
+  "total_urls": 112230,
+  "sitemap_files": 28,
+  "index_bytes": 2663,
+  "total_bytes": 589418,
+  "seconds": 0.97
+}

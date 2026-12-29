@@ -1,0 +1,186 @@
+{
+  "op": "restore",
+  "mode": "agent",
+  "count": 10,
+  "restored_hashes": 10,
+  "hash_total": 10,
+  "incremental": {
+    "rc": 0,
+    "measure": {
+      "label": "restore-agent-10",
+      "cmd": [
+        "/usr/bin/python3",
+        "/data/projects/agent/scripts/incremental.py",
+        "--event",
+        "/data/projects/agent/generated/restore-events-10.json",
+        "--report-out",
+        "/data/projects/agent/generated/bench-inc-restore-agent-10.json"
+      ],
+      "cwd": "/data/projects/agent",
+      "env": {
+        "NIFT_BIN": "/root/bin/nift-v4.24.0",
+        "NIFT_VM_TEMPLATES": "fallback"
+      },
+      "rc": 0,
+      "wall_s": 0.2534,
+      "user_s": 0.06,
+      "sys_s": 0.03,
+      "max_rss_kib": 38260,
+      "major_faults": 0,
+      "minor_faults": 12960,
+      "fs_inputs": 72,
+      "fs_outputs": 2192,
+      "voluntary_ctx": 123,
+      "involuntary_ctx": 0,
+      "swaps": 0,
+      "cpu_s": 0.09,
+      "sampled_peak_tree_rss_kib": 26880,
+      "samples": 5,
+      "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.187,\n  \"stages\": {\n    \"prepare\": 0.0082,\n    \"nift_build\": 0.0161,\n    \"search_update\": 0.1602\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.125,\n    \"nift_build\": 18.125,\n    \"search_update\": null\n  }\n}\n",
+      "stderr_tail": "",
+      "cgroup": {
+        "peak_bytes": 28712960,
+        "sampled_peak_bytes": 15347712,
+        "sampled_peak_anon_kib": 13784,
+        "sampled_peak_file_kib": 300,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "stat_final": {
+          "anon": 0,
+          "file": 303104,
+          "kernel": 86016,
+          "slab": 48536,
+          "pagetables": 0,
+          "pgmajfault": 0,
+          "pgfault": 13039,
+          "workingset_refault_file": 0,
+          "workingset_refault_anon": 0,
+          "file_dirty": 8192,
+          "file_writeback": 0
+        }
+      },
+      "vm_delta": {
+        "pgmajfault": 0,
+        "pgfault": 13181,
+        "pgsteal_kswapd": 0,
+        "pgsteal_direct": 0,
+        "pgscan_kswapd": 0,
+        "pgscan_direct": 0,
+        "workingset_refault_file": 0,
+        "workingset_refault_anon": 0,
+        "workingset_activate_file": 0,
+        "workingset_activate_anon": 0
+      },
+      "disk_delta": {
+        "sda.writes": 1,
+        "sda.write_sectors": 8,
+        "sdb.reads": 9,
+        "sdb.read_sectors": 72,
+        "sdb.writes": 161,
+        "sdb.write_sectors": 3632,
+        "sdb.io_ms": 130
+      },
+      "meminfo_final": {
+        "MemTotal": 32865076,
+        "MemAvailable": 30982988,
+        "Cached": 2634344,
+        "SwapCached": 2088,
+        "Dirty": 132,
+        "Writeback": 96
+      }
+    },
+    "report": {
+      "mode": "agent",
+      "events": 10,
+      "ops": [
+        "update"
+      ],
+      "strategy_requested": "auto",
+      "decision": "targeted",
+      "fallback_reasons": [],
+      "changed_shared": [],
+      "affected_names": [
+        "r/0d/AAA.dickelea_ref65",
+        "r/83/AAG.PHS_ref20",
+        "r/07/NMAH.AC.0300.S12_ref94",
+        "r/07/acm_2011.0004.0091",
+        "r/9e/ACMA.01-007.16_ref438",
+        "r/89/CFCH.CRPP_ref520",
+        "r/68/chndm_1921-6-390-127",
+        "r/e5/EEPA.2007-003_ref2417",
+        "r/7a/fbr_item_MODSI6473",
+        "r/20/FSA.A2019.01_ref27"
+      ],
+      "deleted_names": [],
+      "targets": 10,
+      "seconds": 0.187,
+      "stages": {
+        "prepare": 0.0082,
+        "nift_build": 0.0161,
+        "search_update": 0.1602
+      },
+      "stage_rss_mib": {
+        "prepare": 18.125,
+        "nift_build": 18.125,
+        "search_update": null
+      },
+      "detail": {
+        "prepare": {
+          "command": [
+            "/data/projects/agent/.build/prepare-go",
+            "--root",
+            "/data/projects/agent",
+            "--mode",
+            "agent",
+            "--changed",
+            "/data/projects/agent/generated/restore-events-10.json"
+          ],
+          "seconds": 0.0082,
+          "max_rss_mib": 18.125,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "nift_build": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "build",
+            "r/0d/AAA.dickelea_ref65",
+            "r/83/AAG.PHS_ref20",
+            "r/07/NMAH.AC.0300.S12_ref94",
+            "r/07/acm_2011.0004.0091",
+            "r/9e/ACMA.01-007.16_ref438",
+            "r/89/CFCH.CRPP_ref520",
+            "r/68/chndm_1921-6-390-127",
+            "r/e5/EEPA.2007-003_ref2417",
+            "r/7a/fbr_item_MODSI6473",
+            "r/20/FSA.A2019.01_ref27"
+          ],
+          "seconds": 0.0161,
+          "max_rss_mib": 18.125,
+          "stdout_tail": "\ud83d\udce6 all 10 specified files built successfully\ntime taken: 0.013695 seconds\n",
+          "stderr_tail": "",
+          "mode": "targeted",
+          "targets": 10
+        },
+        "search_update": {
+          "command": [
+            "in-process",
+            "update_search.apply"
+          ],
+          "seconds": 0.1602,
+          "changes": {
+            "update": 10
+          }
+        }
+      }
+    },
+    "stdout_tail": "{\"label\": \"restore-agent-10\", \"rc\": 0, \"wall_s\": 0.2534, \"user_s\": 0.06, \"sys_s\": 0.03, \"cpu_s\": 0.09, \"max_rss_kib\": 38260, \"major_faults\": 0, \"minor_faults\": 12960, \"fs_inputs\": 72, \"fs_outputs\": 2192}\n{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 10,\n  \"seconds\": 0.187,\n  \"stages\": {\n    \"prepare\": 0.0082,\n    \"nift_build\": 0.0161,\n    \"search_update\": 0.1602\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.125,\n    \"nift_build\": 18.125,\n    \"search_update\": null\n  }\n}\n",
+    "stderr_tail": ""
+  }
+}

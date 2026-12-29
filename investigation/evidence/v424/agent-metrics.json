@@ -1,0 +1,207 @@
+{
+  "mode": "agent",
+  "project": "/data/projects/agent",
+  "generated": "2026-12-28T22:15:12Z",
+  "sizes": {
+    "raw_metadata": {
+      "bytes": 48803123483,
+      "files": 13568,
+      "path": "/data/raw/metadata/edan"
+    },
+    "contexts": {
+      "bytes": 56531007242,
+      "files": 17360055,
+      "path": "/data/projects/agent/generated/data/routes"
+    },
+    "search_source": {
+      "bytes": 6688823906,
+      "files": 52,
+      "path": "/data/projects/agent/generated/search"
+    },
+    "routes": {
+      "bytes": 2558227401,
+      "files": 54,
+      "path": "/data/projects/agent/generated/routes"
+    },
+    "public": {
+      "bytes": 87130974885,
+      "files": 17360506,
+      "path": "/data/projects/agent/public"
+    },
+    "nift_state": {
+      "bytes": 6604182283,
+      "files": 3,
+      "path": "/data/projects/agent/.nift"
+    },
+    "search_database": {
+      "bytes": 19054253447,
+      "files": 0,
+      "path": "/data/projects/agent/generated/search-shards"
+    },
+    "tracked_json": {
+      "bytes": 1458845487,
+      "files": 1,
+      "path": "/data/projects/agent/.nift/tracked.json"
+    },
+    "stats_json": {
+      "bytes": 114588122,
+      "files": 1,
+      "path": "/data/projects/agent/generated/stats.json"
+    }
+  },
+  "nift_files": [
+    {
+      "path": ".nift/.lock",
+      "bytes": 99
+    },
+    {
+      "path": ".nift/config.json",
+      "bytes": 301
+    },
+    {
+      "path": ".nift/public/authoritative-fast.bin",
+      "bytes": 136
+    },
+    {
+      "path": ".nift/public/authoritative-metadata",
+      "bytes": 31
+    },
+    {
+      "path": ".nift/public/dir-snapshot.bin",
+      "bytes": 8041
+    },
+    {
+      "path": ".nift/public/page-cache-validation.bin",
+      "bytes": 112
+    },
+    {
+      "path": ".nift/public/page-cache.bin",
+      "bytes": 4081415408
+    },
+    {
+      "path": ".nift/public/sidecar-cache.bin",
+      "bytes": 8264
+    },
+    {
+      "path": ".nift/public/tracked-cache.bin",
+      "bytes": 1061734300
+    },
+    {
+      "path": ".nift/public/tracking-index.bin",
+      "bytes": 2170104
+    },
+    {
+      "path": ".nift/tracked.json",
+      "bytes": 1458845487
+    }
+  ],
+  "df_h": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdb        991G  571G  370G  61% /data",
+  "df_i": "Filesystem        Inodes    IUsed    IFree IUse% Mounted on\n/dev/sdb       134217728 69739355 64478373   52% /data",
+  "host": {
+    "uname": "Linux smith-v424-big 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "nproc": "8",
+    "meminfo_head": "total        used        free      shared  buff/cache   available\nMem:           32094        2056         382           0       30114       30037\nSwap:            495          37         458"
+  },
+  "prepare-report": {
+    "collection_pages": 0,
+    "collections_indexed": 141153,
+    "engine": "go",
+    "limit": 0,
+    "mode": "agent",
+    "raw": "/data/raw/metadata/edan",
+    "records": 17359996,
+    "routes": 17360055,
+    "seconds": 915.85,
+    "skipped_duplicates": 4723,
+    "skipped_invalid": 0,
+    "types": {
+      "ead_collection": 26869,
+      "ead_component": 2800963,
+      "edanmdm": 14532164
+    },
+    "units": 52,
+    "version": "v4.21.0",
+    "workers": 8
+  },
+  "search-build-report": {
+    "database": "/data/projects/agent/generated/search-shards",
+    "bytes": 19054235648,
+    "records": 17359996,
+    "units": 52,
+    "shards": 52,
+    "seconds": 427.501,
+    "max_records": 0,
+    "schema": "adaptive sharded unit FTS5: per-unit or sub-sharded records + contentless records_fts + shard facets + central facets.sqlite",
+    "shard_seconds_max": 403.529,
+    "shard_records_max": 4587725,
+    "files": {
+      "AAA": 502549,
+      "AAG": 59410,
+      "ACAH": 667937,
+      "ACM": 248,
+      "ACMA": 17339,
+      "CFCHFOLKLIFE": 90287,
+      "CHNDM": 58207,
+      "CHSDM": 445,
+      "EEPA": 59777,
+      "FBR": 1517,
+      "FSA": 30069,
+      "FSG": 4719,
+      "HAC": 430,
+      "HMSG": 449,
+      "HSFA": 8481,
+      "NAA": 243291,
+      "NASM": 1012,
+      "NASMAC": 247763,
+      "NMAA": 1,
+      "NMAAHC": 40118,
+      "NMAFA": 113,
+      "NMAH": 1318803,
+      "NMAI": 237750,
+      "NMAIA": 33695,
+      "NMNHANTHRO": 529665,
+      "NMNHBIRDS": 635483,
+      "NMNHBOTANY": 4587725,
+      "NMNHEDUCATION": 7076,
+      "NMNHENTO": 879240,
+      "NMNHFISHES": 504407,
+      "NMNHHERPS": 633618,
+      "NMNHINV": 2037749,
+      "NMNHMAMMALS": 626238,
+      "NMNHMINSCI": 466807,
+      "NMNHPALEO": 746712,
+      "NPG": 16273,
+      "NPGCAP": 2,
+      "NPM": 11688,
+      "NPMA": 1812,
+      "NZP": 1061,
+      "OCIO_DPO3D": 116,
+      "OFEO-SG": 23696,
+      "SAAM": 14758,
+      "SAAMPAIK": 410,
+      "SC": 141,
+      "SI": 110,
+      "SIA": 869068,
+      "SIL": 938754,
+      "SILAF": 64559,
+      "SILNMAHTL": 34666,
+      "SILSRO": 605,
+      "SLA_SRO": 103147
+    }
+  },
+  "sitemap-report": {
+    "base": "https://smithsonian-agent.lab.nift.dev",
+    "mode": "full",
+    "delta": false,
+    "events": 0,
+    "units": [],
+    "pages": false,
+    "urls_written": 17360055,
+    "affected_shards": 0,
+    "total_urls": 17360055,
+    "sitemap_files": 448,
+    "index_bytes": 44164,
+    "total_bytes": 93684569,
+    "seconds": 125.884
+  }
+}

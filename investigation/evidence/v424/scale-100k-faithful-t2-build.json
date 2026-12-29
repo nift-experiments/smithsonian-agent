@@ -1,0 +1,86 @@
+{
+  "label": "100k-faithful-t2-build",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/data/projects/subset-faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 13.3215,
+  "user_s": 19.42,
+  "sys_s": 5.97,
+  "max_rss_kib": 149020,
+  "major_faults": 0,
+  "minor_faults": 51310,
+  "fs_inputs": 392,
+  "fs_outputs": 2390056,
+  "voluntary_ctx": 395,
+  "involuntary_ctx": 51,
+  "swaps": 0,
+  "cpu_s": 25.39,
+  "sampled_peak_tree_rss_kib": 147288,
+  "samples": 262,
+  "stdout_tail": "\ud83d\udce6 112230 files built successfully\ntime taken: 13.261805 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 1593589760,
+    "sampled_peak_bytes": 1589395456,
+    "sampled_peak_anon_kib": 134980,
+    "sampled_peak_file_kib": 1184816,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 1163706368,
+      "kernel": 250449920,
+      "slab": 250421384,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 51389,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 552251392,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 67424,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 100,
+    "sda.write_sectors": 1112,
+    "sda.io_ms": 2,
+    "sdb.reads": 49,
+    "sdb.read_sectors": 392,
+    "sdb.writes": 1484,
+    "sdb.write_sectors": 1462648,
+    "sdb.io_ms": 765
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30575128,
+    "Cached": 5936448,
+    "SwapCached": 496,
+    "Dirty": 560364,
+    "Writeback": 0
+  }
+}

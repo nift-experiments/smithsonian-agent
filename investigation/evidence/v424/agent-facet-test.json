@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "mode": "agent",
+  "records": 1,
+  "facets": {
+    "ot": 1,
+    "type": 1,
+    "unit": 1
+  },
+  "ghost_deltas": {},
+  "problems": []
+}

@@ -1,0 +1,14 @@
+{
+  "label": "resume-50%",
+  "args": [
+    "build"
+  ],
+  "wall_s": 3.214,
+  "cpu_s": 18.391,
+  "peak_rss_kib": 156852,
+  "max_rss_kib": 156852,
+  "exit_code": 0,
+  "built": 55700,
+  "stdout_tail": "rebuild causes:\n  \u21b3 generated output is missing \u2192 55700 files\n  \u21b3 page build metadata is missing \u2192 55700 files\naffected files: object/nmnhinv/nmnhinvertebratezoology_13247014, object/nmnhinv/nmnhinvertebratezoology_10994095, object/nmnhinv/nmnhinvertebratezoology_11198094, object/nmnhinv/nmnhinvertebratezoology_10994060, object/nmnhinv/nmnhinvertebratezoology_10989833  +55695 more\n\ud83d\udce6 55700 files rebuilt successfully\ntime taken: 3.159117 seconds\n",
+  "stderr_tail": ""
+}

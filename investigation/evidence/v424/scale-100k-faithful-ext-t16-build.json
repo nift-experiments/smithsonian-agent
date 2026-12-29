@@ -1,0 +1,86 @@
+{
+  "label": "100k-faithful-ext-t16-build",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/data/projects/subset-faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 5.8882,
+  "user_s": 26.58,
+  "sys_s": 10.13,
+  "max_rss_kib": 126152,
+  "major_faults": 0,
+  "minor_faults": 38286,
+  "fs_inputs": 16,
+  "fs_outputs": 2390120,
+  "voluntary_ctx": 24757,
+  "involuntary_ctx": 10558,
+  "swaps": 0,
+  "cpu_s": 36.71,
+  "sampled_peak_tree_rss_kib": 127748,
+  "samples": 116,
+  "stdout_tail": "\ud83d\udce6 112230 files built successfully\ntime taken: 5.828623 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 1599672320,
+    "sampled_peak_bytes": 1576603648,
+    "sampled_peak_anon_kib": 115508,
+    "sampled_peak_file_kib": 1177992,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 1161084928,
+      "kernel": 249847808,
+      "slab": 249391064,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 38364,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 509657088,
+      "file_writeback": 4096
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 38510,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 4,
+    "sda.write_sectors": 88,
+    "sda.io_ms": 1,
+    "sdb.reads": 2,
+    "sdb.read_sectors": 16,
+    "sdb.writes": 1061,
+    "sdb.write_sectors": 1505472,
+    "sdb.io_ms": 965
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30837664,
+    "Cached": 5654696,
+    "SwapCached": 496,
+    "Dirty": 534876,
+    "Writeback": 0
+  }
+}

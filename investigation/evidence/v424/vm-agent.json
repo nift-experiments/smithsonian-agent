@@ -1,0 +1,225 @@
+{
+  "project": "/data/projects/subset-agent",
+  "nift": "/root/bin/nift-v4.24.0",
+  "generated": "2026-12-29T01:55:31Z",
+  "legacy_full": {
+    "wall_s": 13.9928,
+    "user_s": 51.65,
+    "sys_s": 9.45,
+    "cpu_s": 61.1,
+    "max_rss_kib": 104064,
+    "major_faults": 0,
+    "minor_faults": 32395,
+    "fs_inputs": 157440,
+    "fs_outputs": 1613504,
+    "sampled_peak_tree_rss_kib": 103912,
+    "stdout_tail": "\ud83d\udce6 101167 files built successfully\ntime taken: 13.934265 seconds\n",
+    "label": "legacy-full",
+    "cmd": [
+      "/root/bin/nift-v4.24.0",
+      "build",
+      "--all"
+    ]
+  },
+  "legacy_files": 101169,
+  "vm_threads": {
+    "1": {
+      "wall_s": 17.6091,
+      "user_s": 13.59,
+      "sys_s": 4.03,
+      "cpu_s": 17.62,
+      "max_rss_kib": 139748,
+      "major_faults": 0,
+      "minor_faults": 40040,
+      "fs_inputs": 32,
+      "fs_outputs": 1613472,
+      "sampled_peak_tree_rss_kib": 138104,
+      "stdout_tail": "\ud83d\udce6 101167 files built successfully\ntime taken: 17.569828 seconds\n",
+      "label": "vm-t1-full",
+      "cmd": [
+        "/root/bin/nift-v4.24.0",
+        "build",
+        "--all"
+      ]
+    },
+    "2": {
+      "wall_s": 9.3372,
+      "user_s": 13.44,
+      "sys_s": 4.23,
+      "cpu_s": 17.67,
+      "max_rss_kib": 116464,
+      "major_faults": 0,
+      "minor_faults": 42329,
+      "fs_inputs": 8,
+      "fs_outputs": 1613480,
+      "sampled_peak_tree_rss_kib": 115248,
+      "stdout_tail": "\ud83d\udce6 101167 files built successfully\ntime taken: 9.272807 seconds\n",
+      "label": "vm-t2-full",
+      "cmd": [
+        "/root/bin/nift-v4.24.0",
+        "build",
+        "--all"
+      ]
+    },
+    "4": {
+      "wall_s": 5.4735,
+      "user_s": 14.07,
+      "sys_s": 4.93,
+      "cpu_s": 19.0,
+      "max_rss_kib": 108020,
+      "major_faults": 0,
+      "minor_faults": 36626,
+      "fs_inputs": 0,
+      "fs_outputs": 1613488,
+      "sampled_peak_tree_rss_kib": 108648,
+      "stdout_tail": "\ud83d\udce6 101167 files built successfully\ntime taken: 5.449628 seconds\n",
+      "label": "vm-t4-full",
+      "cmd": [
+        "/root/bin/nift-v4.24.0",
+        "build",
+        "--all"
+      ]
+    },
+    "8": {
+      "wall_s": 4.4111,
+      "user_s": 20.02,
+      "sys_s": 7.37,
+      "cpu_s": 27.39,
+      "max_rss_kib": 104948,
+      "major_faults": 0,
+      "minor_faults": 31138,
+      "fs_inputs": 0,
+      "fs_outputs": 1613512,
+      "sampled_peak_tree_rss_kib": 99156,
+      "stdout_tail": "\ud83d\udce6 101167 files built successfully\ntime taken: 4.351894 seconds\n",
+      "label": "vm-t8-full",
+      "cmd": [
+        "/root/bin/nift-v4.24.0",
+        "build",
+        "--all"
+      ]
+    }
+  },
+  "vm_default_full": {
+    "wall_s": 4.5721,
+    "user_s": 20.34,
+    "sys_s": 7.9,
+    "cpu_s": 28.24,
+    "max_rss_kib": 108316,
+    "major_faults": 0,
+    "minor_faults": 31728,
+    "fs_inputs": 0,
+    "fs_outputs": 1613504,
+    "sampled_peak_tree_rss_kib": 103168,
+    "stdout_tail": "\ud83d\udce6 101167 files built successfully\ntime taken: 4.512396 seconds\n",
+    "label": "vm-default-full",
+    "cmd": [
+      "/root/bin/nift-v4.24.0",
+      "build",
+      "--all"
+    ]
+  },
+  "parity": {
+    "legacy_files": 101169,
+    "vm_files": 101169,
+    "identical": true,
+    "mismatches": 0,
+    "samples": []
+  },
+  "vm_noop": {
+    "wall_s": 0.1525,
+    "user_s": 0.15,
+    "sys_s": 0.2,
+    "cpu_s": 0.35,
+    "max_rss_kib": 32404,
+    "major_faults": 0,
+    "minor_faults": 2647,
+    "fs_inputs": 0,
+    "fs_outputs": 24,
+    "sampled_peak_tree_rss_kib": 33912,
+    "stdout_tail": "\u2713 101167 tracked files are up to date\ntime taken: 0.100769 seconds\n",
+    "label": "vm-noop",
+    "cmd": [
+      "/root/bin/nift-v4.24.0",
+      "build"
+    ]
+  },
+  "target": "r/48/AAG.BED_ref223",
+  "vm_targeted": {
+    "wall_s": 0.0511,
+    "user_s": 0.0,
+    "sys_s": 0.0,
+    "cpu_s": 0.0,
+    "max_rss_kib": 10624,
+    "major_faults": 0,
+    "minor_faults": 369,
+    "fs_inputs": 0,
+    "fs_outputs": 56,
+    "sampled_peak_tree_rss_kib": 12,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.008739 seconds\n",
+    "label": "vm-targeted",
+    "cmd": [
+      "/root/bin/nift-v4.24.0",
+      "build",
+      "r/48/AAG.BED_ref223"
+    ]
+  },
+  "vm_edit_targeted": {
+    "wall_s": 0.0511,
+    "user_s": 0.0,
+    "sys_s": 0.0,
+    "cpu_s": 0.0,
+    "max_rss_kib": 10368,
+    "major_faults": 0,
+    "minor_faults": 364,
+    "fs_inputs": 0,
+    "fs_outputs": 48,
+    "sampled_peak_tree_rss_kib": 64,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.006412 seconds\n",
+    "label": "vm-edit-targeted",
+    "cmd": [
+      "/root/bin/nift-v4.24.0",
+      "build",
+      "r/48/AAG.BED_ref223"
+    ]
+  },
+  "vm_edit_marker": true,
+  "vm_restore_targeted": {
+    "wall_s": 0.0509,
+    "user_s": 0.0,
+    "sys_s": 0.0,
+    "cpu_s": 0.0,
+    "max_rss_kib": 10496,
+    "major_faults": 0,
+    "minor_faults": 363,
+    "fs_inputs": 0,
+    "fs_outputs": 48,
+    "sampled_peak_tree_rss_kib": 160,
+    "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.005997 seconds\n",
+    "label": "vm-restore-targeted",
+    "cmd": [
+      "/root/bin/nift-v4.24.0",
+      "build",
+      "r/48/AAG.BED_ref223"
+    ]
+  },
+  "vm_restore_hash": true,
+  "vm_noop_after": {
+    "wall_s": 0.1043,
+    "user_s": 0.12,
+    "sys_s": 0.22,
+    "cpu_s": 0.34,
+    "max_rss_kib": 32188,
+    "major_faults": 0,
+    "minor_faults": 2403,
+    "fs_inputs": 0,
+    "fs_outputs": 16,
+    "sampled_peak_tree_rss_kib": 27760,
+    "stdout_tail": "\u2713 101167 tracked files are up to date\ntime taken: 0.080735 seconds\n",
+    "label": "vm-noop-after",
+    "cmd": [
+      "/root/bin/nift-v4.24.0",
+      "build"
+    ]
+  }
+}

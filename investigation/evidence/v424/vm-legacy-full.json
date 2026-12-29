@@ -1,0 +1,84 @@
+{
+  "label": "legacy-full",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/data/projects/subset-agent",
+  "env": {},
+  "rc": 0,
+  "wall_s": 13.9928,
+  "user_s": 51.65,
+  "sys_s": 9.45,
+  "max_rss_kib": 104064,
+  "major_faults": 0,
+  "minor_faults": 32395,
+  "fs_inputs": 157440,
+  "fs_outputs": 1613504,
+  "voluntary_ctx": 101136,
+  "involuntary_ctx": 418,
+  "swaps": 0,
+  "cpu_s": 61.1,
+  "sampled_peak_tree_rss_kib": 103912,
+  "samples": 276,
+  "stdout_tail": "\ud83d\udce6 101167 files built successfully\ntime taken: 13.934265 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 1229590528,
+    "sampled_peak_bytes": 1204162560,
+    "sampled_peak_anon_kib": 94164,
+    "sampled_peak_file_kib": 873624,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 106496,
+      "file": 871731200,
+      "kernel": 211480576,
+      "slab": 211139616,
+      "pagetables": 49152,
+      "pgmajfault": 0,
+      "pgfault": 32466,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 478867456,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 32618,
+    "pgsteal_kswapd": 227320,
+    "pgsteal_direct": 186,
+    "pgscan_kswapd": 227321,
+    "pgscan_direct": 186,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 16,
+    "sda.write_sectors": 232,
+    "sda.io_ms": 2,
+    "sdb.reads": 18733,
+    "sdb.read_sectors": 157440,
+    "sdb.writes": 815,
+    "sdb.write_sectors": 759144,
+    "sdb.io_ms": 7570
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30491364,
+    "Cached": 5738508,
+    "SwapCached": 492,
+    "Dirty": 473252,
+    "Writeback": 0
+  }
+}

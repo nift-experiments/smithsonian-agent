@@ -1,0 +1,87 @@
+{
+  "label": "restore-agent-1",
+  "cmd": [
+    "/usr/bin/python3",
+    "/data/projects/agent/scripts/incremental.py",
+    "--event",
+    "/data/projects/agent/generated/restore-events-1.json",
+    "--report-out",
+    "/data/projects/agent/generated/bench-inc-restore-agent-1.json"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_BIN": "/root/bin/nift-v4.24.0",
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 0.1017,
+  "user_s": 0.04,
+  "sys_s": 0.02,
+  "max_rss_kib": 33792,
+  "major_faults": 0,
+  "minor_faults": 6500,
+  "fs_inputs": 0,
+  "fs_outputs": 320,
+  "voluntary_ctx": 40,
+  "involuntary_ctx": 1,
+  "swaps": 0,
+  "cpu_s": 0.06,
+  "sampled_peak_tree_rss_kib": 26328,
+  "samples": 2,
+  "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 1,\n  \"seconds\": 0.04,\n  \"stages\": {\n    \"prepare\": 0.0029,\n    \"nift_build\": 0.0088,\n    \"search_update\": 0.0266\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 18.0,\n    \"nift_build\": 18.0,\n    \"search_update\": null\n  }\n}\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 23707648,
+    "sampled_peak_bytes": 10321920,
+    "sampled_peak_anon_kib": 8600,
+    "sampled_peak_file_kib": 20,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 73728,
+      "kernel": 155648,
+      "slab": 19864,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 6580,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 8192,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 6721,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 1,
+    "sda.write_sectors": 8,
+    "sdb.writes": 24,
+    "sdb.write_sectors": 736,
+    "sdb.io_ms": 17
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30972420,
+    "Cached": 2596060,
+    "SwapCached": 2088,
+    "Dirty": 288,
+    "Writeback": 56
+  }
+}

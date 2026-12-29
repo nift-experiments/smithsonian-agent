@@ -1,0 +1,23 @@
+{
+  "rows": [
+    [
+      "faithful 100k subset: 100 updates + 10 adds + 5 deletes",
+      "0.409 s / 0.4617 s",
+      "0.3544 s / 115 events",
+      "0.6608 s (prepare 0.1328, tracking_registry 0.0350, nift_build 0.0579, search_update 0.1118, sitemaps 0.2598)",
+      "0.657 s",
+      "PASS 0 problems; routes/search/facets/output hashes/sitemaps restored"
+    ],
+    [
+      "agent 100k subset: 100 updates + 10 adds + 5 deletes",
+      "0.4074 s / 0.4587 s",
+      "0.3565 s / 115 events",
+      "0.5069 s (prepare 0.1303, tracking_registry 0.0267, nift_build 0.0531, search_update 0.0901, sitemaps 0.1034)",
+      "0.4548 s",
+      "PASS 0 problems; routes/search/facets/output hashes/sitemaps restored"
+    ]
+  ],
+  "notes": [
+    "v4.24 snapshot cycles were executed on 100k real-data subsets (both modes), covering 100 updates, 10 additions and 5 withdrawals with full apply and restore and zero problems; the complete-corpus 115- and 1,100-event cycles from v4.23 remain historical evidence and were not rerun on the 32 GiB host."
+  ]
+}

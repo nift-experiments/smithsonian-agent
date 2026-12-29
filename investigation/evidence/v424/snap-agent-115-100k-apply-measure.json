@@ -1,0 +1,89 @@
+{
+  "label": "agent-115-100k-apply",
+  "cmd": [
+    "/usr/bin/python3",
+    "/data/projects/subset-agent/scripts/incremental.py",
+    "--event",
+    "/data/evidence/v424/snap-events-agent.json",
+    "--report-out",
+    "/data/projects/subset-agent/generated/bench-snapshot-115-100k.json"
+  ],
+  "cwd": "/data/projects/subset-agent",
+  "env": {
+    "NIFT_BIN": "/root/bin/nift-v4.24.0",
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 0.5069,
+  "user_s": 0.28,
+  "sys_s": 0.09,
+  "max_rss_kib": 33280,
+  "major_faults": 0,
+  "minor_faults": 22342,
+  "fs_inputs": 8,
+  "fs_outputs": 20848,
+  "voluntary_ctx": 284,
+  "involuntary_ctx": 3,
+  "swaps": 0,
+  "cpu_s": 0.37,
+  "sampled_peak_tree_rss_kib": 78276,
+  "samples": 10,
+  "stdout_tail": "{\n  \"events\": 115,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 118,\n  \"seconds\": 0.408,\n  \"stages\": {\n    \"prepare\": 0.1303,\n    \"tracking_registry\": 0.0267,\n    \"nift_build\": 0.0531,\n    \"search_update\": 0.0901,\n    \"sitemaps\": 0.1034\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 32.5,\n    \"tracking_registry\": 19.379,\n    \"nift_build\": 19.379,\n    \"search_update\": null,\n    \"sitemaps\": 23.391\n  }\n}\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 50388992,
+    "sampled_peak_bytes": 44634112,
+    "sampled_peak_anon_kib": 39012,
+    "sampled_peak_file_kib": 7048,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 7127040,
+      "kernel": 835584,
+      "slab": 499904,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 22419,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 163840,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 22563,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 1,
+    "sda.write_sectors": 8,
+    "sdb.reads": 1,
+    "sdb.read_sectors": 8,
+    "sdb.writes": 368,
+    "sdb.write_sectors": 23848,
+    "sdb.io_ms": 101
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30551608,
+    "Cached": 6939664,
+    "SwapCached": 592,
+    "Dirty": 5028,
+    "Writeback": 0
+  }
+}

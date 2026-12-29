@@ -226,14 +226,13 @@ def main() -> None:
         import update_search
         sr = update_search.apply(changes_file, ROOT / "generated" / "search-shards", ROOT / "generated" / "search-incremental-report.json")
         stages["search_update"] = {"command": ["in-process", "update_search.apply"], "seconds": round(time.perf_counter() - t_s, 4), "changes": sr.get("changes")}
-    # sitemap update for add/delete URLs
+    # Incremental sitemap update: rewrite only shards containing changed URLs,
+    # while page-route shards (small) are rebuilt from the current inventory.
     if not a.skip_sitemaps and any(op in ("add", "delete") for op in ops):
-        units = sorted({str(e.get("unit") or "").strip().lower() for e in events if e.get("op") in ("add", "delete") and e.get("unit")})
-        pages = True
         cmd = [sys.executable, str(ROOT / "scripts" / "build_sitemaps.py")]
-        if units:
-            cmd += ["--units", ",".join(units)]
-        if pages:
+        for ep in a.event:
+            cmd += ["--event", str(Path(ep).resolve())]
+        if any(op in ("add", "delete") for op in ops):
             cmd += ["--pages"]
         stages["sitemaps"] = run(cmd)
     # state

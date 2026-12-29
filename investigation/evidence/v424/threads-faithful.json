@@ -1,0 +1,143 @@
+{
+  "project": "/data/projects/subset-faithful",
+  "nift": "/root/bin/nift-v4.24.0",
+  "threads": {
+    "1": {
+      "build": {
+        "wall_s": 64.8073,
+        "user_s": 21.83,
+        "sys_s": 6.89,
+        "cpu_s": 28.72,
+        "max_rss_kib": 181040,
+        "major_faults": 49,
+        "minor_faults": 51090,
+        "fs_inputs": 402984,
+        "fs_outputs": 2390056
+      },
+      "noop": [
+        {
+          "wall_s": 0.3539,
+          "user_s": 0.08,
+          "sys_s": 0.2,
+          "cpu_s": 0.28,
+          "max_rss_kib": 32132,
+          "major_faults": 0,
+          "minor_faults": 1295,
+          "fs_inputs": 0,
+          "fs_outputs": 16
+        }
+      ],
+      "status": {
+        "wall_s": 0.3534,
+        "user_s": 0.09,
+        "sys_s": 0.19,
+        "cpu_s": 0.28,
+        "max_rss_kib": 31944
+      },
+      "output_files": 112230
+    },
+    "2": {
+      "build": {
+        "wall_s": 13.3215,
+        "user_s": 19.42,
+        "sys_s": 5.97,
+        "cpu_s": 25.39,
+        "max_rss_kib": 149020,
+        "major_faults": 0,
+        "minor_faults": 51310,
+        "fs_inputs": 392,
+        "fs_outputs": 2390056
+      },
+      "noop": [
+        {
+          "wall_s": 0.2536,
+          "user_s": 0.09,
+          "sys_s": 0.28,
+          "cpu_s": 0.37,
+          "max_rss_kib": 32888,
+          "major_faults": 0,
+          "minor_faults": 1438,
+          "fs_inputs": 0,
+          "fs_outputs": 16
+        }
+      ],
+      "status": {
+        "wall_s": 0.2547,
+        "user_s": 0.1,
+        "sys_s": 0.28,
+        "cpu_s": 0.38,
+        "max_rss_kib": 32736
+      },
+      "output_files": 112230
+    },
+    "4": {
+      "build": {
+        "wall_s": 7.4995,
+        "user_s": 19.91,
+        "sys_s": 6.32,
+        "cpu_s": 26.23,
+        "max_rss_kib": 151932,
+        "major_faults": 0,
+        "minor_faults": 50513,
+        "fs_inputs": 312,
+        "fs_outputs": 2390064
+      },
+      "noop": [
+        {
+          "wall_s": 0.203,
+          "user_s": 0.12,
+          "sys_s": 0.24,
+          "cpu_s": 0.36,
+          "max_rss_kib": 34236,
+          "major_faults": 0,
+          "minor_faults": 1721,
+          "fs_inputs": 0,
+          "fs_outputs": 16
+        }
+      ],
+      "status": {
+        "wall_s": 0.2028,
+        "user_s": 0.16,
+        "sys_s": 0.36,
+        "cpu_s": 0.52,
+        "max_rss_kib": 33968
+      },
+      "output_files": 112230
+    },
+    "8": {
+      "build": {
+        "wall_s": 5.7345,
+        "user_s": 26.43,
+        "sys_s": 9.72,
+        "cpu_s": 36.15,
+        "max_rss_kib": 132436,
+        "major_faults": 0,
+        "minor_faults": 39383,
+        "fs_inputs": 0,
+        "fs_outputs": 2390088
+      },
+      "noop": [
+        {
+          "wall_s": 0.1523,
+          "user_s": 0.15,
+          "sys_s": 0.46,
+          "cpu_s": 0.61,
+          "max_rss_kib": 37596,
+          "major_faults": 0,
+          "minor_faults": 2285,
+          "fs_inputs": 0,
+          "fs_outputs": 16
+        }
+      ],
+      "status": {
+        "wall_s": 0.1524,
+        "user_s": 0.15,
+        "sys_s": 0.45,
+        "cpu_s": 0.6,
+        "max_rss_kib": 37356
+      },
+      "output_files": 112230
+    }
+  },
+  "generated": "2026-12-29T01:47:33Z"
+}

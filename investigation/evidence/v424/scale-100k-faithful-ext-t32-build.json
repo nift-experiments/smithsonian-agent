@@ -1,0 +1,86 @@
+{
+  "label": "100k-faithful-ext-t32-build",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build",
+    "--all"
+  ],
+  "cwd": "/data/projects/subset-faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 5.8892,
+  "user_s": 26.06,
+  "sys_s": 11.0,
+  "max_rss_kib": 125220,
+  "major_faults": 0,
+  "minor_faults": 39058,
+  "fs_inputs": 0,
+  "fs_outputs": 2390168,
+  "voluntary_ctx": 18598,
+  "involuntary_ctx": 8376,
+  "swaps": 0,
+  "cpu_s": 37.06,
+  "sampled_peak_tree_rss_kib": 126824,
+  "samples": 116,
+  "stdout_tail": "\ud83d\udce6 112230 files built successfully\ntime taken: 5.859118 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 1595498496,
+    "sampled_peak_bytes": 1577934848,
+    "sampled_peak_anon_kib": 114696,
+    "sampled_peak_file_kib": 1179968,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 102400,
+      "file": 1157902336,
+      "kernel": 249835520,
+      "slab": 249317128,
+      "pagetables": 53248,
+      "pgmajfault": 0,
+      "pgfault": 39130,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 494014464,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 1,
+    "pgfault": 39292,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 5,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 5,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.reads": 4,
+    "sda.read_sectors": 96,
+    "sda.writes": 5,
+    "sda.write_sectors": 104,
+    "sda.io_ms": 1,
+    "sdb.writes": 1178,
+    "sdb.write_sectors": 1503968,
+    "sdb.io_ms": 1059
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30868816,
+    "Cached": 5654828,
+    "SwapCached": 496,
+    "Dirty": 520760,
+    "Writeback": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "label": "full-targeted",
+  "args": [
+    "build",
+    "object/aag/AAG.BED_ref223"
+  ],
+  "wall_s": 0.051,
+  "cpu_s": 0.006,
+  "peak_rss_kib": 14720,
+  "max_rss_kib": 14720,
+  "exit_code": 0,
+  "built": 1,
+  "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.014532 seconds\n",
+  "stderr_tail": ""
+}

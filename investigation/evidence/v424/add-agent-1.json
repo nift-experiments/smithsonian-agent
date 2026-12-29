@@ -1,0 +1,152 @@
+{
+  "project": "/data/projects/subset-agent",
+  "mode": "agent",
+  "op": "add",
+  "count": 1,
+  "generated": "2026-12-29T02:55:19Z",
+  "overlay_before": {
+    "overlay_exists": false,
+    "tracked_json_bytes": 8608310
+  },
+  "marker": "BULKADD-1-1798512919",
+  "incremental": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/subset-agent/scripts/incremental.py",
+      "--event",
+      "/data/projects/subset-agent/generated/bench-events/add-1.json",
+      "--report-out",
+      "/data/projects/subset-agent/generated/bench-inc-add-1.json"
+    ],
+    "rc": 0,
+    "wall_s": 35.57,
+    "stdout_tail": "{\n  \"events\": 1,\n  \"decision\": \"full\",\n  \"fallback_reasons\": [\n    \"shared_dependency_changed:.nift/config.json\",\n    \"shared_dependency_changed\"\n  ],\n  \"changed_shared\": [\n    \".nift/config.json\"\n  ],\n  \"targets\": 0,\n  \"seconds\": 35.53,\n  \"stages\": {\n    \"prepare\": 0.1489,\n    \"tracking_registry\": 0.0525,\n    \"nift_build\": 35.1745,\n    \"search_update\": 0.0702,\n    \"sitemaps\": 0.057\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 31.75,\n    \"tracking_registry\": 18.125,\n    \"nift_build\": 126.312,\n    \"search_update\": null,\n    \"sitemaps\": 21.375\n  }\n}\n",
+    "stderr_tail": "",
+    "event_file_bytes": 5410,
+    "report": {
+      "mode": "agent",
+      "events": 1,
+      "ops": [
+        "add"
+      ],
+      "strategy_requested": "auto",
+      "decision": "full",
+      "fallback_reasons": [
+        "shared_dependency_changed:.nift/config.json",
+        "shared_dependency_changed"
+      ],
+      "changed_shared": [
+        ".nift/config.json"
+      ],
+      "affected_names": [
+        "r/da/benchadd.agent.1.1798512919.0",
+        "about",
+        "developers",
+        "/",
+        "licences",
+        "rights",
+        "search",
+        "u",
+        "u/aag"
+      ],
+      "deleted_names": [],
+      "targets": 0,
+      "seconds": 35.53,
+      "stages": {
+        "prepare": 0.1489,
+        "tracking_registry": 0.0525,
+        "nift_build": 35.1745,
+        "search_update": 0.0702,
+        "sitemaps": 0.057
+      },
+      "stage_rss_mib": {
+        "prepare": 31.75,
+        "tracking_registry": 18.125,
+        "nift_build": 126.312,
+        "search_update": null,
+        "sitemaps": 21.375
+      },
+      "detail": {
+        "prepare": {
+          "command": [
+            "/data/projects/subset-agent/.build/prepare-go",
+            "--root",
+            "/data/projects/subset-agent",
+            "--mode",
+            "agent",
+            "--changed",
+            "/data/projects/subset-agent/generated/bench-events/add-1.json"
+          ],
+          "seconds": 0.1489,
+          "max_rss_mib": 31.75,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "track",
+            "--batch",
+            "/data/projects/subset-agent/generated/tracked-batch.jsonl"
+          ],
+          "seconds": 0.0525,
+          "max_rss_mib": 18.125,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "nift_build": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "build"
+          ],
+          "seconds": 35.1745,
+          "max_rss_mib": 126.312,
+          "stdout_tail": "rebuild causes:\n  \u21b3 page build metadata changed \u2192 101167 files\n  \u21b3 page build metadata is missing \u2192 1 file\naffected files: r/48/AAG.BED_ref223, r/d3/AAG.FAV_ref2369, r/05/AAG.MON_ref2036, r/95/AAG.FAV_ref576, r/d0/AAG.FLE_ref250  +101163 more\n\ud83d\udce6 101168 files rebuilt successfully\ntime taken: 35.166605 seconds\n",
+          "stderr_tail": "",
+          "mode": "full",
+          "targets": 0
+        },
+        "search_update": {
+          "command": [
+            "in-process",
+            "update_search.apply"
+          ],
+          "seconds": 0.0702,
+          "changes": {
+            "add": 1
+          }
+        },
+        "sitemaps": {
+          "command": [
+            "/usr/bin/python3",
+            "/data/projects/subset-agent/scripts/build_sitemaps.py",
+            "--event",
+            "/data/projects/subset-agent/generated/bench-events/add-1.json",
+            "--pages"
+          ],
+          "seconds": 0.057,
+          "max_rss_mib": 21.375,
+          "stdout_tail": "{\n  \"base\": \"https://smithsonian-agent.lab.nift.dev\",\n  \"mode\": \"incremental\",\n  \"delta\": true,\n  \"events\": 1,\n  \"units\": [],\n  \"pages\": true,\n  \"urls_written\": 35,\n  \"affected_shards\": 2,\n  \"total_urls\": null,\n  \"sitemap_files\": 2,\n  \"index_bytes\": 311,\n  \"total_bytes\": 506,\n  \"seconds\": 0.003\n}\n",
+          "stderr_tail": ""
+        }
+      }
+    }
+  },
+  "verify": {
+    "checked": 1,
+    "bad": [],
+    "bad_count": 0,
+    "marker_found": 1
+  },
+  "overlay_after": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 8608402,
+    "overlay_bytes": 231,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 101167,
+    "final_count": 101168,
+    "op_count": 1,
+    "payload_size": 87
+  }
+}

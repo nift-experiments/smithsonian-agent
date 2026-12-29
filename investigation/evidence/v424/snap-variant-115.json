@@ -1,0 +1,811 @@
+{
+  "dest": "/data/subsets/raw-100k-snap",
+  "files": 53,
+  "changes": {
+    "add": 10,
+    "update": 100,
+    "delete": 5
+  },
+  "operations": [
+    {
+      "op": "update",
+      "id": "nmah_1166717",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1166717"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1168743",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1168743"
+    },
+    {
+      "op": "update",
+      "id": "nmah_525019",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_525019"
+    },
+    {
+      "op": "update",
+      "id": "nmah_545256",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_545256"
+    },
+    {
+      "op": "update",
+      "id": "nmah_653573",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_653573"
+    },
+    {
+      "op": "update",
+      "id": "nmah_517520",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_517520"
+    },
+    {
+      "op": "update",
+      "id": "nmah_454409",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_454409"
+    },
+    {
+      "op": "update",
+      "id": "nmah_497533",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_497533"
+    },
+    {
+      "op": "update",
+      "id": "nmah_673948",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_673948"
+    },
+    {
+      "op": "update",
+      "id": "nmah_898712",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_898712"
+    },
+    {
+      "op": "update",
+      "id": "nmah_898840",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_898840"
+    },
+    {
+      "op": "update",
+      "id": "nmah_993213",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_993213"
+    },
+    {
+      "op": "update",
+      "id": "nmah_670614",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_670614"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1290470",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1290470"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1290739",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1290739"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1319229",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1319229"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1318979",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1318979"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1377381",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1377381"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1424426",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1424426"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1182168",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1182168"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1017856",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1017856"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1016684",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1016684"
+    },
+    {
+      "op": "update",
+      "id": "nmah_601125",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_601125"
+    },
+    {
+      "op": "update",
+      "id": "nmah_604044",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_604044"
+    },
+    {
+      "op": "update",
+      "id": "nmah_685594",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_685594"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1992317",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1992317"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1211782",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1211782"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1255694",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1255694"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1165026",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1165026"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1015214",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1015214"
+    },
+    {
+      "op": "update",
+      "id": "nmah_301442",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_301442"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1975436",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1975436"
+    },
+    {
+      "op": "update",
+      "id": "nmah_798654",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_798654"
+    },
+    {
+      "op": "update",
+      "id": "nmah_800223",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_800223"
+    },
+    {
+      "op": "update",
+      "id": "nmah_672830",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_672830"
+    },
+    {
+      "op": "update",
+      "id": "nmah_749349",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_749349"
+    },
+    {
+      "op": "update",
+      "id": "nmah_665284",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_665284"
+    },
+    {
+      "op": "update",
+      "id": "nmah_544702",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_544702"
+    },
+    {
+      "op": "update",
+      "id": "nmah_678369",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_678369"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1296933",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1296933"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1328043",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1328043"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1331487",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1331487"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1014639",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1014639"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1014334",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1014334"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1019365",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1019365"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1012552",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1012552"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1017732",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1017732"
+    },
+    {
+      "op": "update",
+      "id": "nmah_602578",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_602578"
+    },
+    {
+      "op": "update",
+      "id": "nmah_211006",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_211006"
+    },
+    {
+      "op": "update",
+      "id": "nmah_995284",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_995284"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1024212",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1024212"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1024654",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1024654"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1026439",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1026439"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1249613",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1249613"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1329356",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1329356"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1306046",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1306046"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1276791",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1276791"
+    },
+    {
+      "op": "update",
+      "id": "nmah_655100",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_655100"
+    },
+    {
+      "op": "update",
+      "id": "nmah_2031435",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_2031435"
+    },
+    {
+      "op": "update",
+      "id": "nmah_308708",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_308708"
+    },
+    {
+      "op": "update",
+      "id": "nmah_670295",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_670295"
+    },
+    {
+      "op": "update",
+      "id": "nmah_669220",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_669220"
+    },
+    {
+      "op": "update",
+      "id": "nmah_803245",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_803245"
+    },
+    {
+      "op": "update",
+      "id": "nmah_515155",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_515155"
+    },
+    {
+      "op": "update",
+      "id": "nmah_656206",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_656206"
+    },
+    {
+      "op": "update",
+      "id": "nmah_362939",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_362939"
+    },
+    {
+      "op": "update",
+      "id": "nmah_2039712",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_2039712"
+    },
+    {
+      "op": "update",
+      "id": "nmah_796000",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_796000"
+    },
+    {
+      "op": "update",
+      "id": "nmah_513954",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_513954"
+    },
+    {
+      "op": "update",
+      "id": "nmah_2029476",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_2029476"
+    },
+    {
+      "op": "update",
+      "id": "nmah_669780",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_669780"
+    },
+    {
+      "op": "update",
+      "id": "nmah_956405",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_956405"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1249883",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1249883"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1282295",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1282295"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1319421",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1319421"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1324507",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1324507"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1335631",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1335631"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1339445",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1339445"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1411722",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1411722"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1018556",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1018556"
+    },
+    {
+      "op": "update",
+      "id": "nmah_601287",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_601287"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1203939",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1203939"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1250235",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1250235"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1271135",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1271135"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1289596",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1289596"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1274123",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1274123"
+    },
+    {
+      "op": "update",
+      "id": "nmah_404005",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_404005"
+    },
+    {
+      "op": "update",
+      "id": "nmah_313093",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_313093"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1233346",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1233346"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1271797",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1271797"
+    },
+    {
+      "op": "update",
+      "id": "nmah_529952",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_529952"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1402802",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1402802"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1320676",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1320676"
+    },
+    {
+      "op": "update",
+      "id": "nmah_375503",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_375503"
+    },
+    {
+      "op": "update",
+      "id": "nmah_984635",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_984635"
+    },
+    {
+      "op": "update",
+      "id": "nmah_882674",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_882674"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1223218",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1223218"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1408510",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1408510"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1140122",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1140122"
+    },
+    {
+      "op": "update",
+      "id": "nmah_1236548",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-UPDATE-nmah_1236548"
+    },
+    {
+      "op": "delete",
+      "id": "nmah_1293825",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt"
+    },
+    {
+      "op": "delete",
+      "id": "nmah_1233689",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt"
+    },
+    {
+      "op": "delete",
+      "id": "nmah_1220972",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt"
+    },
+    {
+      "op": "delete",
+      "id": "nmah_1297241",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt"
+    },
+    {
+      "op": "delete",
+      "id": "nmah_1296636",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.0",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.0"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.1",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.1"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.2",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.2"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.3",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.3"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.4",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.4"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.5",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.5"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.6",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.6"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.7",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.7"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.8",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.8"
+    },
+    {
+      "op": "add",
+      "id": "snapshotadd.1798513143.9",
+      "unit": "NMAH",
+      "rel": "nmah/16.txt",
+      "marker": "SNAPSHOT-ADD-snapshotadd.1798513143.9"
+    }
+  ]
+}

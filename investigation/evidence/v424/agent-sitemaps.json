@@ -1,0 +1,85 @@
+{
+  "label": "agent-sitemaps",
+  "cmd": [
+    "python3",
+    "scripts/build_sitemaps.py"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {},
+  "rc": 0,
+  "wall_s": 125.9528,
+  "user_s": 121.86,
+  "sys_s": 2.81,
+  "max_rss_kib": 1239996,
+  "major_faults": 0,
+  "minor_faults": 972666,
+  "fs_inputs": 4997424,
+  "fs_outputs": 184920,
+  "voluntary_ctx": 1278,
+  "involuntary_ctx": 516,
+  "swaps": 0,
+  "cpu_s": 124.67,
+  "sampled_peak_tree_rss_kib": 1241616,
+  "samples": 2477,
+  "stdout_tail": "{\n  \"base\": \"https://smithsonian-agent.lab.nift.dev\",\n  \"mode\": \"full\",\n  \"delta\": false,\n  \"events\": 0,\n  \"units\": [],\n  \"pages\": false,\n  \"urls_written\": 17360055,\n  \"affected_shards\": 0,\n  \"total_urls\": 17360055,\n  \"sitemap_files\": 448,\n  \"index_bytes\": 44164,\n  \"total_bytes\": 93684569,\n  \"seconds\": 125.884\n}\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 2889723904,
+    "sampled_peak_bytes": 2889723904,
+    "sampled_peak_anon_kib": 1232680,
+    "sampled_peak_file_kib": 2590948,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 102400,
+      "file": 2653515776,
+      "kernel": 9908224,
+      "slab": 9560560,
+      "pagetables": 45056,
+      "pgmajfault": 0,
+      "pgfault": 972738,
+      "workingset_refault_file": 10,
+      "workingset_refault_anon": 0,
+      "file_dirty": 5832704,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 972890,
+    "pgsteal_kswapd": 561792,
+    "pgsteal_direct": 320,
+    "pgscan_kswapd": 561792,
+    "pgscan_direct": 320,
+    "workingset_refault_file": 55,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.reads": 4,
+    "sda.read_sectors": 96,
+    "sda.writes": 18,
+    "sda.write_sectors": 272,
+    "sda.io_ms": 4,
+    "sdb.reads": 19849,
+    "sdb.read_sectors": 4997448,
+    "sdb.writes": 26949,
+    "sdb.write_sectors": 2790560,
+    "sdb.io_ms": 26799
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30878488,
+    "Cached": 13975888,
+    "SwapCached": 1056,
+    "Dirty": 5508,
+    "Writeback": 0
+  }
+}

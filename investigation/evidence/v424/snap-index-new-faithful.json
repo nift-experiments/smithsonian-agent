@@ -1,0 +1,112 @@
+{
+  "cmd": [
+    "/usr/bin/python3",
+    "/data/scripts/measure_run.py",
+    "--cwd",
+    "/data/projects/subset-faithful",
+    "--out",
+    "/data/evidence/v424/snap-index-new-faithful.measure.json",
+    "--",
+    "/usr/bin/python3",
+    "/data/projects/subset-faithful/scripts/snapshot_reconcile.py",
+    "index",
+    "--raw",
+    "/data/subsets/raw-100k-snap",
+    "--out",
+    "/data/projects/subset-faithful/generated/snap-new.sqlite",
+    "--workers",
+    "8"
+  ],
+  "rc": 0,
+  "wall_s": 0.499,
+  "stdout_tail": "{\"label\": \"\", \"rc\": 0, \"wall_s\": 0.4617, \"user_s\": 1.1, \"sys_s\": 0.13, \"cpu_s\": 1.23, \"max_rss_kib\": 42756, \"major_faults\": 0, \"minor_faults\": 28989, \"fs_inputs\": 0, \"fs_outputs\": 24616}\n{\n  \"raw\": \"/data/subsets/raw-100k-snap\",\n  \"index\": \"/data/projects/subset-faithful/generated/snap-new.sqlite\",\n  \"files\": 53,\n  \"records\": 101138,\n  \"skipped\": 0,\n  \"bytes\": 12603392,\n  \"seconds\": 0.355\n}\n",
+  "stderr_tail": "",
+  "measure": {
+    "label": "",
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/subset-faithful/scripts/snapshot_reconcile.py",
+      "index",
+      "--raw",
+      "/data/subsets/raw-100k-snap",
+      "--out",
+      "/data/projects/subset-faithful/generated/snap-new.sqlite",
+      "--workers",
+      "8"
+    ],
+    "cwd": "/data/projects/subset-faithful",
+    "env": {},
+    "rc": 0,
+    "wall_s": 0.4617,
+    "user_s": 1.1,
+    "sys_s": 0.13,
+    "max_rss_kib": 42756,
+    "major_faults": 0,
+    "minor_faults": 28989,
+    "fs_inputs": 0,
+    "fs_outputs": 24616,
+    "voluntary_ctx": 482,
+    "involuntary_ctx": 77,
+    "swaps": 0,
+    "cpu_s": 1.23,
+    "sampled_peak_tree_rss_kib": 179972,
+    "samples": 9,
+    "stdout_tail": "{\n  \"raw\": \"/data/subsets/raw-100k-snap\",\n  \"index\": \"/data/projects/subset-faithful/generated/snap-new.sqlite\",\n  \"files\": 53,\n  \"records\": 101138,\n  \"skipped\": 0,\n  \"bytes\": 12603392,\n  \"seconds\": 0.355\n}\n",
+    "stderr_tail": "",
+    "cgroup": {
+      "peak_bytes": 80908288,
+      "sampled_peak_bytes": 78876672,
+      "sampled_peak_anon_kib": 66688,
+      "sampled_peak_file_kib": 12308,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "stat_final": {
+        "anon": 0,
+        "file": 12607488,
+        "kernel": 446464,
+        "slab": 397216,
+        "pagetables": 0,
+        "pgmajfault": 0,
+        "pgfault": 29067,
+        "workingset_refault_file": 0,
+        "workingset_refault_anon": 0,
+        "file_dirty": 0,
+        "file_writeback": 0
+      }
+    },
+    "vm_delta": {
+      "pgmajfault": 0,
+      "pgfault": 29211,
+      "pgsteal_kswapd": 0,
+      "pgsteal_direct": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_direct": 0,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "workingset_activate_file": 0,
+      "workingset_activate_anon": 0
+    },
+    "disk_delta": {
+      "sda.writes": 1,
+      "sda.write_sectors": 8,
+      "sdb.writes": 20,
+      "sdb.write_sectors": 24616,
+      "sdb.io_ms": 6
+    },
+    "meminfo_final": {
+      "MemTotal": 32865076,
+      "MemAvailable": 30283796,
+      "Cached": 6993632,
+      "SwapCached": 596,
+      "Dirty": 56304,
+      "Writeback": 0
+    }
+  },
+  "report": {}
+}

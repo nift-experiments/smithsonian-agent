@@ -1,0 +1,239 @@
+{
+  "project": "/data/projects/subset-faithful",
+  "mode": "faithful",
+  "op": "add",
+  "count": 10,
+  "generated": "2026-12-29T02:54:50Z",
+  "overlay_before": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 12054574,
+    "overlay_bytes": 144,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 112230,
+    "final_count": 112230,
+    "op_count": 0,
+    "payload_size": 0
+  },
+  "marker": "BULKADD-10-1798512890",
+  "incremental": {
+    "cmd": [
+      "/usr/bin/python3",
+      "/data/projects/subset-faithful/scripts/incremental.py",
+      "--event",
+      "/data/projects/subset-faithful/generated/bench-events/add-10.json",
+      "--report-out",
+      "/data/projects/subset-faithful/generated/bench-inc-add-10.json"
+    ],
+    "rc": 0,
+    "wall_s": 0.931,
+    "stdout_tail": "{\n  \"events\": 10,\n  \"decision\": \"targeted\",\n  \"fallback_reasons\": [],\n  \"changed_shared\": [],\n  \"targets\": 47,\n  \"seconds\": 0.892,\n  \"stages\": {\n    \"prepare\": 0.1088,\n    \"tracking_registry\": 0.0171,\n    \"nift_build\": 0.1123,\n    \"search_update\": 0.426,\n    \"sitemaps\": 0.2247\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 32.625,\n    \"tracking_registry\": 18.375,\n    \"nift_build\": 75.148,\n    \"search_update\": null,\n    \"sitemaps\": 21.375\n  }\n}\n",
+    "stderr_tail": "",
+    "event_file_bytes": 60572,
+    "report": {
+      "mode": "faithful",
+      "events": 10,
+      "ops": [
+        "add"
+      ],
+      "strategy_requested": "auto",
+      "decision": "targeted",
+      "fallback_reasons": [],
+      "changed_shared": [],
+      "affected_names": [
+        "object/aag/benchadd.faithful.10.1798512890.0",
+        "object/acah/benchadd.faithful.10.1798512890.1",
+        "object/chndm/benchadd.faithful.10.1798512890.2",
+        "object/eepa/benchadd.faithful.10.1798512890.3",
+        "object/fsa/benchadd.faithful.10.1798512890.4",
+        "object/fsg/benchadd.faithful.10.1798512890.5",
+        "object/hsfa/benchadd.faithful.10.1798512890.6",
+        "object/naa/benchadd.faithful.10.1798512890.7",
+        "object/nasm/benchadd.faithful.10.1798512890.8",
+        "object/nasmac/benchadd.faithful.10.1798512890.9",
+        "about",
+        "developers",
+        "/",
+        "institutions",
+        "institutions/aag",
+        "institutions/acah",
+        "institutions/chndm",
+        "institutions/eepa",
+        "institutions/fsa",
+        "institutions/fsg",
+        "institutions/hsfa",
+        "institutions/naa",
+        "institutions/nasm",
+        "institutions/nasmac",
+        "licences",
+        "rights",
+        "search",
+        "collections/aag/see-more-items-in-bedman-brothers-company-records-b51236c927",
+        "collections/aag/see-more-items-in-bedman-brothers-company-records-series-1-business-re-f3b2e22f3e",
+        "collections/acah/see-more-items-in-frances-benjamin-johnston-and-thomas-w-smillie-glass-f982b6d96d",
+        "collections/acah/see-more-items-in-frances-benjamin-johnston-and-thomas-w-smillie-glass-0fef94b93e",
+        "collections/chndm/see-more-items-in-cooper-hewitt-smithsonian-design-museum-collection-16cc4e7c71",
+        "collections/chndm/see-more-items-in-textiles-department-bbcc096ccd",
+        "collections/eepa/see-more-items-in-lynn-mclaren-photographs-aa97158042",
+        "collections/eepa/see-more-items-in-lynn-mclaren-photographs-slides-9bd06e4582",
+        "collections/fsa/see-more-items-in-james-cahill-papers-2b1c52daba",
+        "collections/fsa/see-more-items-in-james-cahill-papers-series-1-biographical-247d2067a0",
+        "collections/fsg/related-online-resources-google-arts-culture-800fd17446",
+        "collections/fsg/see-more-items-in-national-museum-of-asian-art-ea1eb9ba73",
+        "collections/hsfa/see-more-items-in-lisa-chickering-and-jeanne-porterfield-collection-d25fed87e6",
+        "collections/hsfa/see-more-items-in-lisa-chickering-and-jeanne-porterfield-collection-se-e12dd51b62",
+        "collections/naa/see-more-items-in-eugene-irving-knez-papers-ceb21bf064",
+        "collections/nasm/exhibit-station-restoration-hangar-overlook-60fd31ec69",
+        "collections/nasm/location-steven-f-udvar-hazy-center-in-chantilly-va-ced17be5ff",
+        "collections/nasm/see-more-items-in-national-air-and-space-museum-collection-72a0c975fb",
+        "collections/nasmac/see-more-items-in-national-air-and-space-museum-technical-reference-fi-9166e9db79",
+        "collections/nasmac/see-more-items-in-national-air-and-space-museum-technical-reference-fi-df38234f84"
+      ],
+      "deleted_names": [],
+      "targets": 47,
+      "seconds": 0.892,
+      "stages": {
+        "prepare": 0.1088,
+        "tracking_registry": 0.0171,
+        "nift_build": 0.1123,
+        "search_update": 0.426,
+        "sitemaps": 0.2247
+      },
+      "stage_rss_mib": {
+        "prepare": 32.625,
+        "tracking_registry": 18.375,
+        "nift_build": 75.148,
+        "search_update": null,
+        "sitemaps": 21.375
+      },
+      "detail": {
+        "prepare": {
+          "command": [
+            "/data/projects/subset-faithful/.build/prepare-go",
+            "--root",
+            "/data/projects/subset-faithful",
+            "--mode",
+            "faithful",
+            "--changed",
+            "/data/projects/subset-faithful/generated/bench-events/add-10.json"
+          ],
+          "seconds": 0.1088,
+          "max_rss_mib": 32.625,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "tracking_registry": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "track",
+            "--batch",
+            "/data/projects/subset-faithful/generated/tracked-batch.jsonl"
+          ],
+          "seconds": 0.0171,
+          "max_rss_mib": 18.375,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        "nift_build": {
+          "command": [
+            "/root/bin/nift-v4.24.0",
+            "build",
+            "object/aag/benchadd.faithful.10.1798512890.0",
+            "object/acah/benchadd.faithful.10.1798512890.1",
+            "object/chndm/benchadd.faithful.10.1798512890.2",
+            "object/eepa/benchadd.faithful.10.1798512890.3",
+            "object/fsa/benchadd.faithful.10.1798512890.4",
+            "object/fsg/benchadd.faithful.10.1798512890.5",
+            "object/hsfa/benchadd.faithful.10.1798512890.6",
+            "object/naa/benchadd.faithful.10.1798512890.7",
+            "object/nasm/benchadd.faithful.10.1798512890.8",
+            "object/nasmac/benchadd.faithful.10.1798512890.9",
+            "about",
+            "developers",
+            "/",
+            "institutions",
+            "institutions/aag",
+            "institutions/acah",
+            "institutions/chndm",
+            "institutions/eepa",
+            "institutions/fsa",
+            "institutions/fsg",
+            "institutions/hsfa",
+            "institutions/naa",
+            "institutions/nasm",
+            "institutions/nasmac",
+            "licences",
+            "rights",
+            "search",
+            "collections/aag/see-more-items-in-bedman-brothers-company-records-b51236c927",
+            "collections/aag/see-more-items-in-bedman-brothers-company-records-series-1-business-re-f3b2e22f3e",
+            "collections/acah/see-more-items-in-frances-benjamin-johnston-and-thomas-w-smillie-glass-f982b6d96d",
+            "collections/acah/see-more-items-in-frances-benjamin-johnston-and-thomas-w-smillie-glass-0fef94b93e",
+            "collections/chndm/see-more-items-in-cooper-hewitt-smithsonian-design-museum-collection-16cc4e7c71",
+            "collections/chndm/see-more-items-in-textiles-department-bbcc096ccd",
+            "collections/eepa/see-more-items-in-lynn-mclaren-photographs-aa97158042",
+            "collections/eepa/see-more-items-in-lynn-mclaren-photographs-slides-9bd06e4582",
+            "collections/fsa/see-more-items-in-james-cahill-papers-2b1c52daba",
+            "collections/fsa/see-more-items-in-james-cahill-papers-series-1-biographical-247d2067a0",
+            "collections/fsg/related-online-resources-google-arts-culture-800fd17446",
+            "collections/fsg/see-more-items-in-national-museum-of-asian-art-ea1eb9ba73",
+            "collections/hsfa/see-more-items-in-lisa-chickering-and-jeanne-porterfield-collection-d25fed87e6",
+            "collections/hsfa/see-more-items-in-lisa-chickering-and-jeanne-porterfield-collection-se-e12dd51b62",
+            "collections/naa/see-more-items-in-eugene-irving-knez-papers-ceb21bf064",
+            "collections/nasm/exhibit-station-restoration-hangar-overlook-60fd31ec69",
+            "collections/nasm/location-steven-f-udvar-hazy-center-in-chantilly-va-ced17be5ff",
+            "collections/nasm/see-more-items-in-national-air-and-space-museum-collection-72a0c975fb",
+            "collections/nasmac/see-more-items-in-national-air-and-space-museum-technical-reference-fi-9166e9db79",
+            "collections/nasmac/see-more-items-in-national-air-and-space-museum-technical-reference-fi-df38234f84"
+          ],
+          "seconds": 0.1123,
+          "max_rss_mib": 75.148,
+          "stdout_tail": "\ud83d\udce6 all 47 specified files built successfully\ntime taken: 0.108528 seconds\n",
+          "stderr_tail": "",
+          "mode": "targeted",
+          "targets": 47
+        },
+        "search_update": {
+          "command": [
+            "in-process",
+            "update_search.apply"
+          ],
+          "seconds": 0.426,
+          "changes": {
+            "add": 10
+          }
+        },
+        "sitemaps": {
+          "command": [
+            "/usr/bin/python3",
+            "/data/projects/subset-faithful/scripts/build_sitemaps.py",
+            "--event",
+            "/data/projects/subset-faithful/generated/bench-events/add-10.json",
+            "--pages"
+          ],
+          "seconds": 0.2247,
+          "max_rss_mib": 21.375,
+          "stdout_tail": "{\n  \"base\": \"https://smithsonian.lab.nift.dev\",\n  \"mode\": \"incremental\",\n  \"delta\": true,\n  \"events\": 1,\n  \"units\": [],\n  \"pages\": true,\n  \"urls_written\": 11107,\n  \"affected_shards\": 11,\n  \"total_urls\": null,\n  \"sitemap_files\": 11,\n  \"index_bytes\": 1109,\n  \"total_bytes\": 165263,\n  \"seconds\": 0.171\n}\n",
+          "stderr_tail": ""
+        }
+      }
+    }
+  },
+  "verify": {
+    "checked": 10,
+    "bad": [],
+    "bad_count": 0,
+    "marker_found": 10
+  },
+  "overlay_after": {
+    "overlay_exists": true,
+    "tracked_json_bytes": 12055690,
+    "overlay_bytes": 1210,
+    "overlay_magic": "NIFTTRKOV2\u0000\u0000\u0000\u0000\u0000\u0000",
+    "overlay_version": 3,
+    "base_count": 112230,
+    "final_count": 112240,
+    "op_count": 10,
+    "payload_size": 1066
+  }
+}

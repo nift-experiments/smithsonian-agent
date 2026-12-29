@@ -51,7 +51,7 @@ def page_html_path(project: Path, name: str) -> Path:
     return project / "public" / (name + ".html")
 
 
-def pick_raw_records(raw_root: str, count: int) -> list[dict]:
+def pick_raw_records(raw_root: str, count: int, project: Path | None = None) -> list[dict]:
     out = []
     files = sorted(p for p in Path(raw_root).glob("*/*.txt") if p.name != "index.txt")
     # prefer NMAH-like large collection-object shard for straightforward edanmdm records
@@ -74,6 +74,10 @@ def pick_raw_records(raw_root: str, count: int) -> list[dict]:
                     rid = dnr.get("record_ID")
                     if not rid:
                         continue
+                    if project is not None:
+                        nm = name_for(project, rid_of(rec), unit_of(rec))
+                        if not (project / "generated" / "data" / "routes" / (nm + ".json")).exists():
+                            continue
                     out.append(rec)
                     if len(out) >= count:
                         return out
@@ -201,7 +205,7 @@ def main() -> None:
     # edit workloads
     if "edits" in scenarios:
         maxn = max(counts)
-        raw_records = pick_raw_records(a.raw, maxn + 5)
+        raw_records = pick_raw_records(a.raw, maxn + 5, project)
         edit_results = {}
         for n in counts:
             recs = raw_records[:n]
@@ -228,7 +232,7 @@ def main() -> None:
             print(f"edit {n}: update wall={rep.get('pipeline_wall_s')}s stages={rep.get('stages')} markers={markers_found}/{n}; revert wall={rep_rev.get('pipeline_wall_s')}s restored={restored}/{n}", flush=True)
         results["scenarios"]["edits"] = edit_results
     if "add-delete" in scenarios:
-        rec = pick_raw_records(a.raw, 1)[0]
+        rec = pick_raw_records(a.raw, 1, project)[0]
         added = copy.deepcopy(rec)
         added_rid = "benchmark_added_20261225"
         c = added.setdefault("content", {})
@@ -273,7 +277,7 @@ def main() -> None:
         try:
             partial.write_bytes(orig + f"\n<!-- {marker} -->\n".encode())
             rep = run_incremental(project, [], "shared-partial")
-            tgt_rec = pick_raw_records(a.raw, 1)[0]; tgt = project / "public" / (name_for(project, rid_of(tgt_rec), unit_of(tgt_rec)) + ".html")
+            tgt_rec = pick_raw_records(a.raw, 1, project)[0]; tgt = project / "public" / (name_for(project, rid_of(tgt_rec), unit_of(tgt_rec)) + ".html")
             shared["partial_edit"] = {"report": rep, "marker_in_target": marker in tgt.read_text(errors="replace") if tgt.exists() else False}
         finally:
             partial.write_bytes(orig)

@@ -1,0 +1,88 @@
+{
+  "label": "record_target_after_global_validation",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build",
+    "r/0d/AAA.dickelea_ref65"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 0.1525,
+  "user_s": 0.0,
+  "sys_s": 0.0,
+  "max_rss_kib": 10752,
+  "major_faults": 42,
+  "minor_faults": 385,
+  "fs_inputs": 10880,
+  "fs_outputs": 72,
+  "voluntary_ctx": 116,
+  "involuntary_ctx": 0,
+  "swaps": 0,
+  "cpu_s": 0.0,
+  "sampled_peak_tree_rss_kib": 11656,
+  "samples": 3,
+  "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.092598 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 7143424,
+    "sampled_peak_bytes": 6778880,
+    "sampled_peak_anon_kib": 752,
+    "sampled_peak_file_kib": 5280,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 5607424,
+      "kernel": 61440,
+      "slab": 40120,
+      "pagetables": 0,
+      "pgmajfault": 42,
+      "pgfault": 505,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 4096,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 54,
+    "pgfault": 656,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 69,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 48,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.reads": 81,
+    "sda.read_sectors": 13264,
+    "sda.writes": 1,
+    "sda.write_sectors": 8,
+    "sda.io_ms": 17,
+    "sdb.reads": 64,
+    "sdb.read_sectors": 544,
+    "sdb.writes": 5,
+    "sdb.write_sectors": 176,
+    "sdb.io_ms": 75
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30279608,
+    "Cached": 2081860,
+    "SwapCached": 3156,
+    "Dirty": 68,
+    "Writeback": 12
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "label": "subset-agent-10000-prepare",
+  "cmd": [
+    "/usr/bin/python3",
+    "/data/projects/subset10-agent/scripts/prepare.py",
+    "--raw",
+    "/data/subsets/raw-10k",
+    "--workers",
+    "8"
+  ],
+  "cwd": "/data/projects/subset10-agent",
+  "env": {
+    "GOGC": "400",
+    "SMITHSONIAN_AUTO_DUPLICATES": "0"
+  },
+  "rc": 0,
+  "wall_s": 1.6211,
+  "user_s": 2.2,
+  "sys_s": 0.56,
+  "max_rss_kib": 247680,
+  "major_faults": 8,
+  "minor_faults": 113600,
+  "fs_inputs": 240,
+  "fs_outputs": 127288,
+  "voluntary_ctx": 2378,
+  "involuntary_ctx": 51,
+  "swaps": 0,
+  "cpu_s": 2.76,
+  "sampled_peak_tree_rss_kib": 249784,
+  "samples": 32,
+  "stdout_tail": "",
+  "stderr_tail": "prepared 11483 records, 0 collection pages in 1.2s\n",
+  "cgroup": {
+    "peak_bytes": 336863232,
+    "sampled_peak_bytes": 335552512,
+    "sampled_peak_anon_kib": 246136,
+    "sampled_peak_file_kib": 61852,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 98304,
+      "file": 64712704,
+      "kernel": 19177472,
+      "slab": 18495856,
+      "pagetables": 49152,
+      "pgmajfault": 6,
+      "pgfault": 113678,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 60530688,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 6,
+    "pgfault": 113831,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.reads": 8,
+    "sda.read_sectors": 160,
+    "sda.writes": 1,
+    "sda.write_sectors": 8,
+    "sda.io_ms": 4,
+    "sdb.reads": 10,
+    "sdb.read_sectors": 80,
+    "sdb.io_ms": 12
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30700932,
+    "Cached": 3691688,
+    "SwapCached": 1808,
+    "Dirty": 163192,
+    "Writeback": 4
+  }
+}

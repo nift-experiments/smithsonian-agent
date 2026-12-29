@@ -1,0 +1,91 @@
+{
+  "label": "track_add",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "track",
+    "--batch",
+    "/data/projects/agent/generated/target-mutation-add-1798505889.jsonl"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback",
+    "NIFT_TRACKING_OVERLAY_MAX_OPS": "8",
+    "NIFT_TRACKING_OVERLAY_MAX_BYTES": "8388608"
+  },
+  "rc": 0,
+  "wall_s": 0.1023,
+  "user_s": 0.0,
+  "sys_s": 0.0,
+  "max_rss_kib": 10500,
+  "major_faults": 1,
+  "minor_faults": 2353,
+  "fs_inputs": 5152,
+  "fs_outputs": 24,
+  "voluntary_ctx": 46,
+  "involuntary_ctx": 0,
+  "swaps": 0,
+  "cpu_s": 0.0,
+  "sampled_peak_tree_rss_kib": 9536,
+  "samples": 2,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 7946240,
+    "sampled_peak_bytes": 5324800,
+    "sampled_peak_anon_kib": 2536,
+    "sampled_peak_file_kib": 2224,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 2678784,
+      "kernel": 53248,
+      "slab": 32320,
+      "pagetables": 0,
+      "pgmajfault": 1,
+      "pgfault": 2435,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 4096,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 1,
+    "pgfault": 2576,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 79,
+    "workingset_refault_anon": 42,
+    "workingset_activate_file": 29,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.reads": 2,
+    "sda.read_sectors": 224,
+    "sda.writes": 1,
+    "sda.write_sectors": 8,
+    "sda.io_ms": 2,
+    "sdb.reads": 41,
+    "sdb.read_sectors": 4928,
+    "sdb.writes": 11,
+    "sdb.write_sectors": 384,
+    "sdb.io_ms": 62
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 30293120,
+    "Cached": 2084640,
+    "SwapCached": 2996,
+    "Dirty": 112,
+    "Writeback": 0
+  }
+}

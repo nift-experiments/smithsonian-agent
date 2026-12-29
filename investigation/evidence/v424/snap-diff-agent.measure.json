@@ -1,0 +1,92 @@
+{
+  "label": "",
+  "cmd": [
+    "/usr/bin/python3",
+    "/data/projects/subset-agent/scripts/snapshot_reconcile.py",
+    "diff",
+    "--old",
+    "/data/projects/subset-agent/generated/snap-base.sqlite",
+    "--new",
+    "/data/projects/subset-agent/generated/snap-new.sqlite",
+    "--new-raw",
+    "/data/subsets/raw-100k-snap",
+    "--events-out",
+    "/data/evidence/v424/snap-events-agent.json",
+    "--report-out",
+    "/data/projects/subset-agent/generated/snapshot-diff-report.json"
+  ],
+  "cwd": "/data/projects/subset-agent",
+  "env": {},
+  "rc": 0,
+  "wall_s": 0.3565,
+  "user_s": 0.29,
+  "sys_s": 0.03,
+  "max_rss_kib": 49400,
+  "major_faults": 0,
+  "minor_faults": 14785,
+  "fs_inputs": 0,
+  "fs_outputs": 464,
+  "voluntary_ctx": 1,
+  "involuntary_ctx": 1,
+  "swaps": 0,
+  "cpu_s": 0.32,
+  "sampled_peak_tree_rss_kib": 50648,
+  "samples": 7,
+  "stdout_tail": "{\n  \"old_index\": \"/data/projects/subset-agent/generated/snap-base.sqlite\",\n  \"new_index\": \"/data/projects/subset-agent/generated/snap-new.sqlite\",\n  \"old_records\": 101133,\n  \"new_records\": 101138,\n  \"events\": 115,\n  \"counts\": {\n    \"add\": 10,\n    \"update\": 100,\n    \"delete\": 5\n  },\n  \"event_file\": \"/data/evidence/v424/snap-events-agent.json\",\n  \"event_bytes\": 230188,\n  \"seconds\": 0.276\n}\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 39366656,
+    "sampled_peak_bytes": 38891520,
+    "sampled_peak_anon_kib": 37264,
+    "sampled_peak_file_kib": 208,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 102400,
+      "file": 241664,
+      "kernel": 253952,
+      "slab": 39536,
+      "pagetables": 49152,
+      "pgmajfault": 0,
+      "pgfault": 14858,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 4096,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 15010,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 1,
+    "sda.write_sectors": 8,
+    "sda.io_ms": 1,
+    "sdb.writes": 2,
+    "sdb.write_sectors": 464,
+    "sdb.io_ms": 1
+  },
+  "meminfo_final": {
+    "MemTotal": 32865076,
+    "MemAvailable": 29886008,
+    "Cached": 6966076,
+    "SwapCached": 596,
+    "Dirty": 57488,
+    "Writeback": 0
+  }
+}

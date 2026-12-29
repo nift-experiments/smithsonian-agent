@@ -1,0 +1,14 @@
+{
+  "label": "resume-10%",
+  "args": [
+    "build"
+  ],
+  "wall_s": 5.294,
+  "cpu_s": 33.284,
+  "peak_rss_kib": 208344,
+  "max_rss_kib": 208344,
+  "exit_code": 0,
+  "built": 100702,
+  "stdout_tail": "rebuild causes:\n  \u21b3 generated output is missing \u2192 100695 files\n  \u21b3 page build metadata is missing \u2192 100702 files\naffected files: object/nmah/nmah_1590566, object/nmah/nmah_1832370, object/nmah/nmah_1852274, object/nmah/nmah_1344772, object/nmah/nmah_1344715  +100697 more\n\ud83d\udce6 100702 files rebuilt successfully\ntime taken: 5.24791 seconds\n",
+  "stderr_tail": ""
+}

@@ -1,0 +1,14 @@
+{
+  "label": "noop-50%",
+  "args": [
+    "build"
+  ],
+  "wall_s": 0.152,
+  "cpu_s": 0.362,
+  "peak_rss_kib": 31344,
+  "max_rss_kib": 31344,
+  "exit_code": 0,
+  "built": 0,
+  "stdout_tail": "\u2713 101167 tracked files are up to date\ntime taken: 0.121319 seconds\n",
+  "stderr_tail": ""
+}
