@@ -1,0 +1,50 @@
+{
+  "hosts": [
+    {
+      "name": "big",
+      "id": 115142028,
+      "plan": "g7-highmem-4",
+      "region": "us-sea",
+      "created": "2026-12-29 04:36 UTC",
+      "hours": 6.53,
+      "price_hour": 0.36,
+      "cost_usd": 2.35,
+      "status": "deleted; API HTTP404 confirmed"
+    },
+    {
+      "name": "big2",
+      "id": 115153948,
+      "plan": "g7-highmem-4",
+      "region": "us-sea",
+      "created": "2026-12-29 07:53 UTC",
+      "hours": 3.24,
+      "price_hour": 0.36,
+      "cost_usd": 1.17,
+      "status": "deleted; API HTTP404 confirmed"
+    }
+  ],
+  "volumes": [
+    {
+      "name": "nift-smith-v424-big-data",
+      "id": 20089503,
+      "size_gb": 1024,
+      "region": "us-sea",
+      "hours": 6.53,
+      "price_hour": 0.14027,
+      "cost_usd": 0.92,
+      "status": "deleted; API HTTP404 confirmed"
+    },
+    {
+      "name": "nift-smith-v424-big2-data",
+      "id": 20092275,
+      "size_gb": 1024,
+      "region": "us-sea",
+      "hours": 3.24,
+      "price_hour": 0.14027,
+      "cost_usd": 0.45,
+      "status": "deleted; API HTTP404 confirmed"
+    }
+  ],
+  "estimated_total_cost_usd": 4.89,
+  "note": "Estimated from recorded creation and deletion timestamps at g7-highmem-4 US$0.36/h and 1 TiB volume US$0.14027/h; billing-rounded invoice may differ. Both instances and both volumes returned API HTTP 404 after deletion. No plan probes were created in this final round."
+}

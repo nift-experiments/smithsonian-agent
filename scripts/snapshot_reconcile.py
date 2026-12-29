@@ -215,7 +215,8 @@ def diff_index(old_db: Path, new_db: Path, new_raw: Path, events_out: Path) -> d
                     new_count += 1
                     if oh != nh:
                         rec = load_event_record(new_raw, nrel, noff)
-                        emit({"op": "update", "id": nrid, "unit": nunit, "record": rec})
+                        ev = {"op": "update", "id": nrid, "unit": nunit, "old_unit": ounit, "record": rec}
+                        emit(ev)
                         counts["update"] += 1
                     try:
                         o = next(oi)

@@ -1,0 +1,36 @@
+{
+  "smithsonian": {
+    "test_duplicate_policy.py": {
+      "rc": 0,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"problems\": []\n}\n",
+      "stderr_tail": ""
+    },
+    "test_search_unit_movement.py": {
+      "rc": 0,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"mode\": \"faithful\",\n  \"problems\": []\n}\n",
+      "stderr_tail": ""
+    },
+    "test_facet_accounting.py": {
+      "rc": 0,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"mode\": \"faithful\",\n  \"records\": 1,\n  \"facets\": {\n    \"coll\": 1,\n    \"ot\": 1,\n    \"place\": 1,\n    \"topic\": 1,\n    \"type\": 1,\n    \"unit\": 1\n  },\n  \"ghost_deltas\": {},\n  \"problems\": []\n}\n",
+      "stderr_tail": ""
+    }
+  },
+  "smithsonian-agent": {
+    "test_duplicate_policy.py": {
+      "rc": 0,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"problems\": []\n}\n",
+      "stderr_tail": ""
+    },
+    "test_search_unit_movement.py": {
+      "rc": 0,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"mode\": \"agent\",\n  \"problems\": []\n}\n",
+      "stderr_tail": ""
+    },
+    "test_facet_accounting.py": {
+      "rc": 0,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"mode\": \"agent\",\n  \"records\": 1,\n  \"facets\": {\n    \"ot\": 1,\n    \"type\": 1,\n    \"unit\": 1\n  },\n  \"ghost_deltas\": {},\n  \"problems\": []\n}\n",
+      "stderr_tail": ""
+    }
+  }
+}

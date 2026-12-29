@@ -1,3 +1,5 @@
+> **Corrigendum (final correctness and reliability round).** The current snapshot has 13,568 objects / 48,803,123,483 bytes, 17,364,719 raw occurrences and **17,359,996 unique records**; the earlier 17,356,747 / 17,361,470 / 48,790,489,839 headline came from an older acquisition. The duplicate/search explanation below is superseded: there are zero raw unitCode/bucket mismatches; 4,723 cross-bucket duplicate IDs were selected non-canonically. See [V424-FINAL-ROUND.md](V424-FINAL-ROUND.md), `investigation/evidence/v424-final/`, and the corrected public report for the root cause, fixes, 16/32/64/90 GiB memory series, full-corpus cancellation and maintenance results.
+
 # Smithsonian Open Access v4.24 engineering and hardware scaling round
 
 Official release: **Nift v4.24.0**, Linux x86_64 archive SHA-256 `704d397fd8b7c1a41c6f0eb39b211e19b94f6b0acac6b208bacb10f297f2e642`, extracted executable SHA-256 `43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92`. Nift core was not modified.

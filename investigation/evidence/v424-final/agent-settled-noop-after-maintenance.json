@@ -1,0 +1,87 @@
+{
+  "label": "agent-settled-noop-after-maintenance",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 98.6587,
+  "user_s": 90.31,
+  "sys_s": 189.31,
+  "max_rss_kib": 9530736,
+  "major_faults": 0,
+  "minor_faults": 2455095,
+  "fs_inputs": 1530120,
+  "fs_outputs": 28520,
+  "voluntary_ctx": 5519,
+  "involuntary_ctx": 3834,
+  "swaps": 0,
+  "cpu_s": 279.62,
+  "sampled_peak_tree_rss_kib": 9529772,
+  "samples": 1946,
+  "stdout_tail": "rebuild causes:\n  \u21b3 page build metadata changed \u2192 1056 files\naffected files: /, u, search, about, rights  +1051 more\n\ud83d\udce6 1056 files rebuilt successfully\ntime taken: 98.342043 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 9738035200,
+    "sampled_peak_bytes": 9736581120,
+    "sampled_peak_anon_kib": 5534932,
+    "sampled_peak_file_kib": 765024,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 760340480,
+      "kernel": 3298095104,
+      "slab": 3298081528,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 2455172,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 0,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 29,
+    "pgfault": 2462207,
+    "pgsteal_kswapd": 1271651,
+    "pgsteal_direct": 921,
+    "pgscan_kswapd": 1271683,
+    "pgscan_direct": 921,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sdc.reads": 762,
+    "sdc.read_sectors": 1530120,
+    "sdc.writes": 1078,
+    "sdc.write_sectors": 28088,
+    "sdc.io_ms": 67422,
+    "sda.reads": 201,
+    "sda.read_sectors": 3192,
+    "sda.writes": 256,
+    "sda.write_sectors": 2896,
+    "sda.io_ms": 28
+  },
+  "meminfo_final": {
+    "MemTotal": 92685444,
+    "MemAvailable": 88643700,
+    "Cached": 31251844,
+    "SwapCached": 0,
+    "Dirty": 912,
+    "Writeback": 0
+  }
+}

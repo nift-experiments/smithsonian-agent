@@ -65,9 +65,11 @@ def main() -> None:
         with open(merged, "rb") as src, open(sorted_path, "wb") as dst:
             subprocess.run(["sort", "-S", "2G", "-T", a.tmp, "--parallel=4", "-t", "\t", "-k1,1", "-k2,2", "-k3,3", "-k4,4n"], stdin=src, stdout=dst, check=True, env=env)
         skip = {}
+        canonical = {}
         dups = 0
         total = 0
         current = None
+        current_unit = ""
         first = True
         with open(sorted_path, encoding="utf-8") as f:
             for line in f:
@@ -78,16 +80,20 @@ def main() -> None:
                 total += 1
                 if rid != current:
                     current = rid
+                    current_unit = unit
                     first = True
                     continue
                 if first:
                     first = False
                     dups += 1
+                    canonical[rid] = current_unit
                 skip[f"{rid}\x00{unit}\x00{base}\x00{ln}"] = True
         out_path = Path(a.out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(skip, separators=(",", ":"), sort_keys=True))
-        report = {"files": len(files), "occurrences": total, "duplicate_ids": dups, "skip_entries": len(skip), "seconds": round(time.perf_counter() - t0, 3), "raw": a.raw}
+        canon_path = out_path.parent / "duplicate-canonical.json"
+        canon_path.write_text(json.dumps(canonical, separators=(",", ":"), sort_keys=True))
+        report = {"files": len(files), "occurrences": total, "duplicate_ids": dups, "skip_entries": len(skip), "canonical_units": len(canonical), "seconds": round(time.perf_counter() - t0, 3), "raw": a.raw}
         out_path.with_suffix(".report.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2), flush=True)
     finally:

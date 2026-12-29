@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "records": 17359996,
+  "fts_count": 17359996,
+  "expected_records": 17359996,
+  "facet_sums": {
+    "ot": 15133923,
+    "type": 17359996,
+    "unit": 17359996
+  },
+  "seconds": 1.628
+}

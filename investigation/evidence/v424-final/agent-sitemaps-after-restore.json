@@ -1,0 +1,83 @@
+{
+  "label": "agent-sitemaps-after-restore",
+  "cmd": [
+    "python3",
+    "scripts/build_sitemaps.py"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {},
+  "rc": 0,
+  "wall_s": 128.7106,
+  "user_s": 125.13,
+  "sys_s": 3.54,
+  "max_rss_kib": 1243976,
+  "major_faults": 0,
+  "minor_faults": 987794,
+  "fs_inputs": 8,
+  "fs_outputs": 184912,
+  "voluntary_ctx": 4,
+  "involuntary_ctx": 522,
+  "swaps": 0,
+  "cpu_s": 128.67,
+  "sampled_peak_tree_rss_kib": 1245600,
+  "samples": 2545,
+  "stdout_tail": "{\n  \"base\": \"https://smithsonian-agent.lab.nift.dev\",\n  \"mode\": \"full\",\n  \"delta\": false,\n  \"events\": 0,\n  \"units\": [],\n  \"pages\": false,\n  \"urls_written\": 17360055,\n  \"affected_shards\": 0,\n  \"total_urls\": 17360055,\n  \"sitemap_files\": 448,\n  \"index_bytes\": 44164,\n  \"total_bytes\": 93684569,\n  \"seconds\": 128.627\n}\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 1321598976,
+    "sampled_peak_bytes": 1321598976,
+    "sampled_peak_anon_kib": 1236432,
+    "sampled_peak_file_kib": 92208,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 94683136,
+      "kernel": 3837952,
+      "slab": 3538736,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 987871,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 29409280,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 1005541,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sdc.reads": 1,
+    "sdc.read_sectors": 8,
+    "sdc.writes": 3638,
+    "sdc.write_sectors": 207024,
+    "sdc.io_ms": 335,
+    "sda.writes": 256,
+    "sda.write_sectors": 2640,
+    "sda.io_ms": 7
+  },
+  "meminfo_final": {
+    "MemTotal": 92685444,
+    "MemAvailable": 88830880,
+    "Cached": 35551484,
+    "SwapCached": 0,
+    "Dirty": 28808,
+    "Writeback": 0
+  }
+}

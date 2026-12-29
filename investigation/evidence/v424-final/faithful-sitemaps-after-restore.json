@@ -1,0 +1,83 @@
+{
+  "label": "faithful-sitemaps-after-restore",
+  "cmd": [
+    "python3",
+    "scripts/build_sitemaps.py"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {},
+  "rc": 0,
+  "wall_s": 151.5969,
+  "user_s": 147.17,
+  "sys_s": 4.37,
+  "max_rss_kib": 1255568,
+  "major_faults": 0,
+  "minor_faults": 1045487,
+  "fs_inputs": 8,
+  "fs_outputs": 133888,
+  "voluntary_ctx": 2,
+  "involuntary_ctx": 555,
+  "swaps": 0,
+  "cpu_s": 151.54,
+  "sampled_peak_tree_rss_kib": 1257220,
+  "samples": 2999,
+  "stdout_tail": "{\n  \"base\": \"https://smithsonian.lab.nift.dev\",\n  \"mode\": \"full\",\n  \"delta\": false,\n  \"events\": 0,\n  \"units\": [],\n  \"pages\": false,\n  \"urls_written\": 17501234,\n  \"affected_shards\": 0,\n  \"total_urls\": 17501234,\n  \"sitemap_files\": 451,\n  \"index_bytes\": 41740,\n  \"total_bytes\": 67566344,\n  \"seconds\": 151.498\n}\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 1320955904,
+    "sampled_peak_bytes": 1320955904,
+    "sampled_peak_anon_kib": 1248240,
+    "sampled_peak_file_kib": 66776,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 68554752,
+      "kernel": 2797568,
+      "slab": 2776040,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 1045564,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 14782464,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 1064046,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 2,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 2,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 237,
+    "sda.write_sectors": 2608,
+    "sda.io_ms": 6,
+    "sdc.reads": 1,
+    "sdc.read_sectors": 8,
+    "sdc.writes": 595,
+    "sdc.write_sectors": 165712,
+    "sdc.io_ms": 199
+  },
+  "meminfo_final": {
+    "MemTotal": 92685444,
+    "MemAvailable": 88103564,
+    "Cached": 35898352,
+    "SwapCached": 0,
+    "Dirty": 14436,
+    "Writeback": 0
+  }
+}

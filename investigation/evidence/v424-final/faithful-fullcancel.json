@@ -1,0 +1,105 @@
+{
+  "project": "/data/projects/faithful",
+  "mode": "faithful",
+  "nift": "/root/bin/nift-v4.24.0",
+  "fraction": 0.5,
+  "generated": "2026-12-29T08:35:45Z",
+  "metadata_before": {
+    "bytes": 1804269213,
+    "files": 2
+  },
+  "cancel": {
+    "wall_s": 3398.542,
+    "signal_to_exit_ms": 99357.5,
+    "peak_rss_kib": 13151420,
+    "user_s": 3475.872,
+    "sys_s": 1925.515,
+    "exit_code": 143,
+    "progress_done": 8750815,
+    "progress_total": 17501234,
+    "summary_completed": 8750811,
+    "summary_remaining": 8750423,
+    "cgroup_peaks": {
+      "current": 66033143808,
+      "anon": 13440794624,
+      "file": 45161574400,
+      "kernel": 13311746048,
+      "slab": 13295307312,
+      "inactive_file": 42671345664,
+      "active_file": 3027329024,
+      "pagetables": 26525696,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "cgroup_samples": 62495,
+    "stdout_tail": "501234  50%\n  \u2807 building 8750815/17501234  50%\n  \u280f building 8750815/17501234  50%\n  \u280b building 8750815/17501234  50%\n  \u2819 building 8750815/17501234  50%\n  \u2839 building 8750815/17501234  50%\n  \u2838 building 8750815/17501234  50%\n  \u283c building 8750815/17501234  50%\n  \u2834 building 8750815/17501234  50%\n  \u2826 building 8750815/17501234  50%\n  \u2827 building 8750815/17501234  50%\n  \u2807 building 8750815/17501234  50%\n  \u280f building 8750815/17501234  50%\n  \u280b building 8750815/17501234  50%\n  \u2819 building 8750815/17501234  50%\n  \u2839 building 8750815/17501234  50%\n  \u2838 building 8750815/17501234  50%\n  \u283c building 8750815/17501234  50%\n  \u2834 building 8750815/17501234  50%\n  \u2826 building 8750815/17501234  50%\n  \u2827 building 8750815/17501234  50%\n  \u2807 building 8750815/17501234  50%\n  \u280f building 8750815/17501234  50%\n  \u280b building 8750815/17501234  50%\n  \u2819 building 8750815/17501234  50%\n  \u2839 building 8750815/17501234  50%\n  \u2838 building 8750815/17501234  50%\n  \u283c building 8750815/17501234  50%\n  \u2834 building 8750815/17501234  50%\n  \u2826 building 8750815/17501234  50%\n  \u2827 building 8750815/17501234  50%\n  \u2807 building 8750815/17501234  50%\n  \u280f building 8750815/17501234  50%\n  \u280b building 8750815/17501234  50%\n  \u2819 building 8750815/17501234  50%\n  \u2839 building 8750815/17501234  50%\n  \u2838 building 8750815/17501234  50%\n  \u283c building 8750815/17501234  50%\n  \u2834 building 8750815/17501234  50%\n  \u2826 building 8750815/17501234  50%\n  \u2827 building 8750815/17501234  50%\n  \u2807 building 8750815/17501234  50%\n  \u280f building 8750815/17501234  50%\n  \u280b building 8750815/17501234  50%\n  \u2819 building 8750815/17501234  50%\n  \u2839 building 8750815/17501234  50%\n  \u2838 building 8750815/17501234  50%\n  \u283c building 8750815/17501234  50%\n  \u2834 building 8750815/17501234  50%\n  \u2826 building 8750815/17501234  50%\n  \u2827 building 8750815/17501234  50%\n  \u2807 building 8750815/17501234  50%\n  \u280f building 8750815/17501234  50%\n  \u280b building 8750815/17501234  50%\n  \u2819 building 8750815/17501234  50%\n  \u2839 building 8750815/17501234  50%\n  \u2838 building 8750815/17501234  50%\n  \u283c building 8750815/17501234  50%\n  \u2834 building 8750815/17501234  50%\n  \u2826 building 8750815/17501234  50%\n  \u2827 building 8750815/17501234  50%\n  \u2807 building 8750815/17501234  50%\n  \u280f building 8750815/17501234  50%\n  \u280b building 8750815/17501234  50%\n  \u2819 building 8750815/17501234  50%\n  \u2839 building 8750815/17501234  50%\n  \u2838 building 8750815/17501234  50%\n  \u283c building 8750815/17501234  50%\n  \u2834 building 8750815/17501234  50%\n  \u2826 building 8750815/17501234  50%\n  \u2827 building 8750815/17501234  50%\n  \u2807 building 8750815/17501234  50%\n  \u280f building 8750815/17501234  50%\n  \u280b building 8750815/17501234  50%\n  \u2819 building 8750815/17501234  50%\n  \u2839 building 8750815/17501234  50%\n  \u2838 building 8750815/17501234  50%\n  \u283c building 8750815/17501234  50%\n  \u2834 building 8750815/17501234  50%\n  \u2826 building 8750815/17501234  50%\n  \u2827 building 8750815/17501234  50%\nwarning: Cancelling build safely...\n\n\n\n8750811 pages completed.\n\n8750423 pages remaining.\n\n\n\nBuild state saved successfully.\n\nRun nift build to continue.\n\ntime taken: 3397.721086 seconds\n\n"
+  },
+  "metadata_after_cancel": {
+    "bytes": 6347107917,
+    "files": 8
+  },
+  "failed_json": false,
+  "unfinished_exists_after_cancel": false,
+  "inventory_after_cancel": {
+    "file_count": 8750813,
+    "html_count": 8750811
+  },
+  "preserved_sample_count": 2000,
+  "resume": {
+    "wall_s": 3407.357,
+    "peak_rss_kib": 20590972,
+    "user_s": 3308.939,
+    "sys_s": 2045.036,
+    "exit_code": 0,
+    "built": 8750423,
+    "cgroup_peaks": {
+      "current": 53997228032,
+      "anon": 19357683712,
+      "file": 36351655936,
+      "kernel": 9685532672,
+      "slab": 9662983688,
+      "inactive_file": 35606888448,
+      "pagetables": 43331584,
+      "active_file": 1783521280,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "cgroup_samples": 67632,
+    "stdout_tail": "rebuild causes:\n  \u21b3 generated output is missing \u2192 8750423 files\n  \u21b3 page build metadata is missing \u2192 8750423 files\naffected files: object/nmnhbotany/nmnhbotany_12695775, object/nmnhbotany/nmnhbotany_12729621, object/nmnhbotany/nmnhbotany_12710407, object/nmnhbotany/nmnhbotany_12710890, object/nmnhbotany/nmnhbotany_12702596  +8750418 more\n\ud83d\udce6 8750423 files rebuilt successfully\ntime taken: 3405.916715 seconds\n",
+    "stderr_tail": ""
+  },
+  "sample_check": {
+    "checked": 2000,
+    "changed": 0,
+    "examples": []
+  },
+  "metadata_after_resume": {
+    "bytes": 7895470189,
+    "files": 11
+  },
+  "inventory_after_resume": {
+    "file_count": 17501236,
+    "html_count": 17501234,
+    "sample": []
+  },
+  "summary": {
+    "total_pages": 17501234,
+    "preserved": 8750811,
+    "remaining": 8750423,
+    "rebuilt": 8750423,
+    "unnecessary_rebuilt": 0,
+    "cancel_plus_resume_s": 6805.899
+  }
+}

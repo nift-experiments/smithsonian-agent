@@ -1,0 +1,85 @@
+{
+  "label": "faithful-warm-noop-after-fullbuild",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 130.5278,
+  "user_s": 116.88,
+  "sys_s": 335.19,
+  "max_rss_kib": 7810416,
+  "major_faults": 0,
+  "minor_faults": 1480733,
+  "fs_inputs": 2507576,
+  "fs_outputs": 32,
+  "voluntary_ctx": 2006,
+  "involuntary_ctx": 5072,
+  "swaps": 0,
+  "cpu_s": 452.07,
+  "sampled_peak_tree_rss_kib": 7812064,
+  "samples": 2569,
+  "stdout_tail": "\u2713 17501234 tracked files are up to date\ntime taken: 130.334687 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 12446875648,
+    "sampled_peak_bytes": 12446613504,
+    "sampled_peak_anon_kib": 4982504,
+    "sampled_peak_file_kib": 1244964,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 1260314624,
+      "kernel": 6901719040,
+      "slab": 6901696104,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 1480811,
+      "workingset_refault_file": 4976,
+      "workingset_refault_anon": 0,
+      "file_dirty": 0,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 1497734,
+    "pgsteal_kswapd": 1085062,
+    "pgsteal_direct": 2288,
+    "pgscan_kswapd": 1085063,
+    "pgscan_direct": 2288,
+    "workingset_refault_file": 4979,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 1674,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 149,
+    "sda.write_sectors": 1688,
+    "sda.io_ms": 4,
+    "sdc.reads": 4488,
+    "sdc.read_sectors": 2507576,
+    "sdc.writes": 126,
+    "sdc.write_sectors": 30408,
+    "sdc.io_ms": 4233
+  },
+  "meminfo_final": {
+    "MemTotal": 92685444,
+    "MemAvailable": 88082300,
+    "Cached": 35872608,
+    "SwapCached": 0,
+    "Dirty": 0,
+    "Writeback": 0
+  }
+}

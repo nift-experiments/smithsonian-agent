@@ -1,0 +1,92 @@
+{
+  "label": "update-agent-10000",
+  "cmd": [
+    "/usr/bin/python3",
+    "/data/projects/agent/scripts/incremental.py",
+    "--event",
+    "/data/projects/agent/generated/update-events-10000.json",
+    "--report-out",
+    "/data/projects/agent/generated/bench-inc-update-agent-10000.json"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_BIN": "/root/bin/nift-v4.24.0",
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 103.2307,
+  "user_s": 77.14,
+  "sys_s": 99.3,
+  "max_rss_kib": 8160476,
+  "major_faults": 21,
+  "minor_faults": 2142846,
+  "fs_inputs": 374152,
+  "fs_outputs": 458296,
+  "voluntary_ctx": 112434,
+  "involuntary_ctx": 8385,
+  "swaps": 0,
+  "cpu_s": 176.44,
+  "sampled_peak_tree_rss_kib": 8320748,
+  "samples": 2035,
+  "stdout_tail": "{\n  \"events\": 10000,\n  \"decision\": \"full\",\n  \"fallback_reasons\": [\n    \"shared_dependency_changed:.nift/config.json,templates/about.html,templates/developers.html,templates/home.html,templates/institution.html,templates/institutions.html,templates/partials/footer.html,templates/partials/head.html,templates/partials/header.html,templates/record.html,templates/rights.html,templates/search.html,templates/template.html\",\n    \"no_trusted_state\"\n  ],\n  \"changed_shared\": [\n    \".nift/config.json\",\n    \"templates/about.html\",\n    \"templates/developers.html\",\n    \"templates/home.html\",\n    \"templates/institution.html\",\n    \"templates/institutions.html\",\n    \"templates/partials/footer.html\",\n    \"templates/partials/head.html\",\n    \"templates/partials/header.html\",\n    \"templates/record.html\",\n    \"templates/rights.html\",\n    \"templates/search.html\",\n    \"templates/template.html\"\n  ],\n  \"targets\": 0,\n  \"seconds\": 103.057,\n  \"stages\": {\n    \"prepare\": 34.5672,\n    \"nift_build\": 61.5271,\n    \"search_update\": 6.5036\n  },\n  \"stage_rss_mib\": {\n    \"prepare\": 824.809,\n    \"nift_build\": 7969.215,\n    \"search_update\": null\n  }\n}\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 5879369728,
+    "sampled_peak_bytes": 5874651136,
+    "sampled_peak_anon_kib": 5387488,
+    "sampled_peak_file_kib": 340916,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 349102080,
+      "kernel": 29663232,
+      "slab": 29645928,
+      "pagetables": 0,
+      "pgmajfault": 22,
+      "pgfault": 2142945,
+      "workingset_refault_file": 8132,
+      "workingset_refault_anon": 0,
+      "file_dirty": 5312512,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 23,
+    "pgfault": 2161015,
+    "pgsteal_kswapd": 468155,
+    "pgsteal_direct": 128,
+    "pgscan_kswapd": 468155,
+    "pgscan_direct": 128,
+    "workingset_refault_file": 8135,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sdc.reads": 34129,
+    "sdc.read_sectors": 374088,
+    "sdc.writes": 39620,
+    "sdc.write_sectors": 894832,
+    "sdc.io_ms": 35930,
+    "sda.reads": 15,
+    "sda.read_sectors": 232,
+    "sda.writes": 189,
+    "sda.write_sectors": 2016,
+    "sda.io_ms": 10
+  },
+  "meminfo_final": {
+    "MemTotal": 92685444,
+    "MemAvailable": 88289036,
+    "Cached": 34263848,
+    "SwapCached": 0,
+    "Dirty": 9564,
+    "Writeback": 228
+  }
+}

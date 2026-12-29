@@ -1,0 +1,8 @@
+{
+  "checked": 10000,
+  "present": 10000,
+  "marker_found": 10000,
+  "marker_absent": null,
+  "expect_marker": true,
+  "marker": "BULKUPDATE-10000-1798541446"
+}

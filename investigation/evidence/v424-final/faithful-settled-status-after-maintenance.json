@@ -1,0 +1,85 @@
+{
+  "label": "faithful-settled-status-after-maintenance",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "status"
+  ],
+  "cwd": "/data/projects/faithful",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 63.6155,
+  "user_s": 85.64,
+  "sys_s": 114.5,
+  "max_rss_kib": 9154900,
+  "major_faults": 0,
+  "minor_faults": 2009632,
+  "fs_inputs": 1631840,
+  "fs_outputs": 0,
+  "voluntary_ctx": 4562,
+  "involuntary_ctx": 1898,
+  "swaps": 0,
+  "cpu_s": 200.14,
+  "sampled_peak_tree_rss_kib": 9157224,
+  "samples": 1253,
+  "stdout_tail": "Nift status\n\u2713 all 17501234 tracked files are up to date\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 6788222976,
+    "sampled_peak_bytes": 6788222976,
+    "sampled_peak_anon_kib": 5801504,
+    "sampled_peak_file_kib": 815920,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 835506176,
+      "kernel": 80715776,
+      "slab": 80694840,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 2009707,
+      "workingset_refault_file": 384,
+      "workingset_refault_anon": 0,
+      "file_dirty": 0,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 2029129,
+    "pgsteal_kswapd": 126464,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 126464,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 384,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sda.writes": 107,
+    "sda.write_sectors": 1200,
+    "sda.io_ms": 3,
+    "sdc.reads": 9529,
+    "sdc.read_sectors": 1632048,
+    "sdc.writes": 334,
+    "sdc.write_sectors": 4480,
+    "sdc.io_ms": 2928
+  },
+  "meminfo_final": {
+    "MemTotal": 92685444,
+    "MemAvailable": 87135016,
+    "Cached": 31413140,
+    "SwapCached": 0,
+    "Dirty": 0,
+    "Writeback": 0
+  }
+}

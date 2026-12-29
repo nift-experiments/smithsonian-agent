@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "records": 17359996,
+  "fts_count": 17359996,
+  "expected_records": 17359996,
+  "facet_sums": {
+    "coll": 35115373,
+    "ot": 15133923,
+    "place": 48882003,
+    "topic": 22382518,
+    "type": 17359996,
+    "unit": 17359996
+  },
+  "seconds": 2.136
+}

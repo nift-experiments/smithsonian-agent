@@ -51,16 +51,30 @@ def page_html_path(project: Path, name: str) -> Path:
     return project / "public" / (name + ".html")
 
 
+def _duplicate_skip(project: Path | None) -> set[str]:
+    if project is None:
+        return set()
+    p = project / "generated" / "duplicate-skip.json"
+    if not p.exists():
+        return set()
+    try:
+        return set(json.loads(p.read_text()).keys())
+    except Exception:
+        return set()
+
+
 def pick_raw_records(raw_root: str, count: int, project: Path | None = None) -> list[dict]:
     out = []
+    skip = _duplicate_skip(project)
     files = sorted(p for p in Path(raw_root).glob("*/*.txt") if p.name != "index.txt")
     # prefer NMAH-like large collection-object shard for straightforward edanmdm records
     preferred = [p for p in files if p.parent.name.lower() in ("nmah", "saam", "npg", "nmaahc", "sil")]
     for p in preferred + files:
+        unit_dir = p.parent.name.upper()
         try:
             with p.open(encoding="utf-8", errors="replace") as f:
-                for line in f:
-                    line = line.strip()
+                for line_no, raw_line in enumerate(f, 1):
+                    line = raw_line.strip()
                     if not line:
                         continue
                     try:
@@ -73,6 +87,8 @@ def pick_raw_records(raw_root: str, count: int, project: Path | None = None) -> 
                     dnr = c.get("descriptiveNonRepeating", {})
                     rid = dnr.get("record_ID")
                     if not rid:
+                        continue
+                    if skip and f"{rid}\x00{unit_dir}\x00{p.name}\x00{line_no}" in skip:
                         continue
                     if project is not None:
                         nm = name_for(project, rid_of(rec), unit_of(rec))

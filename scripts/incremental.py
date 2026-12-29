@@ -228,13 +228,23 @@ def main() -> None:
         stages["search_update"] = {"command": ["in-process", "update_search.apply"], "seconds": round(time.perf_counter() - t_s, 4), "changes": sr.get("changes")}
     # Incremental sitemap update: rewrite only shards containing changed URLs,
     # while page-route shards (small) are rebuilt from the current inventory.
-    if not a.skip_sitemaps and any(op in ("add", "delete") for op in ops):
-        cmd = [sys.executable, str(ROOT / "scripts" / "build_sitemaps.py")]
-        for ep in a.event:
-            cmd += ["--event", str(Path(ep).resolve())]
-        if any(op in ("add", "delete") for op in ops):
+    # Unit/name moves rebuild only the affected unit sitemaps from route inventory.
+    moved_units = list((prep or {}).get("route_move_units") or []) if events else []
+    has_add_delete = any(op in ("add", "delete") for op in ops)
+    if not a.skip_sitemaps and (has_add_delete or moved_units):
+        if has_add_delete:
+            cmd = [sys.executable, str(ROOT / "scripts" / "build_sitemaps.py")]
+            for ep in a.event:
+                cmd += ["--event", str(Path(ep).resolve())]
             cmd += ["--pages"]
-        stages["sitemaps"] = run(cmd)
+            stages["sitemaps"] = run(cmd)
+        if moved_units:
+            cmd = [sys.executable, str(ROOT / "scripts" / "build_sitemaps.py"), "--units", ",".join(moved_units)]
+            r = run(cmd)
+            if "sitemaps" in stages:
+                stages["sitemaps_units"] = r
+            else:
+                stages["sitemaps"] = r
     # state
     if not a.skip_build:
         state = {

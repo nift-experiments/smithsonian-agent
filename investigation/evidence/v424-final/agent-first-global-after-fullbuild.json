@@ -1,0 +1,87 @@
+{
+  "label": "agent-first-global-after-fullbuild",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 80.4843,
+  "user_s": 52.14,
+  "sys_s": 223.66,
+  "max_rss_kib": 2926460,
+  "major_faults": 0,
+  "minor_faults": 63394,
+  "fs_inputs": 54032,
+  "fs_outputs": 16,
+  "voluntary_ctx": 1376,
+  "involuntary_ctx": 2863,
+  "swaps": 0,
+  "cpu_s": 275.8,
+  "sampled_peak_tree_rss_kib": 2928132,
+  "samples": 1583,
+  "stdout_tail": "\u2713 17360055 tracked files are up to date\ntime taken: 80.423722 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 6905016320,
+    "sampled_peak_bytes": 6904614912,
+    "sampled_peak_anon_kib": 3776,
+    "sampled_peak_file_kib": 27036,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 0,
+      "file": 27684864,
+      "kernel": 6866739200,
+      "slab": 6866720408,
+      "pagetables": 0,
+      "pgmajfault": 0,
+      "pgfault": 63470,
+      "workingset_refault_file": 0,
+      "workingset_refault_anon": 0,
+      "file_dirty": 0,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 64532,
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "workingset_refault_file": 0,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sdc.reads": 3491,
+    "sdc.read_sectors": 54032,
+    "sdc.writes": 9,
+    "sdc.write_sectors": 112,
+    "sdc.io_ms": 1770,
+    "sda.reads": 11,
+    "sda.read_sectors": 152,
+    "sda.writes": 264,
+    "sda.write_sectors": 3176,
+    "sda.io_ms": 6
+  },
+  "meminfo_final": {
+    "MemTotal": 92685444,
+    "MemAvailable": 88471736,
+    "Cached": 27665724,
+    "SwapCached": 0,
+    "Dirty": 0,
+    "Writeback": 0
+  }
+}

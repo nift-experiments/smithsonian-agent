@@ -1,0 +1,85 @@
+{
+  "label": "agent-warm-noop-after-fullbuild",
+  "cmd": [
+    "/root/bin/nift-v4.24.0",
+    "build"
+  ],
+  "cwd": "/data/projects/agent",
+  "env": {
+    "NIFT_VM_TEMPLATES": "fallback"
+  },
+  "rc": 0,
+  "wall_s": 73.5121,
+  "user_s": 103.69,
+  "sys_s": 162.92,
+  "max_rss_kib": 6624484,
+  "major_faults": 0,
+  "minor_faults": 1310378,
+  "fs_inputs": 2077944,
+  "fs_outputs": 32,
+  "voluntary_ctx": 734,
+  "involuntary_ctx": 2579,
+  "swaps": 0,
+  "cpu_s": 266.61,
+  "sampled_peak_tree_rss_kib": 6626368,
+  "samples": 1450,
+  "stdout_tail": "\u2713 17360055 tracked files are up to date\ntime taken: 73.367992 seconds\n",
+  "stderr_tail": "",
+  "cgroup": {
+    "peak_bytes": 5486637056,
+    "sampled_peak_bytes": 5486374912,
+    "sampled_peak_anon_kib": 4325364,
+    "sampled_peak_file_kib": 1036840,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "stat_final": {
+      "anon": 98304,
+      "file": 1047412736,
+      "kernel": 5173248,
+      "slab": 2478184,
+      "pagetables": 45056,
+      "pgmajfault": 0,
+      "pgfault": 1310446,
+      "workingset_refault_file": 1,
+      "workingset_refault_anon": 0,
+      "file_dirty": 4096,
+      "file_writeback": 0
+    }
+  },
+  "vm_delta": {
+    "pgmajfault": 0,
+    "pgfault": 1311481,
+    "pgsteal_kswapd": 468146,
+    "pgsteal_direct": 83,
+    "pgscan_kswapd": 468147,
+    "pgscan_direct": 83,
+    "workingset_refault_file": 1,
+    "workingset_refault_anon": 0,
+    "workingset_activate_file": 0,
+    "workingset_activate_anon": 0
+  },
+  "disk_delta": {
+    "sdc.reads": 851,
+    "sdc.read_sectors": 2077944,
+    "sdc.writes": 105,
+    "sdc.write_sectors": 43712,
+    "sdc.io_ms": 1970,
+    "sda.writes": 58,
+    "sda.write_sectors": 584,
+    "sda.io_ms": 2
+  },
+  "meminfo_final": {
+    "MemTotal": 92685444,
+    "MemAvailable": 88900388,
+    "Cached": 35755372,
+    "SwapCached": 0,
+    "Dirty": 16,
+    "Writeback": 0
+  }
+}
