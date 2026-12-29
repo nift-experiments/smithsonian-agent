@@ -28,7 +28,7 @@ Clean authoritative settled no-op on the complete projects, 8 dedicated vCPUs / 
 - Faithful: **103.8 s**, 2.75 GiB RSS (`global_settled_before` in targeted suite).
 - Agent: **95.3 s**, 1.56 GiB RSS (`global_settled_before` in targeted suite).
 - v4.23 historical on 6 shared vCPUs / 16 GiB: 129.1 s / 157.7 s. 32 GiB improves warm validation by ~19% / ~40% but does not remove the ~100 s full-corpus pass or restore linear scaling. 64/128 GiB could not be tested.
-- After the targeted-suite tracking mutation leaves a net-zero overlay, warm no-op samples took 105–114 s at ~5–6.5 GiB RSS (an empty overlay still disables the clean low-memory path). Raw `agent-global.json` includes those exploratory samples; the clean low-memory figures above are the authoritative settled measurements.
+- Exploratory post-mutation/state-transition runs were noisy (~33–114 s at ~5.2–6.5 GiB RSS) and are retained raw in `agent-global.json` but excluded from the clean settled comparison; remove or compact overlays deliberately and allow state to settle before timing.
 - Subset global no-ops: faithful 0.354 s at 1 thread → 0.152 s at 8 threads; agent 0.304 s → 0.152 s on 100k.
 
 ## CPU scaling on 100k subsets
@@ -125,6 +125,7 @@ All points preserved completed pages, resumed only remaining pages (rebuilt = to
 - Faithful full verification passed (fast-files structural/counting + 240-record content sample + search/sitemap/accessibility). Agent verify result in `agent-verify.json`.
 - Search facet-accounting regression: `scripts/test_facet_accounting.py` passes in both repos (faithful and agent schemas; ghost delete/update events decrement no facets).
 - `build_sitemaps.py` delta `--pages` unpacking defect found and fixed during the round; `bench_incremental.py` fixture selection now filters to records whose generated context exists. Both fixes are retained.
+- Search unit accounting: 203 records whose raw record `unitCode` differs from their S3 bucket directory were moved from FSG to NMAA search shards by the update events (and remained there after the raw-record restore); the maintained search source was rebuilt completely from source (426–439 s) to restore exact baseline counts/facets. Migration update scripts should reconcile directory/record unit assignment before relying on per-unit search updates for these records. A failed batch-add test also left one temporary search row; the rebuild cleared both artifacts, and final verification then passed.
 - Cross-version binary tests on v4.24 state are unsafe: running v4.22 targeted build invalidated the faithful compact metadata cache and triggered a full metadata rebuild that was stopped rather than waited out. v4.22/v4.23 comparisons use same-session v4.23 samples plus preserved historical v4.22 evidence.
 
 ## Limitations
@@ -133,4 +134,4 @@ All points preserved completed pages, resumed only remaining pages (rebuilt = to
 
 ## Reproduction
 
-`/data/projects/{faithful,agent}` were produced from the pinned snapshot using the repository scripts; keep `.nift` state out of Git. Benchmark scripts are in both repositories (`scripts/`) and in `smithsonian-v424-work/scripts/` locally; raw compact evidence is in `investigation/evidence/v424/`. All Linodes and volumes belonging to this campaign were deleted and confirmed HTTP 404; lifecycle and estimated cost are in the evidence.
+`/data/projects/{faithful,agent}` were produced from the pinned snapshot using the repository scripts; keep `.nift` state out of Git. Benchmark scripts are in both repositories (`scripts/`) and in `smithsonian-v424-work/scripts/` locally; raw compact evidence is in `investigation/evidence/v424/`. All Linodes and volumes belonging to this campaign were deleted and confirmed HTTP 404 (instance 115100765, volume 20080900); estimated total infrastructure cost US$5.79 for 10.34 h on one 8-vCPU/32 GiB dedicated instance plus its 1 TiB volume.

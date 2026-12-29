@@ -29,4 +29,4 @@ Key files:
 - `agent-global.json`: exploratory global no-op/cold/status samples (including
   overlay-path memory); clean settled no-op values are in `*-targeted.json`.
 
-Agent verify: see `agent-verify.json` when present; faithful verify passed.
+Agent verify: final `agent-verify.json` passed (rc=0; search/sitemap/accessibility support after search-index rebuild; structural Go verification passed with 17,359,996 records and 59 pages). Faithful verify passed in 1,197.7 s / 7,127 MiB.

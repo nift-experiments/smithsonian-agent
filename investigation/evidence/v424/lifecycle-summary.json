@@ -1,0 +1,27 @@
+{
+  "hosts": [
+    {
+      "name": "big",
+      "id": 115100765,
+      "plan": "g8-dedicated-32-8",
+      "region": "us-sea",
+      "created": "2026-12-28 17:53 UTC",
+      "hours": 10.34,
+      "cost_usd": 4.34,
+      "status": "deleted; API HTTP404 confirmed"
+    }
+  ],
+  "volumes": [
+    {
+      "name": "big data",
+      "id": 20080900,
+      "size_gb": 1024,
+      "region": "us-sea",
+      "hours": 10.34,
+      "cost_usd": 1.45,
+      "status": "deleted; API HTTP404 confirmed"
+    }
+  ],
+  "estimated_total_cost_usd": 5.79,
+  "note": "Estimated from recorded state deletion timestamps at g8-dedicated-32-8 US$0.42/h and 1 TiB volume US$0.14027/h; billing-rounded invoice may differ. Rejected plan probes created no billable instances. All campaign instances and volumes were deleted and verified HTTP 404."
+}
